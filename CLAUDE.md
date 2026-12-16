@@ -119,6 +119,17 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
   "Yeniden giydir" ve "Ana sayfa" kalbin iki yanında, 2 sn sonra çıkar (testte `window.__dugmeBekle`). Test kalbe basmaya
   devam etmenin sahneden çıkarmadığını ve düğmelerin kalbin üstüne gelmediğini denetler.
 
+## Harita (16 Aralık 2026: kullanıcı "haritaya geçelim" dedi; öneri sunuldu, "fikir tamam" bekleniyor, kod yok)
+
+- Öneri: mahalle haritası (tek boyalı resim, aşağıdan yukarı kıvrılan yol), 10 durak sırayla açılır: Ev, Okul, Park,
+  Nine evi, Çarşı, İftar sofrası, Bayram yeri, Kış bahçesi, Kına gecesi, Düğün salonu.
+- Durak akışı (~3-5 dk): kısa resimli hikâye + anlatıcı sesi (görev: "nineni ziyarete gidiyoruz") → giydirme (aynı ekran,
+  görevle ilgili nazik ipucu; puan yok) → o mekânın önünde gösteri (sahne yerine; oradakiler kalp atar) → adap anı (iki
+  resimli seçenek; yanlışta ceza yok, nazik açıklama ve yeniden seçme) → kelime kartı + ıstılah albüme → hediye kutusu.
+- Durak başına adap / kelime / ıstılah taslağı sunuldu (aşağıdaki sohbette); kullanıcının düzeltmesi bekleniyor.
+- Sorular: ıstılahtan kastı (önerim: o durumda söylenen dinî söz: Bismillah, Selâmün aleyküm, Maşallah…), anlatıcı kim,
+  önce kaç durakla başlanacağı (önerim 3 durak + harita, Redmi'de deneme).
+
 ## Çizim yolu (çalışan yöntem, 16 Aralık 2026)
 
 - Canva tam boy dosyayı buradan indirtmiyor; **çizimler ElevenLabs'te** (Claude'un ElevenLabs bağlantısı, `elevenlabsusercontent.com`
