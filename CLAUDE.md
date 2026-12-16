@@ -72,3 +72,46 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
 ## Açık sorular
 
 - Eğitim bölümünün ayrıntısı.
+
+## İlk deneme (16 Aralık 2026, kullanıcı "ilk denemeye başla" dedi)
+
+- Adres (GitHub Pages, `claude/sharp-davinci-vwuwgb` dalından `.github/workflows/pages.yml` ile yayınlanır):
+  https://umitalparslan16-lgtm.github.io/Ev-oyun/ . Yayın: build → test → deploy; test geçmezse yayın olmaz.
+- Teknoloji (Hüdhüd ile aynı): Vite 6, Preact 10, TypeScript, PWA (service worker `scripts/gen-sw.mjs`, `src/sw.ts`;
+  yeni sürümde sayfa kendini bir kez yeniler). Durum `localStorage` anahtarı `hanim-v1` (müzik, ses, son kıyafet).
+- Ekranlar `src/App.tsx`: giriş (Giydir; Harita/Yarışma "yakında"), giydir (üstte 👗 Elbise · 👠 Ayakkabı · ✨ Süsle adımları,
+  altta sol/sağ iki balon + 🔄 başka ikili, sağda süs çekmecesi), sahne (perde, ışıklar, konfeti, seyirci hanımlar ve kızlar
+  emojiyle, uçuşan kalp/çiçek/yıldız, 💖 düğmesi + ölçer, dolunca "Maşallah!" + alkış), ⚙️ ayarlar (müzik, sesler,
+  kıyafetleri çıkar, sürüm). Fıstık ve yarışma bu denemede yok.
+- Kurallar `src/katalog.ts`: aynı türden tek süs; başörtüsü ile toka birlikte olmaz (biri takılınca öbürü çıkar); başörtüsü
+  takılınca `sac` katmanı (başörtüsünden taşan topuz ucu) gizlenir. Katman sırası (z): gövde 1, saç 2, ayakkabı 3,
+  elbise 4, toka 6, başörtüsü 7, taç/saç gülü/yaka gülü/göz kırpma 8, buket 9. Göz kırpma başörtüsünün üstünde olmalı
+  (başörtüsü katmanı yüzü de içeriyor).
+- Canlılık (`src/Meryem.tsx`, `src/stil.css`): nefes + hafif salınma, 2-5 sn'de göz kırpma, yeni parçada "belir" ve parıltı
+  patlaması. Hepsi transform/opacity; büyük öğede animasyonlu `filter` ve `mix-blend-mode` kullanma (telefonda pahalı).
+- Testler `tests/temel.test.cjs` (`npm run build && npm test`, ~8 sn). Bulutta Playwright hazır.
+
+## Çizim yolu (çalışan yöntem, 16 Aralık 2026)
+
+- Canva tam boy dosyayı buradan indirtmiyor; **çizimler ElevenLabs'te** (Claude'un ElevenLabs bağlantısı, `elevenlabsusercontent.com`
+  bulut ortamından açık). Akış (flow) `Bij4hDnoUy6CfGF29vnn` ("Hanım Hanımcık - giydirme oyunu"); kalıp düğümü `r8JtYq2op6srWGYS2Xea`
+  (kalıp üretimi `rWkTZPsNhEdhjRtzFvFL`, 1664x2496).
+- Model `gemini-nano-banana-3`, `model_parameters` mutlaka `{"aspect_ratio":"2:3","resolution":"2K","background":"opaque",
+  "thinking_level":"high"}` (verilmezse 16:9 1K çıkıyor; ilk denemede ~1.600 kredi boşa gitti). Görsel başına ~458 kredi,
+  müzik (75 sn) ~562, ses efekti ~8.
+- Her eşya kalıbın düzenlenmesi: "Edit the provided image … Change: only X … Keep exactly the same … flat uniform light grey
+  (#D9D9D9) background … line up pixel-for-pixel". Hizalama çok iyi çıkıyor (ECC kayması ~1 px).
+- İndirme: `creative_get_flow_run_status` → `download_url` **tam hâliyle** (`response-content-disposition` dahil; kısaltılınca
+  HTML döner); bağlantılar ~2 saat geçerli. Kaynaklar `model-kaynak/uretim/<ad>.jpg`.
+- Katman: `python3 scripts/katman.py govde`, `fark <ad> <bolge>` (elbise: govde, ayakkabı: ayak, başörtüsü/toka/taç/saç gülü/
+  göz kırpma: bas, yaka gülü: govde, buket: el), en son `sac bas-mor bas-pembe bas-turkuaz`. Çıktı `public/giysi/<ad>.webp`
+  (yarı boy), yerler `src/giysi-yer.json`. Elbiselerde tül etek saydam kalmasın diye etek satır satır doldurulur (eller ve
+  kol-etek arası gri boşluk hariç). Her yeni eşyadan sonra mor zeminde birleşik önizlemeye bak.
+- Sesler `model-kaynak/ses/` (iki aday; seçilenler `-a`), oyundakiler `public/ses/`: `muzik.mp3` (-19 LUFS, döngü), `pof.mp3`,
+  `alkis.mp3`, `tik.mp3`. Uygulama simgesi `scripts/simge.py` (lila başörtülü, taçlı Meryem).
+- Bu denemenin harcaması ~10.400 ElevenLabs kredisi.
+
+## Sıradaki (kullanıcının Redmi'de denemesinden sonra)
+
+- Kullanıcı akıcılığı ve görünüşü denesin; beğenirse: daha çok elbise/ayakkabı/başörtüsü, Fıstık'ın kalıbı ve yarışma,
+  harita, anlatıcı ve Fıstık'ın sesleri, eğitim içeriği (adap, kelime, ıstılah).
