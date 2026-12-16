@@ -61,6 +61,15 @@ async function openApp(env, { durum, sw = false, init, olcek = 1 } = {}) {
     serviceWorkers: sw ? 'allow' : 'block',
   });
   if (init) await ctx.addInitScript(init);
+  // Durum oyun açılmadan önce yazılır (açıldıktan sonra yazmak oyunun kendi ilk kaydıyla yarışıyordu; 16 Aralık 2026
+  // yalnız GitHub'da kırıldı). Yalnız ilk açılışta: testin içindeki yenilemelerde oyunun kaydettiği durum kalır.
+  if (durum)
+    await ctx.addInitScript((d) => {
+      if (!sessionStorage.getItem('__durum')) {
+        localStorage.setItem('hanim-v1', JSON.stringify(d));
+        sessionStorage.setItem('__durum', '1');
+      }
+    }, durum);
   const page = await ctx.newPage();
   page.errors = [];
   page.on('pageerror', (e) => page.errors.push(e.message));
@@ -68,10 +77,6 @@ async function openApp(env, { durum, sw = false, init, olcek = 1 } = {}) {
     if (m.type() === 'error' && !/Failed to load resource|net::ERR_|NotSupportedError|play\(\)/.test(m.text())) page.errors.push(m.text());
   });
   await page.goto(env.url);
-  if (durum) {
-    await page.evaluate((d) => localStorage.setItem('hanim-v1', JSON.stringify(d)), durum);
-    await page.reload();
-  }
   return page;
 }
 
