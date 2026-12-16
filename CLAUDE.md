@@ -49,7 +49,20 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
   ışıltı, konfeti, ışık hüzmeleri, uçuşan kalpler, nefes/sallanma, göz kırpma, seçimde "pof". Önce küçük deneme:
   1 kalıp + 3 elbise + 3 başörtüsü, Redmi'de bakılır.
 
+## Kararlar (16 Aralık 2026, ikinci tur)
+
+- **Ses:** her yerde konuşma yok. Arkada **hareketli bir müzik**. Anlatılması gereken yerlerde (görev, adap, kelime)
+  ElevenLabs ile seslendirme; anlatıcı **Meryem değil, başka biri** (Meryem'e anlatır). **Fıstık'ın kendi komik sesi ve
+  replikleri** olacak.
+- **Seyirciler:** hanımlar (kızlar, anneler, teyzeler).
+- **Görünüş:** Meryem kahverengi uzun saçlı, sakin, zarif; Fıstık kızıl kıvırcık saçlı, çilli, telaşlı.
+- **Oyunun adı:** "Meryem ile Fıstık" ya da "Hanımcık" (karar bekliyor).
+- **Ebeveyn köşesi yok.** Ses/müzik aç-kapa ayarlar düğmesinde. Süre sınırı yok, Drive yedeği yok.
+- **Eğitim:** haritadaki her durakta bir **adap**, bir **kelime** ve bir **ıstılah** öğrenilir.
+- **Kıyafetlerin açılması:** "yıldızla aç" kullanıcıya mantıklı gelmedi; yeni öneri sunuldu (aşağıda karar yazılacak).
+
 ## Açık sorular
 
 - Eğitim bölümünün ayrıntısı.
-- Oyunun adı.
+- Oyunun adı (Meryem ile Fıstık / Hanımcık).
+- Kıyafetlerin nasıl açılacağı.
