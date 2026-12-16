@@ -1,69 +1,121 @@
-// Müzik ve ses efektleri. Ayarlar (müzik / sesler açık-kapalı) durumda saklanır.
-// Tarayıcı, dokunulmadan ses çaldırmaz: müzik ilk dokunuşta başlar.
-const muzikSes = 0.32;
-let muzik: HTMLAudioElement | null = null;
-let muzikAcik = true;
-let sesAcik = true;
-let dokunuldu = false;
-
+// Müzik ve ses efektleri (Web Audio). Bütün sesler oyun açılır açılmaz indirilip çözülür; çalınca hemen başlar.
+// (Önceden müzik ilk dokunuşta yüklenmeye başlıyordu, telefonda 3-5 sn gecikiyordu; 16 Aralık 2026.)
+// Tarayıcı dokunulmadan ses çaldırmayabilir: o zaman müzik ilk dokunuşta başlar. Ana ekrana eklenmiş uygulamada
+// Chrome izin veriyorsa açılır açılmaz başlar.
+const MUZIK_SES = 0.32;
 const EFEKT = { pof: 0.8, tik: 0.7, alkis: 0.75 } as const;
 export type Efekt = keyof typeof EFEKT;
-const havuz: Partial<Record<Efekt, HTMLAudioElement[]>> = {};
 
 /** Testler hangi sesin çaldığını görebilsin */
 declare global {
   interface Window {
     __sesler?: string[];
+    webkitAudioContext?: typeof AudioContext;
   }
 }
+const kaydet = (ad: string) => (window.__sesler ||= []).push(ad);
 
-function kaydet(ad: string) {
-  (window.__sesler ||= []).push(ad);
+let muzikAcik = true;
+let sesAcik = true;
+let ctx: AudioContext | null = null;
+let muzikKazanc: GainNode | null = null;
+let muzikKaynak: AudioBufferSourceNode | null = null;
+const tampon: Partial<Record<string, AudioBuffer>> = {};
+const yukleniyor: Record<string, Promise<AudioBuffer | null>> = {};
+
+function baglam(): AudioContext | null {
+  if (ctx) return ctx;
+  const C = window.AudioContext || window.webkitAudioContext;
+  if (!C) return null;
+  ctx = new C();
+  muzikKazanc = ctx.createGain();
+  muzikKazanc.gain.value = MUZIK_SES;
+  muzikKazanc.connect(ctx.destination);
+  // izin gelir gelmez (ya da sekme öne gelince) müzik kendiliğinden başlasın
+  ctx.addEventListener('statechange', () => muzikBak());
+  return ctx;
+}
+
+function yukle(ad: string): Promise<AudioBuffer | null> {
+  if (tampon[ad]) return Promise.resolve(tampon[ad]!);
+  const c = baglam();
+  if (!c) return Promise.resolve(null);
+  return (yukleniyor[ad] ||= fetch(`./ses/${ad}.mp3`)
+    .then((r) => r.arrayBuffer())
+    .then((b) => new Promise<AudioBuffer>((ok, hata) => c.decodeAudioData(b, ok, hata)))
+    .then((t) => (tampon[ad] = t))
+    .catch(() => null));
+}
+
+/** Oyun açılınca: sesleri indir, çöz; izin varsa müziği hemen başlat */
+export function hazirla() {
+  const c = baglam();
+  if (!c) return;
+  // efektler önce (küçük), sonra müzik
+  Promise.all((Object.keys(EFEKT) as Efekt[]).map(yukle)).then(() => yukle('muzik').then(muzikBak));
+  c.resume().catch(() => {});
+}
+
+function muzikBak() {
+  if (!ctx || !muzikKazanc) return;
+  const calmali = muzikAcik && !document.hidden;
+  if (!calmali) {
+    if (muzikKaynak) {
+      muzikKaynak.stop();
+      muzikKaynak = null;
+    }
+    return;
+  }
+  if (muzikKaynak || ctx.state !== 'running' || !tampon.muzik) return;
+  const k = ctx.createBufferSource();
+  k.buffer = tampon.muzik;
+  k.loop = true;
+  k.connect(muzikKazanc);
+  // girişte hafifçe yüksel
+  muzikKazanc.gain.setValueAtTime(0.001, ctx.currentTime);
+  muzikKazanc.gain.exponentialRampToValueAtTime(MUZIK_SES, ctx.currentTime + 0.6);
+  k.start();
+  muzikKaynak = k;
+  kaydet('muzik');
 }
 
 export function ayarla(m: boolean, s: boolean) {
   muzikAcik = m;
   sesAcik = s;
-  if (!muzikAcik) muzik?.pause();
-  else if (dokunuldu) muzikBaslat();
+  if (m) baglam()?.resume().catch(() => {});
+  muzikBak();
 }
 
-function muzikBaslat() {
-  if (!muzikAcik) return;
-  if (!muzik) {
-    muzik = new Audio('./ses/muzik.mp3');
-    muzik.loop = true;
-    muzik.volume = muzikSes;
-  }
-  if (muzik.paused) {
-    kaydet('muzik');
-    muzik.play().catch(() => {});
-  }
-}
-
-/** Uygulama arka plana gidince müzik sussun (telefon kilitlenince çalmaya devam etmesin) */
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) muzik?.pause();
-  else if (dokunuldu) muzikBaslat();
+  if (!ctx) return;
+  if (document.hidden) {
+    muzikBak();
+    ctx.suspend().catch(() => {});
+  } else ctx.resume().then(muzikBak, () => {});
 });
 
+/** Her dokunuşta: tarayıcı sesi bekletiyorsa şimdi aç (ilk dokunuş müziği başlatır) */
 export function ilkDokunus() {
-  if (dokunuldu) return;
-  dokunuldu = true;
-  muzikBaslat();
+  const c = baglam();
+  if (!c) return;
+  if (c.state !== 'running') c.resume().then(muzikBak, () => {});
+  else muzikBak();
 }
 
 export function efekt(ad: Efekt) {
   if (!sesAcik) return;
-  kaydet(ad);
-  const l = (havuz[ad] ||= []);
-  let a = l.find((x) => x.paused || x.ended);
-  if (!a) {
-    if (l.length >= 4) return;
-    a = new Audio(`./ses/${ad}.mp3`);
-    a.volume = EFEKT[ad];
-    l.push(a);
+  const c = baglam();
+  const t = tampon[ad];
+  if (!c || !t) {
+    yukle(ad);
+    return;
   }
-  a.currentTime = 0;
-  a.play().catch(() => {});
+  kaydet(ad);
+  if (c.state !== 'running') c.resume().catch(() => {});
+  const k = c.createBufferSource();
+  k.buffer = t;
+  const g = c.createGain();
+  g.gain.value = EFEKT[ad];
+  k.connect(g).connect(c.destination);
+  k.start();
 }

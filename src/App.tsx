@@ -100,7 +100,7 @@ function ikili(n: number, p: number): [number, number] {
 
 function Giydir({ kiyafet, giy, git }: { kiyafet: Kiyafet; giy: (k: Kiyafet) => void; git: (e: Ekran) => void }) {
   const [adim, setAdim] = useState<Adim>(kiyafet.elbise ? 'sus' : 'elbise');
-  const [sira, setSira] = useState<Record<Bolum, number>>({ elbise: 0, ayakkabi: 0 });
+  const [sira, setSira] = useState<Record<Bolum, number>>({ elbise: 0, ayakkabi: 0, tac: 0 });
   const [pof, setPof] = useState<Pof[]>([]);
   const [yeniId, setYeniId] = useState<string>();
   const sayac = useRef(0);
@@ -114,10 +114,11 @@ function Giydir({ kiyafet, giy, git }: { kiyafet: Kiyafet; giy: (k: Kiyafet) => 
     window.setTimeout(() => setPof((l) => l.filter((p) => p.anahtar !== anahtar)), 1300);
   };
 
-  const sec = (b: Bolum, id: string) => {
-    efekt('pof');
+  /** id null: bu parça olmasın (ör. taçsız) */
+  const sec = (b: Bolum, id: string | null) => {
+    efekt(id ? 'pof' : 'tik');
     giy({ ...kiyafet, [b]: id });
-    patlat(id);
+    if (id) patlat(id);
     clearTimeout(ileri.current);
     // seçince kısa bir bakış, sonra sıradaki adım
     ileri.current = window.setTimeout(() => {
@@ -188,6 +189,7 @@ function Giydir({ kiyafet, giy, git }: { kiyafet: Kiyafet; giy: (k: Kiyafet) => 
       <div class="alt">
         {adim !== 'sus' ? (
           <SolSag key={adim} bolum={adim} p={sira[adim]} secili={kiyafet[adim]} sec={(id) => sec(adim, id)}
+            bos={ANA[adim].bos ? () => sec(adim, null) : undefined}
             baska={() => {
               efekt('tik');
               setSira((s) => ({ ...s, [adim]: s[adim] + 1 }));
@@ -206,7 +208,9 @@ function Giydir({ kiyafet, giy, git }: { kiyafet: Kiyafet; giy: (k: Kiyafet) => 
   );
 }
 
-function SolSag({ bolum, p, secili, sec, baska }: { bolum: Bolum; p: number; secili: string | null; sec: (id: string) => void; baska: () => void }) {
+function SolSag({ bolum, p, secili, sec, baska, bos }: {
+  bolum: Bolum; p: number; secili: string | null; sec: (id: string) => void; baska: () => void; bos?: () => void;
+}) {
   const l = ANA[bolum].esyalar;
   const [a, b] = ikili(l.length, p);
   const ikisi = [l[a], l[b]];
@@ -226,6 +230,12 @@ function SolSag({ bolum, p, secili, sec, baska }: { bolum: Bolum; p: number; sec
       <button class="baska" aria-label="Başka seçenekler" data-test="baska" onClick={baska}>
         🔄
       </button>
+      {bos && (
+        <button class="bos-dugme" aria-label={`${ANA[bolum].ad} olmasın`} data-test="bos" onClick={bos}>
+          <span>🚫</span>
+          <small>{ANA[bolum].ad.toLocaleLowerCase('tr')}sız</small>
+        </button>
+      )}
     </div>
   );
 }

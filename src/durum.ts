@@ -1,5 +1,5 @@
 // Kalıcı durum (localStorage 'hanim-v1'): ayarlar ve Meryem'in son kıyafeti.
-import { BOS, type Kiyafet, esyaBul } from './katalog';
+import { BOS, type Kiyafet, esyaBul, bolumu } from './katalog';
 
 export type Durum = { v: 1; muzik: boolean; ses: boolean; kiyafet: Kiyafet };
 const ANAHTAR = 'hanim-v1';
@@ -12,6 +12,9 @@ export function yukle(): Durum {
     const k = d.kiyafet || BOS;
     // artık olmayan bir eşya kalmışsa at
     const var_ = (id: unknown) => (typeof id === 'string' && esyaBul(id) ? id : null);
+    const susler: string[] = Array.isArray(k.susler) ? k.susler.filter((x: unknown) => var_(x)) : [];
+    // eskiden taç çekmecedeydi (süs); artık sol/sağ seçimle giyilen bir parça
+    const tac = var_(k.tac) && bolumu(k.tac) === 'tac' ? k.tac : susler.find((x) => bolumu(x) === 'tac') || null;
     return {
       v: 1,
       muzik: d.muzik !== false,
@@ -19,7 +22,8 @@ export function yukle(): Durum {
       kiyafet: {
         elbise: var_(k.elbise),
         ayakkabi: var_(k.ayakkabi),
-        susler: Array.isArray(k.susler) ? k.susler.filter((x: unknown) => var_(x)) : [],
+        tac,
+        susler: susler.filter((x) => !bolumu(x)),
       },
     };
   } catch {

@@ -328,7 +328,7 @@ button:disabled {
 }
 .adimlar {
   display: flex;
-  gap: 6px;
+  gap: 4px;
   flex: 1;
   justify-content: center;
 }
@@ -336,9 +336,9 @@ button:disabled {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 4px 10px;
+  padding: 3px 7px;
   border-radius: 16px;
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   background: rgba(255, 255, 255, 0.6);
   position: relative;
 }
@@ -549,6 +549,33 @@ button:disabled {
 .baska:active {
   transform: translateX(-50%) rotate(180deg) scale(0.92);
   transition: transform 0.2s;
+}
+.bos-dugme {
+  position: absolute;
+  left: 50%;
+  bottom: 118px;
+  transform: translateX(-50%);
+  width: 52px;
+  padding: 4px 0 3px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 3px 0 #d7b1ef, 0 6px 12px rgba(110, 40, 160, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 1.05rem;
+  line-height: 1.1;
+  z-index: 2;
+}
+.bos-dugme small {
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #8a5aac;
+}
+.balon.tac img {
+  max-height: 96px;
+  flex: none;
+  margin: auto 0;
 }
 .sus-alt {
   height: 100%;

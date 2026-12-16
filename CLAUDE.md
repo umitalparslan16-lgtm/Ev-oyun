@@ -89,7 +89,16 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
   (başörtüsü katmanı yüzü de içeriyor).
 - Canlılık (`src/Meryem.tsx`, `src/stil.css`): nefes + hafif salınma, 2-5 sn'de göz kırpma, yeni parçada "belir" ve parıltı
   patlaması. Hepsi transform/opacity; büyük öğede animasyonlu `filter` ve `mix-blend-mode` kullanma (telefonda pahalı).
-- Testler `tests/temel.test.cjs` (`npm run build && npm test`, ~8 sn). Bulutta Playwright hazır.
+- Testler `tests/temel.test.cjs` (`npm run build && npm test`, ~12 sn). Bulutta Playwright hazır.
+- **Kullanıcı Redmi'de denedi (16 Aralık 2026):** "Kasma yok. Elbise, başörtüler gayet düzgün. Sesler de güzel." İki istek:
+  1. Ses açılışta 3-5 sn geç başlıyordu (müzik `Audio` öğesiyle ilk dokunuşta yüklenmeye başlıyordu). Çözüm: `src/ses.ts`
+     Web Audio'ya geçti; `hazirla()` (main.tsx) oyun açılır açılmaz efektleri ve müziği indirip çözer, ilk dokunuşta
+     `ilkDokunus()` bağlamı açar ve müzik beklemeden başlar (döngü `AudioBufferSourceNode`, 0.6 sn yumuşak giriş; sekme
+     gizlenince durur). Test: giriş ekranında dokunmadan dört ses dosyasının da indiğini denetler.
+  2. Sol/sağ seçime bir başlık daha: **👑 Taç** (çekmeceden sol/sağa taşındı). Sıra Elbise › Ayakkabı › Taç › Süsle.
+     Taç zorunlu değil: ikililerin üstünde "🚫 taçsız" düğmesi (`ANA[b].bos`). 4 taç: kalpli (`tac`), altın, çiçek tacı, yıldızlı
+     (gümüş, mor yıldız). Durumda `kiyafet.tac` (sürüm değişmedi; eski kayıtta süslerdeki taç `durum.ts` › `yukle` ile
+     buraya taşınır). Çekmecede artık başörtüsü, çiçekler, toka var.
 
 ## Çizim yolu (çalışan yöntem, 16 Aralık 2026)
 
@@ -109,7 +118,7 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
   kol-etek arası gri boşluk hariç). Her yeni eşyadan sonra mor zeminde birleşik önizlemeye bak.
 - Sesler `model-kaynak/ses/` (iki aday; seçilenler `-a`), oyundakiler `public/ses/`: `muzik.mp3` (-19 LUFS, döngü), `pof.mp3`,
   `alkis.mp3`, `tik.mp3`. Uygulama simgesi `scripts/simge.py` (lila başörtülü, taçlı Meryem).
-- Bu denemenin harcaması ~10.400 ElevenLabs kredisi.
+- Bu denemenin harcaması ~10.400 ElevenLabs kredisi; taçlar (3 görsel) +1.374.
 
 ## Sıradaki (kullanıcının Redmi'de denemesinden sonra)
 
