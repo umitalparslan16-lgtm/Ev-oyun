@@ -132,6 +132,16 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
 
 - Öneri: mahalle haritası (tek boyalı resim, aşağıdan yukarı kıvrılan yol), 10 durak sırayla açılır: Ev, Okul, Park,
   Nine evi, Çarşı, İftar sofrası, Bayram yeri, Kış bahçesi, Kına gecesi, Düğün salonu.
+- **Kullanıcının kararları (16 Aralık 2026, akşam):**
+  - Görünüş: Hüdhüd ile Kur'an'ın harita sayfası gibi (`Ev-e-lence/src/screens/Home.tsx` › `MapView`: duraklar aşağıdan
+    yukarı kıvrılan yolda, kaydırılır, sonda "yakında" durakları).
+  - **Cami** eklenir. Sıra: Nine evi, Okul, Cami, Park, İftar sofrası, Çarşı, Bayram, Kına gecesi, Düğün salonu (kullanıcı
+    "…" ile bitirdi; Ev ve Kış bahçesi listede yok, sonrası belki eklenecek).
+  - **Anlatıcı: anne sesi.**
+  - **Hediyeler çok az:** her durakta **en az 3 parça** (yer yer 4-5): bir ana parça + yanında başka parçalar (ayakkabı,
+    toka, çiçek, eldiven, kolye…). Dolaptaki eksik renkler (taç, eldiven, başörtüsü) bu hediyelerle tamamlanır. Yeni
+    türler gerekir: kolye, çanta, broş, daha çok toka. Durak başına hediye listesi önerildi, onay bekliyor.
+  - Durak akışını kullanıcı hâlâ düşünüyor ("Akış ise… düşünüyorum"). Kod yok.
 - Durak akışı (~3-5 dk): kısa resimli hikâye + anlatıcı sesi (görev: "nineni ziyarete gidiyoruz") → giydirme (aynı ekran,
   görevle ilgili nazik ipucu; puan yok) → o mekânın önünde gösteri (sahne yerine; oradakiler kalp atar) → adap anı (iki
   resimli seçenek; yanlışta ceza yok, nazik açıklama ve yeniden seçme) → kelime kartı + ıstılah albüme → hediye kutusu.
