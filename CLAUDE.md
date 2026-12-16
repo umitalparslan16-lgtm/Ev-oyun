@@ -122,5 +122,10 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
 
 ## Sıradaki (kullanıcının Redmi'de denemesinden sonra)
 
+- **Fıstık'ın kalıbı (16 Aralık 2026):** `model-kaynak/uretim/fistik-kalip.jpg` (düğüm `MwjgPvC8s7lqcvq0YSL4`): Meryem'in kalıbının
+  yalnız başı değişti (kızıl kıvırcık iki kuyruk, çil, yeşil göz, sevinçli). Çenenin altı Meryem'inkiyle piksel piksel aynı
+  (y > 832'de fark yok): **elbise, ayakkabı, taç katmanları Fıstık'a da olduğu gibi oturur.** Başörtüsü katmanları Meryem'in
+  yüzünü içerdiği için Fıstık'a ayrı çizilmeli (3 görsel); göz kırpma da ayrı. Kullanıcının onayı bekleniyor.
+
 - Kullanıcı akıcılığı ve görünüşü denesin; beğenirse: daha çok elbise/ayakkabı/başörtüsü, Fıstık'ın kalıbı ve yarışma,
   harita, anlatıcı ve Fıstık'ın sesleri, eğitim içeriği (adap, kelime, ıstılah).
