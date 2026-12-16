@@ -95,10 +95,24 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
      Web Audio'ya geçti; `hazirla()` (main.tsx) oyun açılır açılmaz efektleri ve müziği indirip çözer, ilk dokunuşta
      `ilkDokunus()` bağlamı açar ve müzik beklemeden başlar (döngü `AudioBufferSourceNode`, 0.6 sn yumuşak giriş; sekme
      gizlenince durur). Test: giriş ekranında dokunmadan dört ses dosyasının da indiğini denetler.
-  2. Sol/sağ seçime bir başlık daha: **👑 Taç** (çekmeceden sol/sağa taşındı). Sıra Elbise › Ayakkabı › Taç › Süsle.
-     Taç zorunlu değil: ikililerin üstünde "🚫 taçsız" düğmesi (`ANA[b].bos`). 4 taç: kalpli (`tac`), altın, çiçek tacı, yıldızlı
-     (gümüş, mor yıldız). Durumda `kiyafet.tac` (sürüm değişmedi; eski kayıtta süslerdeki taç `durum.ts` › `yukle` ile
-     buraya taşınır). Çekmecede artık başörtüsü, çiçekler, toka var.
+  2. Sol/sağ seçime bir başlık daha: **👑 Taç** (çekmeceden sol/sağa taşındı; 4 taç: kalpli `tac`, altın, çiçek tacı, yıldızlı).
+- **İkinci tur (16 Aralık 2026, kullanıcı):**
+  - Üstteki adımlar (sol/sağ seçim): **👗 Elbise › 👠 Ayakkabı › 🧤 Eldiven › 🧕 Başörtüsü › 👑 Taç › ✨ Süsle.** Eldiven,
+    başörtüsü ve taç zorunlu değil; ikililerin üstünde "🚫 eldivensiz / başörtüsüz / taçsız" düğmesi (`ANA[b].bos`).
+    Başörtüsü de sol/sağa taşındı; çekmecede yalnız çiçekler (saç gülü, yaka çiçeği, buket) ve toka kaldı. Başörtüsü seçilince
+    toka çıkar, toka takılınca başörtüsü çıkar (`giy`, `susDegistir`, katalog.ts).
+  - **Seçenekler her turda karışık** (`karistir`; testler `window.__karistirma = false` ile kapatır, `openApp(env, { karisik: true })`
+    açar). 🔄 sıradaki ikiliyi getirir; tur bitince baştan.
+  - **Yeni tur:** sahnede alkış bitince `durum.yeniTur = true`; sonra "Yeniden giydir" ya da ana sayfadan Giydir kıyafeti
+    sıfırlar, seçenekleri yeniden karıştırır, Elbise adımından başlar. Alkıştan önce sahneden geri dönülürse kıyafet kalır.
+    Ana sayfada Meryem son kıyafetiyle durur.
+  - Eşyalar: elbise 8 (yeni: İnci beyazı `elbise-beyaz`, Gül bahçesi `-pembe`, Gökyüzü `-mavi`, Bahar dalı `-nane`), ayakkabı 6
+    (yeni: İncili topuklu `ayakkabi-inci` ve Kalpli topuklu `-lila` alçak topuklu, Mavi kurdele `-mavi`), eldiven 4 (`eldiven-beyaz`
+    dantel, `-pembe`, `-mor`, `-turkuaz`; z 5: elbisenin kol ucunun üstünde, buketin altında), başörtüsü 5 (yeni: İncili beyaz
+    `bas-beyaz`, Papatyalı `bas-sari`), taç 4.
+  - Durumda `kiyafet = { elbise, ayakkabi, eldiven, bas, tac, susler }` (sürüm değişmedi; eski kayıtta süslerdeki taç ve
+    başörtüsü `durum.ts` › `yukle` ile kendi adımlarına taşınır).
+  - Üstteki 6 adım 393 px'e sığıyor (yazılar 0.56rem). Çekmecenin boyu içindekiler kadar.
 
 ## Çizim yolu (çalışan yöntem, 16 Aralık 2026)
 
@@ -115,10 +129,14 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
 - Katman: `python3 scripts/katman.py govde`, `fark <ad> <bolge>` (elbise: govde, ayakkabı: ayak, başörtüsü/toka/taç/saç gülü/
   göz kırpma: bas, yaka gülü: govde, buket: el), en son `sac bas-mor bas-pembe bas-turkuaz`. Çıktı `public/giysi/<ad>.webp`
   (yarı boy), yerler `src/giysi-yer.json`. Elbiselerde tül etek saydam kalmasın diye etek satır satır doldurulur (eller ve
-  kol-etek arası gri boşluk hariç). Her yeni eşyadan sonra mor zeminde birleşik önizlemeye bak.
+  kol-etek arası gri boşluk hariç; yalnız büyük gri alanlar boşluk sayılır, beyaz tülün griye yakın gölgesi delik olmasın).
+  Eldiven: `fark <ad> el`; kalıptaki elin teni de katmana girer (pembe eldiven tene yakın olduğu için parmaklar soluk
+  çıkıyordu). Eldivenin balon resmi iki eli yan yana koyar: `python3 scripts/onizle.py eldiven-...` → `public/giysi/onizle/`.
+  Yeni başörtüsünden sonra `sac` hepsiyle yeniden çalıştırılır (`sac bas-mor bas-pembe bas-turkuaz bas-beyaz bas-sari`).
+  Her yeni eşyadan sonra mor zeminde birleşik önizlemeye bak.
 - Sesler `model-kaynak/ses/` (iki aday; seçilenler `-a`), oyundakiler `public/ses/`: `muzik.mp3` (-19 LUFS, döngü), `pof.mp3`,
   `alkis.mp3`, `tik.mp3`. Uygulama simgesi `scripts/simge.py` (lila başörtülü, taçlı Meryem).
-- Bu denemenin harcaması ~10.400 ElevenLabs kredisi; taçlar (3 görsel) +1.374.
+- Harcama: ilk deneme ~10.400 ElevenLabs kredisi; taçlar (3 görsel) +1.374; Fıstık kalıbı +458; ikinci tur (13 görsel) +5.956.
 
 ## Sıradaki (kullanıcının Redmi'de denemesinden sonra)
 
@@ -127,5 +145,5 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
   (y > 832'de fark yok): **elbise, ayakkabı, taç katmanları Fıstık'a da olduğu gibi oturur.** Başörtüsü katmanları Meryem'in
   yüzünü içerdiği için Fıstık'a ayrı çizilmeli (3 görsel); göz kırpma da ayrı. Kullanıcının onayı bekleniyor.
 
-- Kullanıcı akıcılığı ve görünüşü denesin; beğenirse: daha çok elbise/ayakkabı/başörtüsü, Fıstık'ın kalıbı ve yarışma,
-  harita, anlatıcı ve Fıstık'ın sesleri, eğitim içeriği (adap, kelime, ıstılah).
+- **Kullanıcının sırası (16 Aralık 2026):** önce giydirme tamamlansın (ikinci tur yapıldı, deneme bekleniyor), **sonra harita**,
+  **yarışma (Fıstık) en son**. Anlatıcı ve Fıstık'ın sesleri, eğitim içeriği (adap, kelime, ıstılah) haritayla birlikte konuşulacak.

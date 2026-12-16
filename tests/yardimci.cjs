@@ -52,7 +52,8 @@ async function setup() {
 }
 
 /** Oyunu açar. durum verilirse localStorage'a yazılıp sayfa yenilenir. */
-async function openApp(env, { durum, sw = false, init, olcek = 1 } = {}) {
+/** karisik: seçenekler oyundaki gibi karışık gelsin (varsayılan kapalı: testler sırayı bilsin) */
+async function openApp(env, { durum, sw = false, init, olcek = 1, karisik = false } = {}) {
   const ctx = await env.browser.newContext({
     viewport: { width: 393, height: 873 },
     deviceScaleFactor: olcek,
@@ -60,6 +61,7 @@ async function openApp(env, { durum, sw = false, init, olcek = 1 } = {}) {
     hasTouch: true,
     serviceWorkers: sw ? 'allow' : 'block',
   });
+  if (!karisik) await ctx.addInitScript(() => (window.__karistirma = false));
   if (init) await ctx.addInitScript(init);
   // Durum oyun açılmadan önce yazılır (açıldıktan sonra yazmak oyunun kendi ilk kaydıyla yarışıyordu; 16 Aralık 2026
   // yalnız GitHub'da kırıldı). Yalnız ilk açılışta: testin içindeki yenilemelerde oyunun kaydettiği durum kalır.

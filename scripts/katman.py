@@ -146,6 +146,16 @@ def fark(ad, bolge, esik=22.0, kaynak=None):
     zon[int(ya * KH):int(yb * KH), int(xa * KW):int(xb * KW)] = True
     m &= zon
     m = ndi.binary_opening(m, iterations=2)
+    if bolge == 'el':
+        # eldiven: renk eli (ten) andırınca fark düşük kalıyor, parmaklar kalıbın teninden geliyordu (pembe eldiven
+        # soluk çıktı). Kalıptaki elin tamamı da katmana girer; eldiven eli bütünüyle örter.
+        hsv = np.asarray(Image.fromarray(base.astype(np.uint8)).convert('HSV'), np.float32) / 255
+        h = hsv[..., 0]
+        el = ((h < 0.12) | (h > 0.95)) & (hsv[..., 1] > 0.15) & (hsv[..., 2] > 0.45)  # ten: turuncu-pembe (mor çizgi değil)
+        el = ndi.binary_opening(el, iterations=2)
+        el[:int(0.40 * KH)] = False
+        el[int(0.62 * KH):] = False
+        m |= ndi.binary_dilation(el, iterations=2)
     m = ndi.binary_closing(m, iterations=6)
     m = ndi.binary_fill_holes(m)
     lab, n = ndi.label(m)
@@ -173,7 +183,13 @@ def fark(ad, bolge, esik=22.0, kaynak=None):
         dolu &= ~ndi.binary_dilation(ten, iterations=4)
         # düzenlenmiş resimde hâlâ arka plan griyse (kolla etek arası) doldurma
         gri = cv2.GaussianBlur(np.sqrt(((img - ARKA) ** 2).sum(-1)), (0, 0), 2) < 9
-        dolu &= ~(ndi.binary_opening(gri, iterations=2) & (alfa < 0.5))
+        gri = ndi.binary_opening(gri, iterations=2) & (alfa < 0.5)
+        # yalnız büyük gri alanlar boşluktur; beyaz tülün griye yakın küçük gölgeleri delik olmasın (beyaz elbise)
+        gl, gn = ndi.label(gri)
+        if gn:
+            gb = ndi.sum(gri, gl, range(1, gn + 1))
+            gri = np.isin(gl, [i + 1 for i, v in enumerate(gb) if v > 4000])
+        dolu &= ~gri
         dolu = ndi.binary_erosion(dolu, iterations=1)
         renk = np.where(dolu[..., None], img, renk)
         alfa = np.where(dolu, 1.0, alfa)

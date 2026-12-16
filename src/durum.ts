@@ -1,7 +1,8 @@
 // Kalıcı durum (localStorage 'hanim-v1'): ayarlar ve Meryem'in son kıyafeti.
-import { BOS, type Kiyafet, esyaBul, bolumu } from './katalog';
+import { BOS, BOLUMLER, type Kiyafet, esyaBul, bolumu } from './katalog';
 
-export type Durum = { v: 1; muzik: boolean; ses: boolean; kiyafet: Kiyafet };
+/** yeniTur: sahnede alkış bitti; bir sonraki giydirme baştan (boş kıyafetle) başlar */
+export type Durum = { v: 1; muzik: boolean; ses: boolean; kiyafet: Kiyafet; yeniTur?: boolean };
 const ANAHTAR = 'hanim-v1';
 
 export function yukle(): Durum {
@@ -11,21 +12,14 @@ export function yukle(): Durum {
     if (!d || d.v !== 1) return bos;
     const k = d.kiyafet || BOS;
     // artık olmayan bir eşya kalmışsa at
-    const var_ = (id: unknown) => (typeof id === 'string' && esyaBul(id) ? id : null);
-    const susler: string[] = Array.isArray(k.susler) ? k.susler.filter((x: unknown) => var_(x)) : [];
-    // eskiden taç çekmecedeydi (süs); artık sol/sağ seçimle giyilen bir parça
-    const tac = var_(k.tac) && bolumu(k.tac) === 'tac' ? k.tac : susler.find((x) => bolumu(x) === 'tac') || null;
-    return {
-      v: 1,
-      muzik: d.muzik !== false,
-      ses: d.ses !== false,
-      kiyafet: {
-        elbise: var_(k.elbise),
-        ayakkabi: var_(k.ayakkabi),
-        tac,
-        susler: susler.filter((x) => !bolumu(x)),
-      },
-    };
+    const var_ = (id: unknown): id is string => typeof id === 'string' && !!esyaBul(id);
+    const susler: string[] = Array.isArray(k.susler) ? k.susler.filter(var_) : [];
+    // eskiden taç ve başörtüsü çekmecedeydi (süs); artık sol/sağ seçimle giyilen parçalar: oraya taşınır
+    const kiyafet = { ...BOS };
+    for (const b of BOLUMLER) kiyafet[b] = var_(k[b]) && bolumu(k[b]) === b ? k[b] : susler.find((x) => bolumu(x) === b) || null;
+    kiyafet.susler = susler.filter((x) => !bolumu(x));
+    if (kiyafet.bas) kiyafet.susler = kiyafet.susler.filter((x) => !x.startsWith('toka'));
+    return { v: 1, muzik: d.muzik !== false, ses: d.ses !== false, kiyafet, yeniTur: d.yeniTur === true };
   } catch {
     return bos;
   }

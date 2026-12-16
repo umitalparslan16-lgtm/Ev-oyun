@@ -1,6 +1,6 @@
 // Hanım Hanımcık: giriş, giydirme (sol/sağ seçim + süs çekmecesi) ve sahne gösterisi.
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { ANA, BOLUMLER, CEKMECE, SUSLER, type Bolum, type Kiyafet, resim, susDegistir, BOS } from './katalog';
+import { ANA, BOLUMLER, CEKMECE, SUSLER, type Bolum, type Esya, type Kiyafet, resim, onizleme, susDegistir, giy as parcaGiy, karistir, BOS } from './katalog';
 import { Meryem, type Pof } from './Meryem';
 import { yukle, sakla, type Durum } from './durum';
 import { ayarla, efekt, ilkDokunus } from './ses';
@@ -25,17 +25,23 @@ export function App() {
     return () => window.removeEventListener('pointerdown', f, { capture: true });
   }, []);
 
+  const [tur, setTur] = useState(0);
   const giy = (k: Kiyafet) => setDurum((d) => ({ ...d, kiyafet: k }));
   const git = (e: Ekran) => {
     efekt('tik');
+    // sahnede alkış bittiyse yeni giydirme baştan başlar: kıyafet sıfır, seçenekler yeniden karışır
+    if (e === 'giydir' && durum.yeniTur) {
+      setDurum((d) => ({ ...d, kiyafet: BOS, yeniTur: false }));
+      setTur((t) => t + 1);
+    }
     setEkran(e);
   };
 
   return (
     <div class={'uygulama ekran-' + ekran}>
       {ekran === 'giris' && <Giris kiyafet={durum.kiyafet} git={git} />}
-      {ekran === 'giydir' && <Giydir kiyafet={durum.kiyafet} giy={giy} git={git} />}
-      {ekran === 'sahne' && <Sahne kiyafet={durum.kiyafet} git={git} />}
+      {ekran === 'giydir' && <Giydir key={tur} kiyafet={durum.yeniTur ? BOS : durum.kiyafet} giy={giy} git={git} />}
+      {ekran === 'sahne' && <Sahne kiyafet={durum.kiyafet} git={git} bitir={() => setDurum((d) => ({ ...d, yeniTur: true }))} />}
       <button class="ayar-dugme" aria-label="Ayarlar" onClick={() => (efekt('tik'), setAyarAcik(true))}>
         ⚙️
       </button>
@@ -92,7 +98,7 @@ function Giris({ kiyafet, git }: { kiyafet: Kiyafet; git: (e: Ekran) => void }) 
   );
 }
 
-/** Bir bölümde sırayla gösterilecek ikililer: 4 elbise → (1,2) (3,4); 3 ayakkabı → (1,2) (3,1) (2,3) */
+/** Bir bölümde sırayla gösterilecek ikililer (karışık listede): 4 eşya → (1,2) (3,4); 5 eşya → (1,2) (3,4) (5,1)… */
 function ikili(n: number, p: number): [number, number] {
   const a = (p * 2) % n;
   return [a, (a + 1) % n];
@@ -100,7 +106,9 @@ function ikili(n: number, p: number): [number, number] {
 
 function Giydir({ kiyafet, giy, git }: { kiyafet: Kiyafet; giy: (k: Kiyafet) => void; git: (e: Ekran) => void }) {
   const [adim, setAdim] = useState<Adim>(kiyafet.elbise ? 'sus' : 'elbise');
-  const [sira, setSira] = useState<Record<Bolum, number>>({ elbise: 0, ayakkabi: 0, tac: 0 });
+  const [sira, setSira] = useState(() => Object.fromEntries(BOLUMLER.map((b) => [b, 0])) as Record<Bolum, number>);
+  // her giydirme turunda seçenekler başka sırayla gelir
+  const [liste] = useState(() => Object.fromEntries(BOLUMLER.map((b) => [b, karistir(ANA[b].esyalar)])) as Record<Bolum, Esya[]>);
   const [pof, setPof] = useState<Pof[]>([]);
   const [yeniId, setYeniId] = useState<string>();
   const sayac = useRef(0);
@@ -117,7 +125,7 @@ function Giydir({ kiyafet, giy, git }: { kiyafet: Kiyafet; giy: (k: Kiyafet) => 
   /** id null: bu parça olmasın (ör. taçsız) */
   const sec = (b: Bolum, id: string | null) => {
     efekt(id ? 'pof' : 'tik');
-    giy({ ...kiyafet, [b]: id });
+    giy(parcaGiy(kiyafet, b, id));
     if (id) patlat(id);
     clearTimeout(ileri.current);
     // seçince kısa bir bakış, sonra sıradaki adım
@@ -188,7 +196,7 @@ function Giydir({ kiyafet, giy, git }: { kiyafet: Kiyafet; giy: (k: Kiyafet) => 
 
       <div class="alt">
         {adim !== 'sus' ? (
-          <SolSag key={adim} bolum={adim} p={sira[adim]} secili={kiyafet[adim]} sec={(id) => sec(adim, id)}
+          <SolSag key={adim} bolum={adim} liste={liste[adim]} p={sira[adim]} secili={kiyafet[adim]} sec={(id) => sec(adim, id)}
             bos={ANA[adim].bos ? () => sec(adim, null) : undefined}
             baska={() => {
               efekt('tik');
@@ -208,10 +216,9 @@ function Giydir({ kiyafet, giy, git }: { kiyafet: Kiyafet; giy: (k: Kiyafet) => 
   );
 }
 
-function SolSag({ bolum, p, secili, sec, baska, bos }: {
-  bolum: Bolum; p: number; secili: string | null; sec: (id: string) => void; baska: () => void; bos?: () => void;
+function SolSag({ bolum, liste: l, p, secili, sec, baska, bos }: {
+  bolum: Bolum; liste: Esya[]; p: number; secili: string | null; sec: (id: string) => void; baska: () => void; bos?: () => void;
 }) {
-  const l = ANA[bolum].esyalar;
   const [a, b] = ikili(l.length, p);
   const ikisi = [l[a], l[b]];
   return (
@@ -223,7 +230,7 @@ function SolSag({ bolum, p, secili, sec, baska, bos }: {
           data-esya={e.id}
           onClick={() => sec(e.id)}
         >
-          <img src={resim(e.id)} alt="" draggable={false} />
+          <img src={onizleme(e.id)} alt="" draggable={false} />
           <span class="ad">{e.ad}</span>
         </button>
       ))}
@@ -233,7 +240,7 @@ function SolSag({ bolum, p, secili, sec, baska, bos }: {
       {bos && (
         <button class="bos-dugme" aria-label={`${ANA[bolum].ad} olmasın`} data-test="bos" onClick={bos}>
           <span>🚫</span>
-          <small>{ANA[bolum].ad.toLocaleLowerCase('tr')}sız</small>
+          <small>{ANA[bolum].bos}</small>
         </button>
       )}
     </div>
@@ -276,7 +283,7 @@ function Konfeti({ n = 40, anahtar }: { n?: number; anahtar: number }) {
 
 type Ucan = { anahtar: number; e: string; x: number; buyuk?: boolean };
 
-function Sahne({ kiyafet, git }: { kiyafet: Kiyafet; git: (e: Ekran) => void }) {
+function Sahne({ kiyafet, git, bitir }: { kiyafet: Kiyafet; git: (e: Ekran) => void; bitir: () => void }) {
   const [destek, setDestek] = useState(0); // 0-100
   const [ucan, setUcan] = useState<Ucan[]>([]);
   const [konfeti, setKonfeti] = useState(1);
@@ -305,6 +312,7 @@ function Sahne({ kiyafet, git }: { kiyafet: Kiyafet; git: (e: Ekran) => void }) 
       if (y >= 100 && d < 100) {
         window.setTimeout(() => {
           setBitti(true);
+          bitir();
           setKonfeti((k) => k + 1);
           efekt('alkis');
         }, 250);

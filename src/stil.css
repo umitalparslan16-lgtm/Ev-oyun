@@ -328,7 +328,7 @@ button:disabled {
 }
 .adimlar {
   display: flex;
-  gap: 4px;
+  gap: 3px;
   flex: 1;
   justify-content: center;
 }
@@ -336,14 +336,16 @@ button:disabled {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 3px 7px;
-  border-radius: 16px;
-  font-size: 1.25rem;
+  padding: 3px 4px;
+  min-width: 0;
+  border-radius: 14px;
+  font-size: 1.2rem;
   background: rgba(255, 255, 255, 0.6);
   position: relative;
 }
 .adim span {
-  font-size: 0.68rem;
+  font-size: 0.56rem;
+  white-space: nowrap;
   font-weight: 800;
   color: #8a5aac;
 }
@@ -395,7 +397,8 @@ button:disabled {
   position: absolute;
   right: 6px;
   top: calc(env(safe-area-inset-top, 0px) + 64px);
-  bottom: 196px;
+  /* boyu içindekiler kadar (başörtüsü ve taç sol/sağ seçime geçince çekmece kısaldı) */
+  max-height: calc(100% - env(safe-area-inset-top, 0px) - 260px);
   width: 62px;
   display: flex;
   flex-direction: column;
@@ -509,7 +512,8 @@ button:disabled {
   pointer-events: none;
   filter: drop-shadow(0 3px 4px rgba(110, 40, 160, 0.2));
 }
-.balon.ayakkabi img {
+.balon.ayakkabi img,
+.balon.eldiven img {
   max-height: 80px;
   flex: none;
   margin: auto 0;
@@ -555,8 +559,8 @@ button:disabled {
   left: 50%;
   bottom: 118px;
   transform: translateX(-50%);
-  width: 52px;
-  padding: 4px 0 3px;
+  min-width: 52px;
+  padding: 4px 6px 3px;
   border-radius: 16px;
   background: #fff;
   box-shadow: 0 3px 0 #d7b1ef, 0 6px 12px rgba(110, 40, 160, 0.2);
@@ -568,7 +572,8 @@ button:disabled {
   z-index: 2;
 }
 .bos-dugme small {
-  font-size: 0.62rem;
+  font-size: 0.6rem;
+  white-space: nowrap;
   font-weight: 800;
   color: #8a5aac;
 }
