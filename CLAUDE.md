@@ -1,4 +1,4 @@
-# Proje notları: giydirme oyunu (adı henüz yok)
+# Proje notları: Hanım Hanımcık (giydirme oyunu)
 
 Bu dosya, projede çalışan Claude oturumlarının ortak hafızasıdır. Her oturumda önce burayı oku.
 Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
@@ -56,13 +56,19 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
   replikleri** olacak.
 - **Seyirciler:** hanımlar (kızlar, anneler, teyzeler).
 - **Görünüş:** Meryem kahverengi uzun saçlı, sakin, zarif; Fıstık kızıl kıvırcık saçlı, çilli, telaşlı.
-- **Oyunun adı:** "Meryem ile Fıstık" ya da "Hanımcık" (karar bekliyor).
+- **Oyunun adı: Hanım Hanımcık.**
 - **Ebeveyn köşesi yok.** Ses/müzik aç-kapa ayarlar düğmesinde. Süre sınırı yok, Drive yedeği yok.
 - **Eğitim:** haritadaki her durakta bir **adap**, bir **kelime** ve bir **ıstılah** öğrenilir.
-- **Kıyafetlerin açılması:** "yıldızla aç" kullanıcıya mantıklı gelmedi; yeni öneri sunuldu (aşağıda karar yazılacak).
+- **Kıyafetlerin açılması: hediye yolu** ("yıldızla aç" kullanıcıya mantıklı gelmedi). Yıldız, para, dükkân yok.
+  Her durağın hikâyesi ona uygun bir hediye kutusuyla biter (nine evi → çiçekli başörtüsü + gül broş, misafir → taç,
+  çarşı → ayakkabı/çanta, kış → mont/atkı, kına → kına kıyafetleri, düğün → nedime/düğün kıyafetleri). Başta dolap dolu
+  (ör. 8-10 elbise, 8 başörtüsü, tokalar, çiçekler, ayakkabılar); hediyeler eklenir. Yarışma kazanılınca küçük sürpriz
+  (gül, toka); kaybedince Fıstık kendi tokalarından birini hediye eder.
+- **Giydirme ekranı:** ana parçalar (elbise, ayakkabı, saç/toka…) **sol/sağ seçimiyle**; **isteğe bağlı süsler**
+  (başörtüsü, gül ve çiçekler, taç, broş, çanta) ekranın kenarındaki çekmecede, dokununca eklenir, yeniden dokununca
+  çıkar. Çiçeklerin yeri sabit seçenekler (saça/başörtüsüne, yakaya/elbiseye, ele buket); sürükle-bırak yok.
+- **Tanıtım resimleri onaylandı:** Meryem `MAHd7Hbjcpc` (beyaz iç elbiseli başlangıç hâli), Fıstık `MAHd7AbPuH8`.
 
 ## Açık sorular
 
 - Eğitim bölümünün ayrıntısı.
-- Oyunun adı (Meryem ile Fıstık / Hanımcık).
-- Kıyafetlerin nasıl açılacağı.
