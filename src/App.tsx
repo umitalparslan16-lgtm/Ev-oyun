@@ -303,10 +303,19 @@ function Sahne({ kiyafet, git, bitir }: { kiyafet: Kiyafet; git: (e: Ekran) => v
     return () => clearInterval(t);
   }, []);
 
+  // ölçer dolunca kalp yerinde kalır (çocuk kalp atmaya devam edebilir); düğmeler kalbin yerinde değil, yanlarda ve
+  // biraz bekleyip çıkar: art arda dokunurken yanlışlıkla "Yeniden giydir"e basılıp başa dönülüyordu (16 Aralık 2026)
+  const [dugmeler, setDugmeler] = useState(false);
+  useEffect(() => {
+    if (!bitti) return;
+    const t = window.setTimeout(() => setDugmeler(true), (window as { __dugmeBekle?: number }).__dugmeBekle ?? 2000);
+    return () => clearTimeout(t);
+  }, [bitti]);
+
   const kalp = () => {
-    if (bitti) return;
     efekt('tik');
     ucur('💖', 42 + Math.random() * 16, true);
+    if (bitti) return;
     setDestek((d) => {
       const y = Math.min(100, d + 10);
       if (y >= 100 && d < 100) {
@@ -351,32 +360,34 @@ function Sahne({ kiyafet, git, bitir }: { kiyafet: Kiyafet; git: (e: Ekran) => v
         ))}
       </div>
       {!bitti ? (
-        <>
-          <div class="destek-ust">
-            <div class="olcer" data-test="olcer">
-              <div class="dolu" style={{ width: `${destek}%` }} />
-            </div>
-            <p class="ipucu acik">Kalbe dokun, Meryem'i alkışlat!</p>
+        <div class="destek-ust">
+          <div class="olcer" data-test="olcer">
+            <div class="dolu" style={{ width: `${destek}%` }} />
           </div>
-          <button class="kalp-dugme" data-test="kalp" aria-label="Kalp gönder" onClick={kalp}>
-            💖
-          </button>
-        </>
+          <p class="ipucu acik">Kalbe dokun, Meryem'i alkışlat!</p>
+        </div>
       ) : (
         <div class="final" data-test="final">
           <div class="pankart">
             <b>Maşallah!</b>
             <span>Meryem çok güzel olmuş 🌸</span>
           </div>
-          <div class="final-dugmeler">
-            <button class="buyuk-dugme" data-test="yeniden" onClick={() => git('giydir')}>
-              👗 Yeniden giydir
-            </button>
-            <button class="kucuk-dugme" onClick={() => git('giris')}>
-              🏠 Ana sayfa
-            </button>
-          </div>
         </div>
+      )}
+      <button class="kalp-dugme" data-test="kalp" aria-label="Kalp gönder" onClick={kalp}>
+        💖
+      </button>
+      {dugmeler && (
+        <>
+          <button class="final-dugme sol" data-test="yeniden" onClick={() => git('giydir')}>
+            <span>👗</span>
+            Yeniden giydir
+          </button>
+          <button class="final-dugme sag" data-test="anasayfa" onClick={() => git('giris')}>
+            <span>🏠</span>
+            Ana sayfa
+          </button>
+        </>
       )}
       <button class="geri sahne-geri" aria-label="Geri" onClick={() => git('giydir')}>
         ⬅️

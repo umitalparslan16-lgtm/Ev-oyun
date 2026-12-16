@@ -113,6 +113,11 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
   - Durumda `kiyafet = { elbise, ayakkabi, eldiven, bas, tac, susler }` (sürüm değişmedi; eski kayıtta süslerdeki taç ve
     başörtüsü `durum.ts` › `yukle` ile kendi adımlarına taşınır).
   - Üstteki 6 adım 393 px'e sığıyor (yazılar 0.56rem). Çekmecenin boyu içindekiler kadar.
+- **Üçüncü tur (16 Aralık 2026, kullanıcı):** ana sayfada Giydir biraz yukarıda, Harita/Yarışma düğmeleri büyük; 🔄 (58 px)
+  ve "olmasın" düğmesi büyüdü. **Sahnede kalp dolunca "Yeniden giydir" kalbin yerinde çıkıyor, çocuk kalbe basmaya devam
+  edince yanlışlıkla başa dönüyordu.** Şimdi: kalp yerinde kalır ve basıldıkça kalp uçurur; "Maşallah!" pankartı üstte;
+  "Yeniden giydir" ve "Ana sayfa" kalbin iki yanında, 2 sn sonra çıkar (testte `window.__dugmeBekle`). Test kalbe basmaya
+  devam etmenin sahneden çıkarmadığını ve düğmelerin kalbin üstüne gelmediğini denetler.
 
 ## Çizim yolu (çalışan yöntem, 16 Aralık 2026)
 

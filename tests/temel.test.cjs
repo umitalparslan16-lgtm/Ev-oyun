@@ -156,6 +156,7 @@ const TAM = { elbise: 'elbise-sari', ayakkabi: 'ayakkabi-altin', eldiven: 'eldiv
 async function alkislat(p) {
   for (let i = 0; i < 10; i++) await p.click('[data-test=kalp]', { force: true });
   await p.waitForSelector('[data-test=final]', { timeout: 3000 });
+  await p.waitForSelector('[data-test=yeniden]', { timeout: 4000 });
 }
 
 test('alkış bitince "Yeniden giydir" baştan başlar: kıyafet sıfır, ilk adım elbise', async () => {
@@ -185,7 +186,7 @@ test('alkıştan sonra ana sayfadan Giydir de yeni tur başlatır; alkıştan ö
   assert.ok((await katmanlar(p)).includes('elbise-sari'));
   await p.click('[data-test=sahneye]');
   await alkislat(p);
-  await p.click('text=Ana sayfa');
+  await p.click('[data-test=anasayfa]');
   await p.waitForSelector('.baslik');
   assert.ok((await katmanlar(p)).includes('elbise-sari'), 'ana sayfada Meryem son kıyafetiyle durur');
   // uygulama kapanıp açılsa da yeni tur bekler
@@ -209,6 +210,20 @@ test('sahne: kalbe dokundukça ölçer dolar, dolunca Maşallah ve alkış', asy
   for (let i = 0; i < 10; i++) await p.click('[data-test=kalp]', { force: true });
   await p.waitForSelector('[data-test=final]', { timeout: 3000 });
   assert.match(await p.textContent('[data-test=final]'), /Maşallah/);
+  // ölçer dolduktan sonra kalbe basmaya devam etmek sahneden çıkarmaz (eskiden "Yeniden giydir" kalbin yerinde çıkıyordu)
+  for (let i = 0; i < 6; i++) await p.click('[data-test=kalp]', { force: true });
+  assert.equal(await p.locator('.sahne').count(), 1);
+  assert.equal(await p.locator('[data-test=yeniden]').count(), 0, 'düğmeler hemen çıkmamalı');
+  await p.waitForSelector('[data-test=yeniden]', { timeout: 4000 });
+  const kutu = (sel) => p.$eval(sel, (e) => { const r = e.getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom]; });
+  const k = await kutu('[data-test=kalp]');
+  for (const sel of ['[data-test=yeniden]', '[data-test=anasayfa]']) {
+    const d = await kutu(sel);
+    assert.ok(d[1] + 10 < k[0] || d[0] > k[1] + 10, `${sel} kalbin yanında değil, üstünde`);
+  }
+  // kalbe basmak hâlâ sahnede tutar
+  await p.click('[data-test=kalp]', { force: true });
+  assert.equal(await p.locator('.sahne').count(), 1);
   const sesler = await p.evaluate(() => window.__sesler);
   assert.ok(sesler.includes('muzik'), 'müzik çalmalı');
   assert.ok(sesler.filter((s) => s === 'alkis').length >= 2, 'girişte ve sonda alkış');
