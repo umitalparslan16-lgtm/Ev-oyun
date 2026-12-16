@@ -119,6 +119,15 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
   "Yeniden giydir" ve "Ana sayfa" kalbin iki yanında, 2 sn sonra çıkar (testte `window.__dugmeBekle`). Test kalbe basmaya
   devam etmenin sahneden çıkarmadığını ve düğmelerin kalbin üstüne gelmediğini denetler.
 
+- **Giydirme odası (16 Aralık 2026, kullanıcı: "arka plan çok sade, yanında küçük bir hayvan olsun, kredi harcamamak için
+  kodla yap"):** `src/Oda.tsx` + `stil.css` (`.oda-*`, `.kemer-*`, `.kedi-*`, `.kus-*`). Hepsi SVG/CSS, resim dosyası yok:
+  lila çizgili-benekli duvar kâğıdı, Meryem'in arkasında altın çerçeveli kemerli pencere (gökyüzü, bulutlar), pembe perdeler,
+  renkli bayrak çelengi, tahta zemin, halı. Odada **kedi yavrusu** (sol altta; mor tasma, altın çan; kuyruk sallar, göz
+  kırpar, dokununca miyavlar, zıplar, 💜 çıkar) ve **mor muhabbet kuşu** (kemerin sol omzunda; dokununca cıvıldar, küçük
+  tur atar). Yeni parça giyilince ikisi de sevinir (`tepki`). Sesler `public/ses/miyav.mp3`, `cik.mp3` (ElevenLabs ses
+  efekti, 4 aday ×8 kredi; kaynaklar `model-kaynak/ses/miyav-a/b`, `cik-a/b`, seçilen miyav-a ve cik-b; -18 LUFS).
+  Test: `temel` › "giydirme odası" (kedi balonların üstüne binmez).
+
 ## Harita (16 Aralık 2026: kullanıcı "haritaya geçelim" dedi; öneri sunuldu, "fikir tamam" bekleniyor, kod yok)
 
 - Öneri: mahalle haritası (tek boyalı resim, aşağıdan yukarı kıvrılan yol), 10 durak sırayla açılır: Ev, Okul, Park,

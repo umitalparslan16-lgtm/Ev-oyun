@@ -3,7 +3,7 @@
 // Tarayıcı dokunulmadan ses çaldırmayabilir: o zaman müzik ilk dokunuşta başlar. Ana ekrana eklenmiş uygulamada
 // Chrome izin veriyorsa açılır açılmaz başlar.
 const MUZIK_SES = 0.32;
-const EFEKT = { pof: 0.8, tik: 0.7, alkis: 0.75 } as const;
+const EFEKT = { pof: 0.8, tik: 0.7, alkis: 0.75, miyav: 0.7, cik: 0.6 } as const;
 export type Efekt = keyof typeof EFEKT;
 
 /** Testler hangi sesin çaldığını görebilsin */

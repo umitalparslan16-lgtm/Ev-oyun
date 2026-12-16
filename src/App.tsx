@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { ANA, BOLUMLER, CEKMECE, SUSLER, type Bolum, type Esya, type Kiyafet, resim, onizleme, susDegistir, giy as parcaGiy, karistir, BOS } from './katalog';
 import { Meryem, type Pof } from './Meryem';
+import { Oda } from './Oda';
 import { yukle, sakla, type Durum } from './durum';
 import { ayarla, efekt, ilkDokunus } from './ses';
 
@@ -111,6 +112,7 @@ function Giydir({ kiyafet, giy, git }: { kiyafet: Kiyafet; giy: (k: Kiyafet) => 
   const [liste] = useState(() => Object.fromEntries(BOLUMLER.map((b) => [b, karistir(ANA[b].esyalar)])) as Record<Bolum, Esya[]>);
   const [pof, setPof] = useState<Pof[]>([]);
   const [yeniId, setYeniId] = useState<string>();
+  const [tepki, setTepki] = useState(0); // odadaki kedi ve kuş her yeni parçada sevinir
   const sayac = useRef(0);
   const ileri = useRef<number>();
   useEffect(() => () => clearTimeout(ileri.current), []);
@@ -119,6 +121,7 @@ function Giydir({ kiyafet, giy, git }: { kiyafet: Kiyafet; giy: (k: Kiyafet) => 
     const anahtar = ++sayac.current;
     setPof((l) => [...l.slice(-3), { anahtar, id }]);
     setYeniId(id);
+    setTepki((t) => t + 1);
     window.setTimeout(() => setPof((l) => l.filter((p) => p.anahtar !== anahtar)), 1300);
   };
 
@@ -169,6 +172,7 @@ function Giydir({ kiyafet, giy, git }: { kiyafet: Kiyafet; giy: (k: Kiyafet) => 
       </div>
 
       <div class="sahne-alani">
+        <Oda tepki={tepki} />
         <Meryem kiyafet={kiyafet} pof={pof} yeniId={yeniId} sinif="giydir-meryem" />
       </div>
 

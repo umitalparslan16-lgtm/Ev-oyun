@@ -326,7 +326,14 @@ button:disabled {
 .giydir {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 45% 40%, #fff 0%, #f6e3ff 40%, #e2c2f5 85%);
+  /* duvar kâğıdı: lila, ince beyaz çizgiler ve benekler (kodla; resim yok) */
+  background-color: #f1dcfb;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.85) 1.6px, transparent 2.2px),
+    radial-gradient(circle, rgba(201, 141, 236, 0.35) 1.4px, transparent 2px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.38) 0 10px, transparent 10px 15px, rgba(255, 255, 255, 0.18) 15px 17px, transparent 17px 34px),
+    radial-gradient(ellipse at 45% 35%, #fff8ff 0%, rgba(255, 248, 255, 0) 60%);
+  background-size: 34px 34px, 34px 34px, auto, auto;
+  background-position: 0 0, 17px 17px, 0 0, 0 0;
   display: flex;
   flex-direction: column;
 }
@@ -388,16 +395,275 @@ button:disabled {
   align-items: flex-end;
   padding-right: 64px;
 }
-.sahne-alani::before {
-  /* ayna/podyum ışığı */
-  content: '';
+/* ---------- Giydirme odası (Oda.tsx): dekor kodla ---------- */
+.oda-zemin {
+  /* tahta zemin; aşağıdaki seçim alanının altına kadar uzanır */
   position: absolute;
+  left: -10px;
+  right: -10px;
+  top: 82%;
+  height: calc(18% + 200px);
+  background: linear-gradient(180deg, rgba(150, 80, 190, 0.18), rgba(150, 80, 190, 0) 12px),
+    repeating-linear-gradient(90deg, #e9c7f2 0 46px, #dfb6ec 46px 48px), #e9c7f2;
+  border-top: 5px solid #fff;
+  box-shadow: 0 -3px 0 #d7a9ea;
+}
+.oda-kemer {
+  position: absolute;
+  top: 3%;
+  bottom: 18%;
+  width: min(66%, 260px);
+  left: calc((100% - 64px) / 2);
+  transform: translateX(-50%);
+}
+.kemer-pencere {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px 999px 10px 10px / 46% 46% 10px 10px;
+  border: 7px solid #fff;
+  box-shadow: 0 0 0 4px #e3b55c, 0 0 0 7px #fff3d0, 0 8px 22px rgba(120, 50, 170, 0.25), inset 0 0 30px rgba(255, 255, 255, 0.9);
+  background: linear-gradient(180deg, #cfe6ff 0%, #e8dcff 55%, #fbe6f6 100%);
+  overflow: hidden;
+}
+.bulut {
+  position: absolute;
+  width: 64px;
+  height: 22px;
+  border-radius: 20px;
+  background: #fff;
+  opacity: 0.9;
+  box-shadow: 18px -10px 0 4px #fff, 38px -2px 0 0 #fff;
+}
+.bulut.b1 {
+  top: 18%;
   left: 8%;
-  right: calc(8% + 64px);
-  bottom: 2%;
-  height: 12%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(200, 130, 240, 0.45), rgba(200, 130, 240, 0) 70%);
+}
+.bulut.b2 {
+  top: 34%;
+  left: 52%;
+  transform: scale(0.75);
+}
+.bulut.b3 {
+  top: 58%;
+  left: 18%;
+  transform: scale(0.6);
+  opacity: 0.7;
+}
+.kemer-cubuk {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.85);
+}
+.kemer-cubuk.dikey {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  margin-left: -2.5px;
+}
+.kemer-cubuk.yatay {
+  left: 0;
+  right: 0;
+  top: 44%;
+  height: 5px;
+}
+.kemer-perde {
+  position: absolute;
+  top: -2%;
+  bottom: 4%;
+  width: 26%;
+  background: repeating-linear-gradient(90deg, #f6a9d0 0 9px, #f9c1de 9px 17px);
+  box-shadow: inset 0 0 12px rgba(190, 60, 140, 0.25);
+}
+.kemer-perde.sol {
+  left: -14%;
+  border-radius: 0 0 60% 10% / 0 0 30% 6%;
+  clip-path: polygon(0 0, 100% 0, 100% 38%, 55% 56%, 70% 100%, 0 100%);
+}
+.kemer-perde.sag {
+  right: -14%;
+  border-radius: 0 0 10% 60% / 0 0 6% 30%;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 30% 100%, 45% 56%, 0 38%);
+}
+.kemer-celenk {
+  position: absolute;
+  left: -16%;
+  right: -16%;
+  width: 132%;
+  top: -4%;
+  height: 16%;
+}
+.oda-hali {
+  position: absolute;
+  bottom: 1%;
+  width: min(62%, 240px);
+  height: 9%;
+  left: calc((100% - 64px) / 2);
+  transform: translateX(-50%);
+}
+.oda-kedi,
+.oda-kus {
+  background: none;
+  padding: 0;
+  border: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.oda-kedi {
+  position: absolute;
+  left: 2px;
+  bottom: 0;
+  width: min(24%, 92px);
+  z-index: 3;
+  transform-origin: 50% 100%;
+}
+.oda-kedi svg,
+.oda-kus svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.oda-kedi.sevin {
+  animation: kedi-hop 0.9s ease-out;
+}
+@keyframes kedi-hop {
+  0% {
+    transform: none;
+  }
+  20% {
+    transform: translateY(2px) scale(1.06, 0.92);
+  }
+  45% {
+    transform: translateY(-22px) scale(0.95, 1.06);
+  }
+  70% {
+    transform: translateY(0) scale(1.05, 0.95);
+  }
+  100% {
+    transform: none;
+  }
+}
+.kedi-kuyruk {
+  transform-origin: 84px 92px;
+  animation: kuyruk 2.6s ease-in-out infinite;
+}
+@keyframes kuyruk {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+.kedi-bas {
+  transform-origin: 60px 70px;
+  animation: kedi-bas 7s ease-in-out infinite;
+}
+@keyframes kedi-bas {
+  0%,
+  40%,
+  100% {
+    transform: rotate(0);
+  }
+  48%,
+  62% {
+    transform: rotate(-7deg);
+  }
+}
+.kedi-goz {
+  transform-origin: 60px 45px;
+  animation: kirp 4.3s infinite;
+}
+.kus-kanat {
+  transform-origin: 18px 28px;
+}
+@keyframes kirp {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+.oda-kalp {
+  position: absolute;
+  bottom: 70%;
+  font-size: 1.3rem;
+  pointer-events: none;
+  animation: kalp-cik 1.4s ease-out forwards;
+}
+@keyframes kalp-cik {
+  from {
+    transform: translate(-50%, 0) scale(0.4);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(-50%, -60px) scale(1.2);
+    opacity: 0;
+  }
+}
+.oda-kus-yer {
+  /* kemerin sol üst omzunda */
+  position: absolute;
+  top: calc(3% + 4px);
+  left: calc((100% - 64px) / 2 - min(33%, 130px) - 6px);
+  width: 46px;
+  z-index: 3;
+}
+.oda-kus {
+  display: block;
+  width: 100%;
+}
+.kus-bas {
+  transform-origin: 42px 24px;
+  animation: kus-bas 5s ease-in-out infinite;
+}
+@keyframes kus-bas {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0);
+  }
+  76%,
+  84% {
+    transform: rotate(-14deg);
+  }
+  90% {
+    transform: rotate(6deg);
+  }
+}
+.oda-kus.uc .kus-govde {
+  animation: kus-uc 1s ease-in-out;
+}
+.oda-kus.uc .kus-kanat {
+  animation: kanat 0.12s linear 8 alternate;
+}
+@keyframes kus-uc {
+  0% {
+    transform: none;
+  }
+  30% {
+    transform: translate(10px, -26px) rotate(-8deg);
+  }
+  60% {
+    transform: translate(26px, -12px) rotate(6deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes kanat {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(-40deg) scaleY(0.8);
+  }
 }
 .giydir-meryem {
   height: 100%;

@@ -22,7 +22,7 @@ test('giriş: başlık, Meryem beyaz iç elbisesiyle, yakında düğmeleri kapal
   assert.equal(await p.locator('.yakinda-sira button:disabled').count(), 2);
   // müzik ve efektler dokunmadan önce iner (ilk dokunuşta beklemeden çalsın; eskiden 3-5 sn gecikiyordu)
   await p.waitForFunction(
-    () => ['muzik', 'pof', 'tik', 'alkis'].every((s) => performance.getEntriesByType('resource').some((e) => e.name.endsWith(`/ses/${s}.mp3`))),
+    () => ['muzik', 'pof', 'tik', 'alkis', 'miyav', 'cik'].every((s) => performance.getEntriesByType('resource').some((e) => e.name.endsWith(`/ses/${s}.mp3`))),
     null,
     { timeout: 5000 },
   );
@@ -198,6 +198,28 @@ test('alkıştan sonra ana sayfadan Giydir de yeni tur başlatır; alkıştan ö
   await p.context().close();
 });
 
+test('giydirme odası: kedi ve kuş; dokununca miyav/cik, yeni parça giyilince sevinirler; balonları kapatmazlar', async () => {
+  const p = await openApp(env);
+  await p.click('[data-test=giydir]');
+  for (const sel of ['.oda-kemer', '.oda-zemin', '[data-test=kedi]', '[data-test=kus]']) assert.ok(await p.isVisible(sel), sel);
+  const kutu = (sel) => p.$eval(sel, (e) => { const r = e.getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom]; });
+  const ust = (a, b) => a[0] < b[1] && b[0] < a[1] && a[2] < b[3] && b[2] < a[3];
+  const kedi = await kutu('[data-test=kedi]');
+  for (const sel of ['.balon.sol', '.balon.sag', '[data-test=baska]']) assert.ok(!ust(kedi, await kutu(sel)), `kedi ${sel} üstünde`);
+  await p.evaluate(() => (window.__sesler = []));
+  await p.click('[data-test=kedi]');
+  await p.waitForSelector('[data-test=kedi].sevin', { timeout: 2000 });
+  assert.ok(await p.$('.oda-kalp'), 'kedinin kalbi çıkmadı');
+  await p.click('[data-test=kus]');
+  await p.waitForSelector('[data-test=kus].uc', { timeout: 2000 });
+  assert.deepEqual((await p.evaluate(() => window.__sesler)).filter((s) => s !== 'muzik'), ['miyav', 'cik']);
+  await p.waitForFunction(() => !document.querySelector('[data-test=kedi].sevin'), null, { timeout: 3000 });
+  await p.click('.balon.sol');
+  await p.waitForSelector('[data-test=kedi].sevin', { timeout: 2000 });
+  assert.deepEqual(p.errors, []);
+  await p.context().close();
+});
+
 test('sahne: kalbe dokundukça ölçer dolar, dolunca Maşallah ve alkış', async () => {
   const p = await openApp(env, {
     durum: { v: 1, muzik: true, ses: true, kiyafet: { elbise: 'elbise-sari', ayakkabi: 'ayakkabi-altin', bas: 'bas-pembe', susler: [] } },
@@ -280,7 +302,7 @@ test('bütün katman resimleri, sesler ve simgeler derlemede var', () => {
   for (const id of Object.keys(yer)) assert.ok(fs.existsSync(path.join(SITE, 'giysi', `${id}.webp`)), id);
   for (const id of Object.keys(yer).filter((x) => x.startsWith('eldiven-')))
     assert.ok(fs.existsSync(path.join(SITE, 'giysi', 'onizle', `${id}.webp`)), `onizle/${id}`);
-  for (const s of ['muzik', 'pof', 'tik', 'alkis']) assert.ok(fs.existsSync(path.join(SITE, 'ses', `${s}.mp3`)), s);
+  for (const s of ['muzik', 'pof', 'tik', 'alkis', 'miyav', 'cik']) assert.ok(fs.existsSync(path.join(SITE, 'ses', `${s}.mp3`)), s);
   for (const s of ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'manifest.webmanifest', 'sw.js'])
     assert.ok(fs.existsSync(path.join(SITE, s)), s);
   const sw = fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8');
