@@ -24,7 +24,8 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
 
 ## Alınan kararlar (16 Aralık 2026)
 
-- **Ana karakter: abla** (~11 yaş görünümlü; çocuklar biraz büyüklerine özenir).
+- **Ana karakter: abla, adı Meryem** (~11 yaş görünümlü; çocuklar biraz büyüklerine özenir).
+- **Rakip: Fıstık** (acemi, komik, sevimli; küçümsenmez).
 - **Tarz: anime** (kullanıcı dört örnekten 1'i seçti). Örnek: Canva media `MAHd66a6PXg`. Diğer denenenler: chibi
   `MAHd622yGRI`, masal kitabı `MAHd68GSwLk`, 3B film `MAHd6ysuz_c`.
 - **Başlangıç kıyafeti:** karakter düz beyaz, uzun bir iç kıyafetle başlar; çocuk onun üstüne giydirir.
@@ -50,6 +51,5 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
 
 ## Açık sorular
 
-- Ablanın ve rakibin adları (öneriler sunuldu, 16 Aralık 2026).
 - Eğitim bölümünün ayrıntısı.
 - Oyunun adı.
