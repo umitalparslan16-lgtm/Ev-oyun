@@ -269,7 +269,8 @@ function Giydir({ kiyafet, giy, git, acik, gorev }: {
       </div>
 
       <div class="cekmece" data-test="cekmece">
-        {CEKMECE.map((g) => (
+        {/* henüz hiç eşyası açılmamış grup (ör. çanta, çarşı durağından önce) görünmez */}
+        {CEKMECE.filter((g) => SUSLER.some((s) => g.turler.includes(s.tur) && acikMi(s, acik))).map((g) => (
           <div class="cekmece-grup" key={g.ad}>
             <div class="cekmece-baslik" title={g.ad}>
               {g.simge}

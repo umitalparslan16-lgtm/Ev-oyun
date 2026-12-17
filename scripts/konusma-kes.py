@@ -17,12 +17,15 @@ KOK = Path(__file__).resolve().parent.parent
 KAY = KOK / 'model-kaynak' / 'konusma'
 CIK = KOK / 'public' / 'konusma'
 SR = 22050
+# Ara sessizliğe hışırtı karışmış partiler: bu aralıklar (sn) bölmeden önce susturulur (17 Aralık 2026, satıcının
+# ilk cümlesinden sonra ~2.4 sn'lik hafif uğultu vardı; kelime zamanlarına göre o arada konuşma yok).
+SUSTUR = {'satici': [(3.45, 5.95)]}
 
 
 def oku(p):
     b = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(p), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
                        capture_output=True, check=True).stdout
-    return np.frombuffer(b, np.float32)
+    return np.frombuffer(b, np.float32).copy()
 
 
 def bol(x, n):
@@ -61,6 +64,8 @@ if __name__ == '__main__':
     toplam = 0
     for p, adlar in parti.items():
         x = oku(KAY / f'{p}.mp3')
+        for t0, t1 in SUSTUR.get(p, []):
+            x[int(t0 * SR):int(t1 * SR)] = 0
         for ad, (a, b) in zip(adlar, bol(x, len(adlar))):
             yaz(x[a:b], ad)
             toplam += (CIK / f'{ad}.mp3').stat().st_size

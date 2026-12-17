@@ -1,15 +1,19 @@
-// Haritanın durakları ve her durağın akışı (17 Aralık 2026: harita + ilk 3 durak).
+// Haritanın durakları ve her durağın akışı (17 Aralık 2026: harita + ilk 3 durak; aynı gün kalan 6 durak).
 // Cümleler data/konusma.json'da (kim, metin); sesleri public/konusma/<id>.mp3 (scripts/konusma-kes.py).
-// Resimler: bina public/harita/<id>.webp, iç mekân public/ic/<id>.webp, edep resimleri public/edep/<a1..b12>.webp.
+// Resimler: bina public/harita/<id>.webp, iç mekân public/ic/<id>.webp, edep resimleri public/edep/<a1..e12>.webp.
 import konusma from '../data/konusma.json';
 
-export type Kim = 'anne' | 'nine' | 'ogretmen' | 'hoca';
+export type Kim = 'anne' | 'nine' | 'ogretmen' | 'hoca' | 'arkadas' | 'teyze' | 'satici' | 'gelin';
 export const KONUSMA = konusma as unknown as Record<string, [Kim, string]>;
 export const KIM: Record<Kim, { ad: string; simge: string }> = {
   anne: { ad: 'Annem', simge: '👩' },
   nine: { ad: 'Ninem', simge: '👵' },
   ogretmen: { ad: 'Öğretmenim', simge: '👩‍🏫' },
   hoca: { ad: 'Hoca hanım', simge: '🧕' },
+  arkadas: { ad: 'Zehra', simge: '👧' },
+  teyze: { ad: 'Hatice teyze', simge: '🧕' },
+  satici: { ad: 'Fatma teyze', simge: '👩‍🦳' },
+  gelin: { ad: 'Esma abla', simge: '👰' },
 };
 
 /** Resimli seçenek: resim public/edep/<r>.webp */
@@ -114,13 +118,124 @@ export const DURAKLAR: Durak[] = [
     istilah: { soz: 'Allah kabul etsin', anlam: 'Namaz kılana, ibadet edene söylenir. Cevabı: Cümlemizden.' },
     hediyeler: ['elbise-krem', 'bas-krem', 'kolye-hilal', 'ayakkabi-krem'],
   },
-  { id: 'park', ad: 'Park', x: 68, hazir: false, simge: '🌳' },
-  { id: 'iftar', ad: 'İftar sofrası', x: 30, hazir: false, simge: '🌙' },
-  { id: 'carsi', ad: 'Çarşı', x: 70, hazir: false, simge: '🛍️' },
-  { id: 'bayram', ad: 'Bayram yeri', x: 32, hazir: false, simge: '🎈' },
-  { id: 'kina', ad: 'Kına gecesi', x: 68, hazir: false, simge: '🪔' },
-  { id: 'dugun', ad: 'Düğün salonu', x: 50, hazir: false, simge: '💐' },
+  {
+    id: 'park', ad: 'Park', x: 68, hazir: true, simge: '🌳', kim: 'arkadas',
+    gorev: 'p_gorev', ipucu: 'Parkta Zehra ile oynayacaksın. Rahat ve güzel giyin.', dugme: '🌳 Parka git',
+    odak: 40, meryem: 'sag', sahip: { x: 18, y: 45 }, karsilama: 'p_karsilama',
+    anlar: [
+      { tur: 'iki', soru: 'p_sira_soru', dogru: { r: 'c1', yazi: 'Sıranı bekle' }, yanlis: { r: 'c2', yazi: 'İtip öne geç' }, hata: 'p_sira_yanlis', aferin: 'p_sira_aferin', edep: 'Oyunda sıranı sabırla bekle.' },
+      { tur: 'iki', soru: 'p_dus_soru', dogru: { r: 'c3', yazi: 'Kaldır, iyi misin de' }, yanlis: { r: 'c4', yazi: 'Gül' }, hata: 'p_dus_yanlis', aferin: 'p_dus_aferin', edep: 'Düşen arkadaşına yardım et, ona gülme.' },
+      { tur: 'iki', soru: 'p_kedi_soru', dogru: { r: 'c5', yazi: 'Su ver' }, yanlis: { r: 'c6', yazi: 'Kuyruğunu çek' }, hata: 'p_kedi_yanlis', aferin: 'p_kedi_aferin', edep: 'Hayvanlara şefkatli davran.' },
+      {
+        tur: 'bul', soru: 'p_bul_soru', aferin: 'p_bul_aferin', edep: 'Çöpünü yere atma, çöp kutusuna at.', hedef: { x: 30, y: 62, e: '🗑️' },
+        esyalar: [{ e: '🥤', x: 12, y: 76 }, { e: '🍌', x: 42, y: 79 }, { e: '📄', x: 62, y: 75 }],
+      },
+      { tur: 'soz', soru: 'p_soz_soru', soz: 'Maşallah, ne güzel olmuş!', cevap: 'p_soz_cevap', edep: 'Güzel bir şey görünce "Maşallah" de.' },
+    ],
+    kapanis: 'p_kapanis', hediyeSoz: 'p_hediye', defterSoz: 'p_defter',
+    kelime: { ad: 'Nezaket', anlam: 'Herkese ve her canlıya kibar, yumuşak davranmak.' },
+    istilah: { soz: 'Maşallah', anlam: 'Allah dilemiş, ne güzel yaratmış. Güzel bir şey görünce söylenir.' },
+    hediyeler: ['elbise-seftali', 'bas-yesil', 'eldiven-yesil', 'kolye-kelebek', 'toka-papatya'],
+  },
+  {
+    id: 'iftar', ad: 'İftar sofrası', x: 30, hazir: true, simge: '🌙', kim: 'teyze',
+    gorev: 'if_gorev', ipucu: 'Evimize iftara misafir geliyor. Misafirini güzel bir kıyafetle karşıla.', dugme: '🌙 Misafiri karşıla',
+    kapi: { tur: 'iki', soru: 'if_kapi_soru', dogru: { r: 'd1', yazi: 'Güler yüzle karşıla' }, yanlis: { r: 'd2', yazi: 'Kaçıp git' }, hata: 'if_kapi_yanlis', aferin: 'if_kapi_aferin', edep: 'Misafirini güler yüzle karşıla, "Hoş geldiniz" de.' },
+    odak: 35, meryem: 'sag', sahip: { x: 12, y: 40 }, karsilama: 'if_karsilama',
+    anlar: [
+      { tur: 'iki', soru: 'if_yer_soru', dogru: { r: 'd3', yazi: 'En güzel yeri ona ver' }, yanlis: { r: 'd4', yazi: 'En güzel yere sen otur' }, hata: 'if_yer_yanlis', aferin: 'if_yer_aferin', edep: 'Misafirine en güzel yeri ver.' },
+      {
+        tur: 'bul', soru: 'if_bul_soru', aferin: 'if_bul_aferin', edep: 'Sofrayı hazırlamaya yardım et.', hedef: { x: 26, y: 44 },
+        esyalar: [{ e: '🍞', x: 10, y: 75 }, { e: '🫒', x: 38, y: 79 }, { e: '💧', x: 60, y: 76 }],
+      },
+      { tur: 'iki', soru: 'if_ezan_soru', dogru: { r: 'd5', yazi: 'Ezanı sabırla bekle' }, yanlis: { r: 'd6', yazi: 'Gizlice ye' }, hata: 'if_ezan_yanlis', aferin: 'if_ezan_aferin', edep: 'Ezanı sabırla bekle, Bismillah ile başla.' },
+      { tur: 'soz', soru: 'if_soz_soru', soz: 'Elhamdülillah!', cevap: 'if_soz_cevap', edep: 'Yemekten sonra "Elhamdülillah" de, şükret.' },
+    ],
+    kapanis: 'if_kapanis', hediyeSoz: 'if_hediye', defterSoz: 'if_defter',
+    kelime: { ad: 'Misafirperverlik', anlam: 'Misafiri sevinçle karşılamak ve ona güzelce ikram etmek.' },
+    istilah: { soz: 'Elhamdülillah', anlam: "Her şey için Allah'a hamdolsun. Yemekten sonra ve sevinince söylenir." },
+    hediyeler: ['elbise-gece', 'bas-lacivert', 'eldiven-altin', 'tac-hilal', 'canta-fener'],
+  },
+  {
+    id: 'carsi', ad: 'Çarşı', x: 70, hazir: true, simge: '🛍️', kim: 'satici',
+    gorev: 'cr_gorev', ipucu: 'Annenle çarşıya gidiyorsun. Güzelce giyin.', dugme: '🛍️ Çarşıya git',
+    odak: 62, meryem: 'sol', sahip: { x: 85, y: 38 }, karsilama: 'cr_karsilama',
+    anlar: [
+      {
+        tur: 'bul', soru: 'cr_bul_soru', aferin: 'cr_bul_aferin', edep: 'Düşen eşyaları topla, sahibine ver.', hedef: { x: 85, y: 40 },
+        esyalar: [{ e: '🧣', x: 36, y: 77 }, { e: '🎀', x: 57, y: 79 }, { e: '🧸', x: 78, y: 75 }],
+      },
+      { tur: 'iki', soru: 'cr_iste_soru', dogru: { r: 'c8', yazi: 'Elindekine razı ol' }, yanlis: { r: 'c7', yazi: 'Her şeyi iste, ağla' }, hata: 'cr_iste_yanlis', aferin: 'cr_iste_aferin', edep: 'Elindekine razı ol, teşekkür et.' },
+      { tur: 'iki', soru: 'cr_para_soru', dogru: { r: 'c9', yazi: 'Fazlayı geri ver' }, yanlis: { r: 'c10', yazi: 'Cebine koy' }, hata: 'cr_para_yanlis', aferin: 'cr_para_aferin', edep: 'Başkasının hakkını alma, dürüst ol.' },
+      { tur: 'soz', soru: 'cr_soz_soru', soz: 'Allah bereket versin!', cevap: 'cr_soz_cevap', edep: 'Alışverişte "Allah bereket versin" de.' },
+      { tur: 'iki', soru: 'cr_yasli_soru', dogru: { r: 'c11', yazi: 'Poşetini taşı' }, yanlis: { r: 'c12', yazi: 'Görmezden gel' }, hata: 'cr_yasli_yanlis', aferin: 'cr_yasli_aferin', edep: 'Yaşlılara yardım et.' },
+    ],
+    kapanis: 'cr_kapanis', hediyeSoz: 'cr_hediye', defterSoz: 'cr_defter',
+    kelime: { ad: 'Dürüstlük', anlam: 'Her zaman doğruyu söylemek, kimsenin hakkını almamak.' },
+    istilah: { soz: 'Allah bereket versin', anlam: 'Allah kazancını bol ve hayırlı etsin. Cevabı: Cümlemize.' },
+    hediyeler: ['canta-mor', 'ayakkabi-sari', 'eldiven-sari', 'kolye-boncuk', 'toka-cilek'],
+  },
+  {
+    id: 'bayram', ad: 'Bayram yeri', x: 32, hazir: true, simge: '🎈', kim: 'nine',
+    gorev: 'b_gorev', ipucu: 'Bugün bayram! En güzel bayramlığını giy.', dugme: '🎈 Bayram yerine git',
+    odak: 38, meryem: 'sag', sahip: { x: 22, y: 48 }, karsilama: 'b_karsilama',
+    anlar: [
+      { tur: 'soz', soru: 'b_soz_soru', soz: 'Bayramınız mübarek olsun!', cevap: 'b_soz_cevap', edep: 'Büyüklerinin bayramını kutla.' },
+      { tur: 'iki', soru: 'b_el_soru', dogru: { r: 'd7', yazi: 'Elini öp' }, yanlis: { r: 'd8', yazi: 'Harçlık iste' }, hata: 'b_el_yanlis', aferin: 'b_el_aferin', edep: 'Bayramda büyüklerinin elini öp.' },
+      { tur: 'iki', soru: 'b_baris_soru', dogru: { r: 'd9', yazi: 'Barış, sarıl' }, yanlis: { r: 'd10', yazi: 'Küs kal' }, hata: 'b_baris_yanlis', aferin: 'b_baris_aferin', edep: 'Küs olduğun arkadaşınla barış.' },
+      {
+        tur: 'bul', soru: 'b_bul_soru', aferin: 'b_bul_aferin', edep: 'Sevincini ve şekerini paylaş.', hedef: { x: 34, y: 54 },
+        esyalar: [{ e: '🍬', x: 13, y: 76 }, { e: '🍭', x: 30, y: 79 }, { e: '🍫', x: 55, y: 75 }],
+      },
+      { tur: 'iki', soru: 'b_komsu_soru', dogru: { r: 'd11', yazi: 'Komşuyu ziyaret et' }, yanlis: { r: 'd12', yazi: 'Atlıkarıncaya koş' }, hata: 'b_komsu_yanlis', aferin: 'b_komsu_aferin', edep: 'Bayramda yalnız kalanları ziyaret et.' },
+    ],
+    kapanis: 'b_kapanis', hediyeSoz: 'b_hediye', defterSoz: 'b_defter',
+    kelime: { ad: 'Kardeşlik', anlam: 'Birbirimizi sevmek, küsleri barıştırmak ve sevinci paylaşmak.' },
+    istilah: { soz: 'Bayramınız mübarek olsun', anlam: 'Bayramınız kutlu ve bereketli olsun. Cevabı: Sizin de bayramınız mübarek olsun.' },
+    hediyeler: ['elbise-fusya', 'bas-fusya', 'ayakkabi-kirmizi', 'tac-pembe', 'canta-kurdele'],
+  },
+  {
+    id: 'kina', ad: 'Kına gecesi', x: 68, hazir: true, simge: '🪔', kim: 'gelin',
+    gorev: 'k_gorev', ipucu: 'Esma ablanın kına gecesine gidiyorsun. Süslü ve güzel giyin.', dugme: '🪔 Kına gecesine git',
+    odak: 64, meryem: 'sol', sahip: { x: 74, y: 46 }, karsilama: 'k_karsilama',
+    anlar: [
+      { tur: 'soz', soru: 'k_soz_soru', soz: 'Allah mesut etsin!', cevap: 'k_soz_cevap', edep: 'Evlenecek olana "Allah mesut etsin" de.' },
+      { tur: 'iki', soru: 'k_el_soru', dogru: { r: 'e1', yazi: 'Sen de el çırp' }, yanlis: { r: 'e2', yazi: 'Köşede telefona bak' }, hata: 'k_el_yanlis', aferin: 'k_el_aferin', edep: 'Sevinçli günde sevince ortak ol.' },
+      {
+        tur: 'bul', soru: 'k_bul_soru', aferin: 'k_bul_aferin', edep: 'Hazırlıklara yardım et.', hedef: { x: 87, y: 59 },
+        esyalar: [{ e: '🕯️', x: 41, y: 77 }, { e: '🕯️', x: 56, y: 79 }, { e: '🕯️', x: 76, y: 75 }],
+      },
+      { tur: 'iki', soru: 'k_aglama_soru', dogru: { r: 'e3', yazi: 'Sarıl, teselli et' }, yanlis: { r: 'e4', yazi: 'Gül' }, hata: 'k_aglama_yanlis', aferin: 'k_aglama_aferin', edep: 'Üzülene sarıl, onu teselli et.' },
+      { tur: 'iki', soru: 'k_ikram_soru', dogru: { r: 'e5', yazi: 'Önce büyüklere ikram et' }, yanlis: { r: 'e6', yazi: 'Önce sen al' }, hata: 'k_ikram_yanlis', aferin: 'k_ikram_aferin', edep: 'İkram ederken büyüklerden başla.' },
+    ],
+    kapanis: 'k_kapanis', hediyeSoz: 'k_hediye', defterSoz: 'k_defter',
+    kelime: { ad: 'Muhabbet', anlam: 'Birbirimizi sevmek ve sevinçli günlerde bir arada olmak.' },
+    istilah: { soz: 'Allah mesut etsin', anlam: 'Allah sizi mutlu etsin. Evlenecek olanlara söylenir. Cevabı: Amin.' },
+    hediyeler: ['elbise-bindalli', 'bas-kirmizi', 'kolye-gerdan', 'eldiven-kirmizi'],
+  },
+  {
+    id: 'dugun', ad: 'Düğün salonu', x: 50, hazir: true, simge: '💐', kim: 'gelin',
+    gorev: 'd_gorev', ipucu: 'Esma ablanın düğününde nedimesin. En güzel kıyafetini giy.', dugme: '💐 Düğüne git',
+    odak: 40, meryem: 'sag', sahip: { x: 27, y: 42 }, karsilama: 'd_karsilama',
+    anlar: [
+      { tur: 'iki', soru: 'd_etek_soru', dogru: { r: 'e7', yazi: 'Eteği özenle tut' }, yanlis: { r: 'e8', yazi: 'Eteğe bas' }, hata: 'd_etek_yanlis', aferin: 'd_etek_aferin', edep: 'Gelinin eteğini özenle tut.' },
+      {
+        tur: 'bul', soru: 'd_bul_soru', aferin: 'd_bul_aferin', edep: 'Sevdiklerine yardım et.', hedef: { x: 27, y: 45 },
+        esyalar: [{ e: '🌹', x: 14, y: 76 }, { e: '🌷', x: 33, y: 79 }, { e: '🌸', x: 58, y: 75 }],
+      },
+      { tur: 'iki', soru: 'd_sofra_soru', dogru: { r: 'e9', yazi: 'Ağzını kapatarak ye' }, yanlis: { r: 'e10', yazi: 'Ağzın doluyken konuş' }, hata: 'd_sofra_yanlis', aferin: 'd_sofra_aferin', edep: 'Sofrada edeplice ye.' },
+      { tur: 'iki', soru: 'd_yalniz_soru', dogru: { r: 'e11', yazi: 'Elinden tut, aramıza al' }, yanlis: { r: 'e12', yazi: 'Sırtını dön' }, hata: 'd_yalniz_yanlis', aferin: 'd_yalniz_aferin', edep: 'Yalnız kalanı aranıza al.' },
+      { tur: 'soz', soru: 'd_soz_soru', soz: 'Allah bir yastıkta kocatsın!', cevap: 'd_soz_cevap', edep: 'Yeni evlenenlere hayır dua et.' },
+    ],
+    kapanis: 'd_kapanis', hediyeSoz: 'd_hediye', defterSoz: 'd_defter',
+    kelime: { ad: 'Vefa', anlam: 'Sevdiklerimizi unutmamak, mutlu günlerinde yanlarında olmak.' },
+    istilah: { soz: 'Allah bir yastıkta kocatsın', anlam: 'Ömür boyu birlikte, mutlu yaşayın. Yeni evlenenlere söylenir. Cevabı: Amin.' },
+    hediyeler: ['elbise-nedime', 'tac-gumus', 'ayakkabi-gumus', 'buket-beyaz', 'toka-inci'],
+  },
 ];
+
+/** Son durak: hediyesi açılınca anne bütün mahalleyi bitirdiği için kutlar (g_son) */
+export const SON = 'dugun';
 
 export const durakBul = (id: string) => DURAKLAR.find((d) => d.id === id);
 
@@ -145,6 +260,7 @@ export function durakSozleri(d: Durak): string[] {
   for (const k of [d.gorev, d.gerek?.soz, d.karsilama, d.kapanis, d.hediyeSoz, d.defterSoz]) if (k) l.push(k);
   if (d.kapi) an(d.kapi);
   d.anlar?.forEach(an);
+  if (d.id === SON) l.push('g_son');
   return l;
 }
 

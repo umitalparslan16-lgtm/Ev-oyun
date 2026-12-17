@@ -210,7 +210,7 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
   sedef elbise, krem başörtüsü, hilal kolye, krem babet. Yeni süs türleri `kolye` (z6) ve `bros` (z8), çekmecede 💎 Takı.
 - Durum (`hanim-v1`, sürüm değişmedi): `acik` (açılan hediyeler), `bitti`, `ilerleme: { [durak]: { asama, an } }`,
   `haritaGordu`. Eski kayıtta giyili ama açılmamış hediye eşyası `yukle()` ile çıkarılır.
-- Konuşmalar: `data/konusma.json` (67 cümle, `{ id: [kim, metin] }`; `g_` genel, `n_` nine, `o_` okul, `c_` cami).
+- Konuşmalar: `data/konusma.json` (ilk 3 durakta 67 cümle, `{ id: [kim, metin] }`; `g_` genel, `n_` nine, `o_` okul, `c_` cami).
   Sesler (ElevenLabs, `eleven_multilingual_v2`): **anne Gülsu Çağıran** `bGmbiluBMaeupKCFxoOk` (17 Aralık 2026'dan beri; önceki Perihan `EVZ9Mv5NEajeG0B2GSD5` beğenilmedi), nine Ayla `5Sv4oz4UmgctrUXTqWne`,
   öğretmen Nazlı `o9DOmAyPjfFu8AfoFAnM`, caminin teyzesi Zeynep `NWc9YnQGIYYS3jEBQKN5`. Aynı sesin cümleleri tek seferde
   `<break time="2.5s" />` ile üretildi (`model-kaynak/konusma/*.mp3`, hangi parçada hangi cümleler: `parti.json`), sonra
@@ -236,8 +236,32 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
   2. ✅ **Altyazıya dokununca yeniden okunur** (🔊 simgesi). Durakta cevabı beklenen bir soru varsa (`*_soru`) yanlış
      cevaptan sonra da soru okunur; doğru cevaptan (`*_aferin`, `*_cevap`) sonra o an yazan cümle (`useKonus` › `tekrar`).
      Haritada ve giydirmede yazan cümle okunur. Test: `harita` › "altyazıya dokununca soru yeniden okunur".
-- Sıradaki: kalan 6 durak (binaları hazır; iç mekân, edep resimleri, hediyeler, konuşmalar
-  gerekir), Ev ve Kış bahçesi, en son yarışma (Fıstık).
+- Sıradaki: Ev ve Kış bahçesi, en son yarışma (Fıstık).
+
+## Kalan 6 durak (17 Aralık 2026, kullanıcı: "Şimdi diğer durakları da aç"; 9 durağın hepsi oynanır)
+
+- Park (ev sahibi arkadaş Zehra; Nezaket, Maşallah), İftar sofrası (misafir Hatice teyze; kapıda iki seçenekli karşılama;
+  Misafirperverlik, Elhamdülillah), Çarşı (dükkâncı Fatma teyze; Dürüstlük, Allah bereket versin), Bayram yeri (nine;
+  Kardeşlik, Bayramınız mübarek olsun), Kına gecesi (gelin Esma abla; Muhabbet, Allah mesut etsin), Düğün salonu (Esma abla;
+  Vefa, Allah bir yastıkta kocatsın). Her birinde 4-5 edep anı (`duraklar.ts`). Kapısı olmayan durak giydirmeden doğrudan
+  içeri geçer. Son durağın hediyesi açılınca anne bütün mahalleyi kutlar (`g_son`, `SON`). Bütün duraklar bitince harita
+  iğnesi son durakta durur.
+- Konuşma önekleri: `p_` park, `if_` iftar, `cr_` çarşı, `b_` bayram, `k_` kına, `d_` düğün (176 cümle). Yeni sesler:
+  Zehra Miren `Nrelr6S9zIOMdQDRRk7Z`, Hatice teyze Ayse `3TVN4XRI2DCgooGeRXCC`, Fatma teyze Gizem `9qwBNIvACdPAhDJU7Ig6`,
+  Esma abla Aylin `hlUWkpYImm6GeTddXpJF`, bayramda nine Ayla. Partiler `anne4-9`, `arkadas`, `teyze`, `satici`, `nine2`,
+  `gelin1-2`. `konusma-kes.py` › `SUSTUR`: sessizliğine uğultu karışmış partide o aralık bölmeden önce susturulur (satıcı).
+- Edep resimleri üç ikon sayfası daha: `ikon-3..5` → `public/edep/c1-c12, d1-d12, e1-e12` (`harita-resim.py`; çerçeve rengi
+  bulunamazsa beyaz olmayan alanlardan kutu bulur). İç mekânlar `ic-park, iftar, carsi, bayram, kina, dugun`.
+- Hediyeler (29 eşya, hepsi `hediye: '<durak>'`): Park elbise-seftali, bas-yesil, eldiven-yesil, kolye-kelebek, toka-papatya ·
+  İftar elbise-gece, bas-lacivert, eldiven-altin, tac-hilal, canta-fener · Çarşı canta-mor, ayakkabi-sari, eldiven-sari,
+  kolye-boncuk, toka-cilek · Bayram elbise-fusya, bas-fusya, ayakkabi-kirmizi, tac-pembe, canta-kurdele · Kına
+  elbise-bindalli, bas-kirmizi, kolye-gerdan, eldiven-kirmizi · Düğün elbise-nedime, tac-gumus, ayakkabi-gumus,
+  buket-beyaz, toka-inci.
+- Yeni süs türü **çanta** (`canta`, z 9, sağ elde; buket sol elde, ikisi birlikte takılır), çekmecede 👜 Çanta. Henüz hiç
+  eşyası açılmamış çekmece grubu görünmez. `katman.py` › `elde` bölgesi: el bölgesi ama kalıbın el teni katmana girmez
+  (çanta ve buket eldivenin üstüne binince eldiveni örtmesin).
+- Test: `harita` › her yeni durak iç mekândan sona, iftarın kapısı, çanta çekmecesi.
+- Harcama: 29 hediye + 6 iç mekân + 3 ikon sayfası ×458 ≈ 17.400 kredi, konuşmalar ~4.840 kredi.
 
 ## Çizim yolu (çalışan yöntem, 16 Aralık 2026)
 

@@ -1,5 +1,6 @@
 // Bütün giysiler ve süsler. Resimler public/giysi/<id>.webp (scripts/katman.py çıkarır), yerleri giysi-yer.json.
-// Katman sırası (z): gövde 1, saç 2, ayakkabı 3, elbise 4, eldiven 5, toka/kolye 6, başörtüsü 7, taç/saç gülü/yaka gülü/broş/göz kırpma 8, buket 9.
+// Katman sırası (z): gövde 1, saç 2, ayakkabı 3, elbise 4, eldiven 5, toka/kolye 6, başörtüsü 7, taç/saç gülü/yaka gülü/broş/göz kırpma 8, buket/çanta 9
+// (buket sol elde, çanta sağ elde: ikisi birlikte olur).
 import yerler from './giysi-yer.json';
 
 export type Yer = { x: number; y: number; w: number; h: number };
@@ -8,7 +9,7 @@ export const YER = yerler as Record<string, Yer>;
 /** Sol/sağ seçimiyle giyilen ana parçalar (sırası üstteki adımların sırası) */
 export type Bolum = 'elbise' | 'ayakkabi' | 'eldiven' | 'bas' | 'tac';
 /** Kenardaki çekmecede, dokununca takılıp çıkarılan süsler */
-export type SusTur = 'toka' | 'cicek-sac' | 'cicek-yaka' | 'buket' | 'kolye' | 'bros';
+export type SusTur = 'toka' | 'cicek-sac' | 'cicek-yaka' | 'buket' | 'kolye' | 'bros' | 'canta';
 
 /** hediye: bu eşya o durağın hediye kutusundan çıkar; o zamana kadar dolapta görünmez (17 Aralık 2026) */
 export type Esya = { id: string; ad: string; z: number; hediye?: string };
@@ -25,6 +26,11 @@ export const ELBISE: Esya[] = [
   { id: 'elbise-nane', ad: 'Bahar dalı', z: 4 },
   { id: 'elbise-lacivert', ad: 'Okul yıldızı', z: 4, hediye: 'okul' },
   { id: 'elbise-krem', ad: 'Sedef', z: 4, hediye: 'cami' },
+  { id: 'elbise-seftali', ad: 'Şeftali papatya', z: 4, hediye: 'park' },
+  { id: 'elbise-gece', ad: 'Yıldızlı gece', z: 4, hediye: 'iftar' },
+  { id: 'elbise-fusya', ad: 'Bayramlık', z: 4, hediye: 'bayram' },
+  { id: 'elbise-bindalli', ad: 'Bindallı', z: 4, hediye: 'kina' },
+  { id: 'elbise-nedime', ad: 'Nedime', z: 4, hediye: 'dugun' },
 ];
 
 export const AYAKKABI: Esya[] = [
@@ -35,6 +41,9 @@ export const AYAKKABI: Esya[] = [
   { id: 'ayakkabi-lila', ad: 'Kalpli topuklu', z: 3 },
   { id: 'ayakkabi-mavi', ad: 'Mavi kurdele', z: 3 },
   { id: 'ayakkabi-krem', ad: 'Altın fiyonk', z: 3, hediye: 'cami' },
+  { id: 'ayakkabi-sari', ad: 'Limon sarısı', z: 3, hediye: 'carsi' },
+  { id: 'ayakkabi-kirmizi', ad: 'Kırmızı rugan', z: 3, hediye: 'bayram' },
+  { id: 'ayakkabi-gumus', ad: 'Gümüş', z: 3, hediye: 'dugun' },
 ];
 
 /** Eldivenler elbisenin kol ucunun üstünde, buketin altında */
@@ -44,6 +53,10 @@ export const ELDIVEN: Esya[] = [
   { id: 'eldiven-mor', ad: 'Lila tül', z: 5 },
   { id: 'eldiven-turkuaz', ad: 'Turkuaz', z: 5 },
   { id: 'eldiven-mavi', ad: 'Bulut mavisi', z: 5, hediye: 'okul' },
+  { id: 'eldiven-yesil', ad: 'Yaprak yeşili', z: 5, hediye: 'park' },
+  { id: 'eldiven-altin', ad: 'Altın', z: 5, hediye: 'iftar' },
+  { id: 'eldiven-sari', ad: 'Güneş sarısı', z: 5, hediye: 'carsi' },
+  { id: 'eldiven-kirmizi', ad: 'Kırmızı saten', z: 5, hediye: 'kina' },
 ];
 
 /** Başörtüsü yüzü de içerir (çizim kalıbın başı yeniden çizilmiş hâli); takılınca saç ve toka görünmez */
@@ -56,6 +69,10 @@ export const BAS: Esya[] = [
   { id: 'bas-pudra', ad: 'Güllü pudra', z: 7, hediye: 'nine' },
   { id: 'bas-mavi', ad: 'Puantiyeli mavi', z: 7, hediye: 'okul' },
   { id: 'bas-krem', ad: 'Altın kenarlı', z: 7, hediye: 'cami' },
+  { id: 'bas-yesil', ad: 'Yeşil bahar', z: 7, hediye: 'park' },
+  { id: 'bas-lacivert', ad: 'Gece mavisi', z: 7, hediye: 'iftar' },
+  { id: 'bas-fusya', ad: 'Fuşya', z: 7, hediye: 'bayram' },
+  { id: 'bas-kirmizi', ad: 'Kırmızı tül', z: 7, hediye: 'kina' },
 ];
 
 export const TAC: Esya[] = [
@@ -63,6 +80,9 @@ export const TAC: Esya[] = [
   { id: 'tac-altin', ad: 'Altın taç', z: 8 },
   { id: 'tac-cicek', ad: 'Çiçek tacı', z: 8 },
   { id: 'tac-mor', ad: 'Yıldızlı taç', z: 8 },
+  { id: 'tac-hilal', ad: 'Hilalli taç', z: 8, hediye: 'iftar' },
+  { id: 'tac-pembe', ad: 'Pembe taç', z: 8, hediye: 'bayram' },
+  { id: 'tac-gumus', ad: 'Gümüş taç', z: 8, hediye: 'dugun' },
 ];
 
 /** bos: bu parça olmadan da olur; seçimde "olmasın" düğmesi çıkar (16 Aralık 2026, kullanıcı istedi) */
@@ -82,10 +102,21 @@ export const SUSLER: Sus[] = [
   { id: 'toka-kelebek', ad: 'Kelebek toka', tur: 'toka', z: 6 },
   { id: 'toka-kurdele', ad: 'Kurdele toka', tur: 'toka', z: 6, hediye: 'nine' },
   { id: 'toka-yildiz', ad: 'Yıldız toka', tur: 'toka', z: 6, hediye: 'okul' },
+  { id: 'toka-papatya', ad: 'Papatya toka', tur: 'toka', z: 6, hediye: 'park' },
+  { id: 'toka-cilek', ad: 'Çilek toka', tur: 'toka', z: 6, hediye: 'carsi' },
+  { id: 'toka-inci', ad: 'İnci toka', tur: 'toka', z: 6, hediye: 'dugun' },
   // kolye başörtüsünün altında kalır (başörtüsü göğsü örter); broş başörtüsünün de üstüne iğnelenir
   { id: 'kolye-inci', ad: 'İnci kolye', tur: 'kolye', z: 6, hediye: 'nine' },
   { id: 'kolye-hilal', ad: 'Hilal kolye', tur: 'kolye', z: 6, hediye: 'cami' },
+  { id: 'kolye-kelebek', ad: 'Kelebek kolye', tur: 'kolye', z: 6, hediye: 'park' },
+  { id: 'kolye-boncuk', ad: 'Boncuk kolye', tur: 'kolye', z: 6, hediye: 'carsi' },
+  { id: 'kolye-gerdan', ad: 'Altın gerdanlık', tur: 'kolye', z: 6, hediye: 'kina' },
   { id: 'bros-gul', ad: 'Gül broş', tur: 'bros', z: 8, hediye: 'nine' },
+  { id: 'buket-beyaz', ad: 'Beyaz gül buketi', tur: 'buket', z: 9, hediye: 'dugun' },
+  // çanta sağ elde (buket sol elde)
+  { id: 'canta-mor', ad: 'Mor çanta', tur: 'canta', z: 9, hediye: 'carsi' },
+  { id: 'canta-fener', ad: 'Fener çanta', tur: 'canta', z: 9, hediye: 'iftar' },
+  { id: 'canta-kurdele', ad: 'Kurdeleli çanta', tur: 'canta', z: 9, hediye: 'bayram' },
 ];
 
 /** Çekmecedeki gruplar (başlık simgesi ve içindekiler) */
@@ -93,6 +124,7 @@ export const CEKMECE: { ad: string; simge: string; turler: SusTur[] }[] = [
   { ad: 'Çiçek', simge: '🌹', turler: ['cicek-sac', 'cicek-yaka', 'buket'] },
   { ad: 'Toka', simge: '🎀', turler: ['toka'] },
   { ad: 'Takı', simge: '💎', turler: ['kolye', 'bros'] },
+  { ad: 'Çanta', simge: '👜', turler: ['canta'] },
 ];
 
 export type Kiyafet = Record<Bolum, string | null> & { susler: string[] };

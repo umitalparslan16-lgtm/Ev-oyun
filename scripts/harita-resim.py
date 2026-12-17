@@ -5,7 +5,7 @@
 
 - bina-<ad>.jpg: gri (#D9D9D9) arka plan silinir, kırpılır → public/harita/<ad>.webp (480 px)
 - ic-<ad>.jpg: iç mekân → public/ic/<ad>.webp (832x1248)
-- ikon-1.jpg / ikon-2.jpg: 3x4 edep resimleri (mor çerçeveli) → public/edep/a1..a12, b1..b12.webp (240 px)
+- ikon-1..5.jpg: 3x4 edep resimleri (mor çerçeveli) → public/edep/a1..a12, b, c, d, e (240 px)
 """
 import sys
 from pathlib import Path
@@ -44,10 +44,14 @@ def ic(ad):
 def ikon(dosya, harf):
     img = np.asarray(Image.open(KAY / dosya).convert('RGB'), np.int16)
     r, g, b = img[..., 0], img[..., 1], img[..., 2]
-    mor = (b - g > 25) & (r - g > 10) & (b > 150)  # lila çerçeve
-    dolu = ndi.binary_fill_holes(ndi.binary_closing(mor, iterations=3))
-    lab, n = ndi.label(dolu)
-    kutu = [s for s in ndi.find_objects(lab) if (s[0].stop - s[0].start) > 300 and (s[1].stop - s[1].start) > 300]
+    def kutular(m):
+        dolu = ndi.binary_fill_holes(ndi.binary_closing(m, iterations=3))
+        lab, n = ndi.label(dolu)
+        return [s for s in ndi.find_objects(lab) if (s[0].stop - s[0].start) > 300 and (s[1].stop - s[1].start) > 300]
+
+    kutu = kutular((b - g > 25) & (r - g > 10) & (b > 150))  # lila çerçeve
+    if len(kutu) != 12:  # çerçeve pembeye kaçmışsa: kartlar beyaz aralıklarla ayrılır, beyaz olmayan her şey kart
+        kutu = kutular(ndi.binary_opening(img.min(-1) < 235, iterations=2))
     kutu.sort(key=lambda s: (round(s[0].start / 200), s[1].start))
     assert len(kutu) == 12, f'{dosya}: {len(kutu)} kutu'
     for i, s in enumerate(kutu):
@@ -61,5 +65,5 @@ if __name__ == '__main__':
         bina(p.stem[5:])
     for p in sorted(KAY.glob('ic-*.jpg')):
         ic(p.stem[3:])
-    ikon('ikon-1.jpg', 'a')
-    ikon('ikon-2.jpg', 'b')
+    for i, harf in enumerate('abcde'):
+        ikon(f'ikon-{i + 1}.jpg', harf)

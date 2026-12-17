@@ -9,7 +9,8 @@ kalıp ile düzenlenmiş resim arasındaki fark, o kıyafetin katmanıdır.
   python3 scripts/katman.py sac bas-mor bas-pembe ...  # başörtülerinden taşan saçı govde'den ayır → sac.webp
   (sıra: govde, fark'lar, en son sac; govde yeniden çıkarılırsa sac da yeniden çalıştırılmalı)
 
-Bölgeler (kalıbın boyuna göre, y oranı): bas (baş ve omuz), govde (boyundan aşağı), ayak, el, tam, taki (kolye, broş).
+Bölgeler (kalıbın boyuna göre, y oranı): bas (baş ve omuz), govde (boyundan aşağı), ayak, el (eldiven), elde (çanta,
+buket), tam, taki (kolye, broş).
   --bacaksiz: kısa çizilmiş etekte görünen bacakları atar (altta kalıbın uzun beyaz iç elbisesi görünür).
 Hepsi kalıpla aynı tuvalde (1664x2496, 2:3) konumlanır; dosya kırpılmış saklanır, yeri src/giysi-yer.json'da yazar.
 """
@@ -35,6 +36,7 @@ BOLGE = {  # y aralığı (kalıbın boyuna oran) ve x aralığı
     'govde': ((0.17, 0.93), (0.0, 1.0)),
     'ayak': ((0.80, 1.0), (0.0, 1.0)),
     'el': ((0.25, 0.75), (0.0, 1.0)),
+    'elde': ((0.25, 0.80), (0.0, 1.0)),  # elde tutulan (çanta, buket): elin teni katmana girmez, eldiven altta görünür
     'tam': ((0.0, 1.0), (0.0, 1.0)),
     'taki': ((0.17, 0.45), (0.0, 1.0)),  # kolye, broş: ince halka; içi (boyun, elbise) doldurulmaz
 }

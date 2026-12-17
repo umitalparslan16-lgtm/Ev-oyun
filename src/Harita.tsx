@@ -21,7 +21,8 @@ export function Harita({ bitti, ilerleme, ilkKez, gordu, sec, git }: Props) {
   const simdi = useMemo(() => {
     const i = DURAKLAR.findIndex((d, j) => acikDurak(j, bitti) && !bitti.includes(d.id));
     if (i >= 0) return i;
-    return Math.max(0, DURAKLAR.findIndex((d) => !bitti.includes(d.id)) - 1);
+    const k = DURAKLAR.findIndex((d) => !bitti.includes(d.id));
+    return k < 0 ? DURAKLAR.length - 1 : Math.max(0, k - 1);
   }, [bitti]);
 
   useEffect(() => {

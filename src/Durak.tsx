@@ -1,7 +1,7 @@
 // Bir durağın akışı (17 Aralık 2026): görev → (giydirme App'te) → kapı → içeri (ev sahibi karşılar, edep anları)
 // → kapanış → Edep Defteri sayfası → hediye kutusu. Her bölümden sonra yer saklanır (ilerle).
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { type An, type Durak, type Kart, KIM, KONUSMA, edepler } from './duraklar';
+import { type An, type Durak, type Kart, KIM, KONUSMA, edepler, SON } from './duraklar';
 import { type Kiyafet, karistir, onizleme, esyaBul } from './katalog';
 import { Meryem } from './Meryem';
 import { type Asama } from './durum';
@@ -483,7 +483,9 @@ function Hediye({ durak, an, hediyeAc, cik, giydir }: Props) {
       }, 500 + i * 550)
     );
     window.setTimeout(() => {
-      soyle('g_dolap').then(() => setDugme(true), () => {});
+      soyle('g_dolap')
+        .then(() => (durak.id === SON ? soyle('g_son') : undefined))
+        .then(() => setDugme(true), () => {});
     }, 500 + l.length * 550);
   };
   return (
