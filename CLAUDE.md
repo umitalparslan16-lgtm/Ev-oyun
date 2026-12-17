@@ -133,8 +133,11 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
 - Öneri: mahalle haritası (tek boyalı resim, aşağıdan yukarı kıvrılan yol), 10 durak sırayla açılır: Ev, Okul, Park,
   Nine evi, Çarşı, İftar sofrası, Bayram yeri, Kış bahçesi, Kına gecesi, Düğün salonu.
 - **Kullanıcının kararları (16 Aralık 2026, akşam):**
-  - Görünüş: Hüdhüd ile Kur'an'ın harita sayfası gibi (`Ev-e-lence/src/screens/Home.tsx` › `MapView`: duraklar aşağıdan
-    yukarı kıvrılan yolda, kaydırılır, sonda "yakında" durakları).
+  - Görünüş: **örnek oyunun harita sayfası gibi** (kullanıcının gönderdiği ekran görüntüsü, 17 Aralık 2026'da düzeltti;
+    "eski oyun" = örnek oyun, Hüdhüd değil): yeşil çimenli, renkli, yukarıdan çapraz (izometrik) bakılan bir mahalle;
+    aşağıdan yukarı kıvrılan pembe-bej yol, yolun iki yanında büyük, ayrıntılı binalar (bahçe, çeşme, ağaç, bank, fener),
+    yolda yuvarlak durak düğmeleri (kilitli gri + kilit, açık sarı + numara), şu anki durakta karakterin yüzlü konum iğnesi.
+    Kopyalanmaz: binalar, renkler, yerleşim bizim.
   - **Cami** eklenir. Sıra: Nine evi, Okul, Cami, Park, İftar sofrası, Çarşı, Bayram, Kına gecesi, Düğün salonu (kullanıcı
     "…" ile bitirdi; Ev ve Kış bahçesi listede yok, sonrası belki eklenecek).
   - **Anlatıcı: anne sesi.**
