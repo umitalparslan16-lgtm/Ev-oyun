@@ -11,23 +11,41 @@ import { efekt, konus, sus } from './ses';
 function useKonus() {
   const [id, setId] = useState<string | null>(null);
   const canli = useRef(true);
+  // cevabı beklenen soru: yanlış cevaptan sonra da altyazıya dokununca bu soru yeniden okunur
+  const soru = useRef<string | null>(null);
   useEffect(() => () => ((canli.current = false), sus()), []);
   const soyle = (k: string) => {
     setId(k);
+    if (/_soru$/.test(k)) soru.current = k;
+    else if (/_(aferin|cevap)$/.test(k)) soru.current = null;
     return konus(k).then(() => {
       if (!canli.current) return Promise.reject(new Error('kapandı'));
     });
   };
-  return { id, soyle };
+  /** Altyazıya dokununca: soru varsa soru, yoksa yazan cümle yeniden okunur */
+  const tekrar = () => {
+    const k = soru.current ?? id;
+    if (!k) return;
+    setId(k);
+    konus(k);
+  };
+  return { id, soyle, tekrar };
 }
 
-export function Altyazi({ id }: { id: string | null }) {
+/** Konuşmanın yazısı. Dokununca cümle yeniden okunur (çocuk soruyu bir daha dinlemek isteyebilir). */
+export function Altyazi({ id, tekrar }: { id: string | null; tekrar?: () => void }) {
   if (!id || !KONUSMA[id]) return null;
   const [kim, metin] = KONUSMA[id];
+  const dokun = () => {
+    efekt('tik');
+    if (tekrar) tekrar();
+    else konus(id);
+  };
   return (
-    <div class={'altyazi kim-' + kim} data-test="altyazi" data-soz={id}>
+    <div class={'altyazi kim-' + kim} data-test="altyazi" data-soz={id} role="button" aria-label="Yeniden dinle" onClick={dokun}>
       <span class="altyazi-kim">{KIM[kim].simge}</span>
       <p>{metin}</p>
+      <span class="altyazi-tekrar" aria-hidden="true">🔊</span>
     </div>
   );
 }
@@ -87,7 +105,7 @@ export function DurakEkran(p: Props) {
 }
 
 function Gorev({ durak, ilerle }: Props) {
-  const { id, soyle } = useKonus();
+  const { id, soyle, tekrar } = useKonus();
   useEffect(() => {
     soyle(durak.gorev!).catch(() => {});
   }, []);
@@ -97,7 +115,7 @@ function Gorev({ durak, ilerle }: Props) {
       <img class="dis-bina" src={`./harita/${durak.id}.webp`} alt={durak.ad} />
       <h2 class="dis-ad">{durak.ad}</h2>
       <div class="dis-panel">
-        <Altyazi id={id} />
+        <Altyazi id={id} tekrar={tekrar} />
         <button class="buyuk-dugme" data-test="hazirlan" onClick={() => (efekt('tik'), ilerle('giydir'))}>
           👗 Hazırlanalım
         </button>
@@ -108,7 +126,7 @@ function Gorev({ durak, ilerle }: Props) {
 
 /** Kapının önü: sıralı edep (ör. kapıyı çal → selam ver → ayakkabı) */
 function Kapi({ durak, kiyafet, ilerle }: Props) {
-  const { id, soyle } = useKonus();
+  const { id, soyle, tekrar } = useKonus();
   const [acilis, setAcilis] = useState(false);
   const bitti = () => {
     setAcilis(true);
@@ -121,7 +139,7 @@ function Kapi({ durak, kiyafet, ilerle }: Props) {
       <img class="dis-bina" src={`./harita/${durak.id}.webp`} alt={durak.ad} />
       <Meryem kiyafet={kiyafet} sinif="kapi-meryem" />
       <div class="dis-panel">
-        <Altyazi id={id} />
+        <Altyazi id={id} tekrar={tekrar} />
         <AnPanel an={durak.kapi!} soyle={soyle} bitti={bitti} />
       </div>
       {acilis && <KapiAcilis />}
@@ -140,7 +158,7 @@ function KapiAcilis() {
 
 /** İç mekân: ev sahibi karşılar, sonra edep anları sırayla */
 function Ic({ durak, kiyafet, an, ilerle }: Props) {
-  const { id, soyle } = useKonus();
+  const { id, soyle, tekrar } = useKonus();
   const kalp = useKalp();
   const [hazir, setHazir] = useState(false);
   const [zipla, setZipla] = useState(0);
@@ -186,7 +204,7 @@ function Ic({ durak, kiyafet, an, ilerle }: Props) {
         )}
       </div>
       <div class="ic-panel">
-        <Altyazi id={id} />
+        <Altyazi id={id} tekrar={tekrar} />
         {hazir && simdiki && simdiki.tur !== 'bul' && (
           <AnPanel key={an} an={simdiki} soyle={soyle} bitti={sonraki} sevin={sevin} soyledi={setBalon} />
         )}
@@ -360,7 +378,7 @@ function Bul({ an, soyle, sevin, durum }: { an: Extract<An, { tur: 'bul' }>; soy
 }
 
 function Kapanis({ durak, ilerle }: Props) {
-  const { id, soyle } = useKonus();
+  const { id, soyle, tekrar } = useKonus();
   const [devam, setDevam] = useState(false);
   const l = edepler(durak);
   useEffect(() => {
@@ -382,7 +400,7 @@ function Kapanis({ durak, ilerle }: Props) {
         </ul>
       </div>
       <div class="ic-panel">
-        <Altyazi id={id} />
+        <Altyazi id={id} tekrar={tekrar} />
         {devam && (
           <button class="buyuk-dugme" data-test="deftere" onClick={() => (efekt('tik'), ilerle('defter'))}>
             📖 Deftere yaz
@@ -421,7 +439,7 @@ export function DefterSayfa({ durak, onClick }: { durak: Durak; onClick?: () => 
 }
 
 function DefterAsama({ durak, ilerle }: Props) {
-  const { id, soyle } = useKonus();
+  const { id, soyle, tekrar } = useKonus();
   const [devam, setDevam] = useState(false);
   useEffect(() => {
     soyle(durak.defterSoz!)
@@ -432,7 +450,7 @@ function DefterAsama({ durak, ilerle }: Props) {
     <div class="defter-asama">
       <DefterSayfa durak={durak} />
       <div class="ic-panel">
-        <Altyazi id={id} />
+        <Altyazi id={id} tekrar={tekrar} />
         {devam && (
           <button class="buyuk-dugme" data-test="hediyeye" onClick={() => (efekt('tik'), ilerle('hediye'))}>
             🎁 Hediyemi al
@@ -444,7 +462,7 @@ function DefterAsama({ durak, ilerle }: Props) {
 }
 
 function Hediye({ durak, an, hediyeAc, cik, giydir }: Props) {
-  const { id, soyle } = useKonus();
+  const { id, soyle, tekrar } = useKonus();
   const l = durak.hediyeler!;
   const onceden = an === 1; // kutu daha önce açılmış (sayfa yenilendi)
   const [acik, setAcik] = useState(onceden);
@@ -486,7 +504,7 @@ function Hediye({ durak, an, hediyeAc, cik, giydir }: Props) {
         </div>
       )}
       <div class="ic-panel">
-        <Altyazi id={id} />
+        <Altyazi id={id} tekrar={tekrar} />
         {dugme && (
           <div class="hediye-dugmeler">
             <button class="buyuk-dugme" data-test="hemen-giydir" onClick={() => (efekt('tik'), giydir())}>

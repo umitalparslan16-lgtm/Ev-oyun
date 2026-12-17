@@ -227,7 +227,15 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
   defter, bütün dosyaların yayında olması). Sonsuz zıplayan düğmeler (durak yuvarlağı, söz balonu, bulunacak eşya, kutu)
   Playwright'ta "stabil değil" diye tıklanamıyor: test bunların animasyonunu kapatan bir stil ekler.
 - Harcama (ElevenLabs): 9 bina ×~305, 12 hediye ×458, 3 iç mekân + 2 ikon sayfası ×458, konuşmalar ~2.740 kredi.
-- Sıradaki: kullanıcı Redmi'de dener. Sonra kalan 6 durak (binaları hazır; iç mekân, edep resimleri, hediyeler, konuşmalar
+- **Kullanıcı Redmi'de denedi (17 Aralık 2026): "Hepsi gayet güzel."** İki istek:
+  1. **Anlatıcı (Perihan) beğenilmedi:** "boğuk, yavaş, yaşlı". İstenen: genç, dinamik, enerjik, canlı, tatlı, çocuklara
+     göre. Aynı cümleyle 4 aday gönderildi (`model-kaynak/ses-aday/`): 1 Aylin `hlUWkpYImm6GeTddXpJF`, 2 Duygu C
+     `Rnbz9MZgX4nkmTzXgezp`, 3 Miren `Nrelr6S9zIOMdQDRRk7Z`, 4 Gülsu Çağıran `bGmbiluBMaeupKCFxoOk` (her biri ~59 kredi).
+     Kullanıcının seçimi bekleniyor; seçilince 48 anne cümlesi (`anne1-3` partileri) o sesle yeniden üretilip kesilecek.
+  2. ✅ **Altyazıya dokununca yeniden okunur** (🔊 simgesi). Durakta cevabı beklenen bir soru varsa (`*_soru`) yanlış
+     cevaptan sonra da soru okunur; doğru cevaptan (`*_aferin`, `*_cevap`) sonra o an yazan cümle (`useKonus` › `tekrar`).
+     Haritada ve giydirmede yazan cümle okunur. Test: `harita` › "altyazıya dokununca soru yeniden okunur".
+- Sıradaki: kalan 6 durak (binaları hazır; iç mekân, edep resimleri, hediyeler, konuşmalar
   gerekir), Ev ve Kış bahçesi, en son yarışma (Fıstık).
 
 ## Çizim yolu (çalışan yöntem, 16 Aralık 2026)

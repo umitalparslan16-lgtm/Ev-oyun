@@ -1564,6 +1564,9 @@ button:disabled {
   z-index: 6;
   pointer-events: none;
 }
+.harita-altyazi .altyazi {
+  pointer-events: auto;
+}
 
 /* altyazı: konuşanın simgesi + söz */
 .altyazi {
@@ -1576,7 +1579,23 @@ button:disabled {
   box-shadow: 0 4px 14px rgba(80, 30, 120, 0.22);
   animation: belir-alt 0.3s ease-out;
 }
+.altyazi:active {
+  transform: scale(0.97);
+}
+.altyazi-tekrar {
+  flex: none;
+  align-self: center;
+  margin-left: auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  background: #f3e1ff;
+}
 .altyazi p {
+  flex: 1;
   margin: 0;
   font-size: 1rem;
   font-weight: 700;

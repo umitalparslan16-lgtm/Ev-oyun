@@ -248,6 +248,35 @@ test('yarıda kalan durak kaldığı yerden sürer; bitmiş durak yeniden oynan�
   await p.context().close();
 });
 
+test('altyazıya dokununca soru yeniden okunur (yanlış cevaptan sonra da soru gelir)', async () => {
+  const p = await ac(bos({ ilerleme: { nine: { asama: 'ic', an: 1 } } }));
+  await haritayaGit(p);
+  await p.click('[data-durak=nine]');
+  await asamaBekle(p, 'ic');
+  await p.waitForSelector('[data-test=altyazi][data-soz=n_el_soru]');
+  await p.click('.kart[data-kart=a5]'); // yanlış
+  await p.waitForSelector('[data-test=altyazi][data-soz=n_el_yanlis]');
+  await p.evaluate(() => (window.__sesler = []));
+  await p.click('[data-test=altyazi]');
+  await p.waitForSelector('[data-test=altyazi][data-soz=n_el_soru]');
+  assert.ok((await sesler(p)).includes('k:n_el_soru'));
+  // doğru cevaptan sonra dokunmak o an yazan cümleyi (aferin) okur
+  await p.click('.kart[data-kart=a4]');
+  await p.waitForSelector('[data-test=altyazi][data-soz=n_el_aferin]');
+  await p.evaluate(() => (window.__sesler = []));
+  await p.click('[data-test=altyazi]');
+  await konustu(p, 'n_el_aferin');
+  // haritadaki yazı da dokununca yeniden okunur
+  await p.click('[data-test=durak-cik]');
+  await p.click('[data-durak=okul]');
+  await konustu(p, 'g_kilit');
+  await p.evaluate(() => (window.__sesler = []));
+  await p.click('.harita-altyazi [data-test=altyazi]');
+  await konustu(p, 'g_kilit');
+  assert.deepEqual(p.errors, []);
+  await p.context().close();
+});
+
 test('Edep Defteri: biten durakların sayfaları; sayfaya dokununca anne okur', async () => {
   const p = await ac(bos({ bitti: ['nine', 'okul'] }));
   await haritayaGit(p);
