@@ -211,7 +211,7 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
 - Durum (`hanim-v1`, sürüm değişmedi): `acik` (açılan hediyeler), `bitti`, `ilerleme: { [durak]: { asama, an } }`,
   `haritaGordu`. Eski kayıtta giyili ama açılmamış hediye eşyası `yukle()` ile çıkarılır.
 - Konuşmalar: `data/konusma.json` (67 cümle, `{ id: [kim, metin] }`; `g_` genel, `n_` nine, `o_` okul, `c_` cami).
-  Sesler (ElevenLabs, `eleven_multilingual_v2`): **anne Perihan** `EVZ9Mv5NEajeG0B2GSD5`, nine Ayla `5Sv4oz4UmgctrUXTqWne`,
+  Sesler (ElevenLabs, `eleven_multilingual_v2`): **anne Gülsu Çağıran** `bGmbiluBMaeupKCFxoOk` (17 Aralık 2026'dan beri; önceki Perihan `EVZ9Mv5NEajeG0B2GSD5` beğenilmedi), nine Ayla `5Sv4oz4UmgctrUXTqWne`,
   öğretmen Nazlı `o9DOmAyPjfFu8AfoFAnM`, caminin teyzesi Zeynep `NWc9YnQGIYYS3jEBQKN5`. Aynı sesin cümleleri tek seferde
   `<break time="2.5s" />` ile üretildi (`model-kaynak/konusma/*.mp3`, hangi parçada hangi cümleler: `parti.json`), sonra
   `python3 scripts/konusma-kes.py` sessizliklerden böler (sayı tutmazsa durur), -17 LUFS → `public/konusma/<id>.mp3` (~2 MB).
@@ -231,7 +231,8 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
   1. **Anlatıcı (Perihan) beğenilmedi:** "boğuk, yavaş, yaşlı". İstenen: genç, dinamik, enerjik, canlı, tatlı, çocuklara
      göre. Aynı cümleyle 4 aday gönderildi (`model-kaynak/ses-aday/`): 1 Aylin `hlUWkpYImm6GeTddXpJF`, 2 Duygu C
      `Rnbz9MZgX4nkmTzXgezp`, 3 Miren `Nrelr6S9zIOMdQDRRk7Z`, 4 Gülsu Çağıran `bGmbiluBMaeupKCFxoOk` (her biri ~59 kredi).
-     Kullanıcının seçimi bekleniyor; seçilince 48 anne cümlesi (`anne1-3` partileri) o sesle yeniden üretilip kesilecek.
+     ✅ **Kullanıcı Gülsu'yu seçti** ("Gülsu sesi güzel"). 48 anne cümlesi (`anne1-3` partileri) Gülsu ile yeniden üretilip
+     kesildi (~2.160 kredi; Gülsu saniyede ~16 harf okuyor, Perihan'dan hızlı).
   2. ✅ **Altyazıya dokununca yeniden okunur** (🔊 simgesi). Durakta cevabı beklenen bir soru varsa (`*_soru`) yanlış
      cevaptan sonra da soru okunur; doğru cevaptan (`*_aferin`, `*_cevap`) sonra o an yazan cümle (`useKonus` › `tekrar`).
      Haritada ve giydirmede yazan cümle okunur. Test: `harita` › "altyazıya dokununca soru yeniden okunur".
