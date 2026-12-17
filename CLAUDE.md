@@ -140,17 +140,49 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
     Kopyalanmaz: binalar, renkler, yerleşim bizim.
   - **Cami** eklenir. Sıra: Nine evi, Okul, Cami, Park, İftar sofrası, Çarşı, Bayram, Kına gecesi, Düğün salonu (kullanıcı
     "…" ile bitirdi; Ev ve Kış bahçesi listede yok, sonrası belki eklenecek).
-  - **Anlatıcı: anne sesi.**
+  - **Anlatıcı: anne sesi** (17 Aralık 2026: ElevenLabs'ten bir kadın sesi seçilecek).
   - **Hediyeler çok az:** her durakta **en az 3 parça** (yer yer 4-5): bir ana parça + yanında başka parçalar (ayakkabı,
     toka, çiçek, eldiven, kolye…). Dolaptaki eksik renkler (taç, eldiven, başörtüsü) bu hediyelerle tamamlanır. Yeni
-    türler gerekir: kolye, çanta, broş, daha çok toka. Durak başına hediye listesi önerildi, onay bekliyor.
-  - Durak akışını kullanıcı hâlâ düşünüyor ("Akış ise… düşünüyorum"). Kod yok.
+    türler gerekir: kolye, çanta, broş, daha çok toka. **Hediye tablosu kullanıcıya "şimdilik güzel" geldi (17 Aralık):**
+    Nine evi: pudra güllü başörtüsü + inci kolye, gül broş, kurdeleli toka · Okul: lacivert-beyaz yakalı elbise + mavi
+    başörtüsü, mavi eldiven, yıldız toka · Cami: krem sedef işlemeli elbise + altın kenarlı krem başörtüsü, hilal kolye,
+    krem babet · Park: şeftali papatyalı elbise + yeşil başörtüsü, yeşil eldiven, kelebek kolye, papatya toka · İftar: gece
+    mavisi yıldızlı elbise + lacivert başörtüsü, altın eldiven, hilalli taç, fener çanta · Çarşı: mor çanta + sarı ayakkabı,
+    sarı eldiven, boncuk kolye, çilek toka · Bayram: fuşya bayramlık + fuşya başörtüsü, kırmızı rugan ayakkabı, pembe taç,
+    kurdeleli çanta · Kına: mor kadife bindallı + kırmızı tül başörtüsü, altın gerdanlık, kırmızı eldiven · Düğün: lila tül
+    nedime elbisesi + gümüş taç, gümüş ayakkabı, beyaz gül buketi, inci toka.
+  - **Ev ve Kış bahçesi** sonlara doğru eklenir (17 Aralık).
+  - **Akış (17 Aralık, kullanıcı):** öneri 1-3 (hikâye, giydirme, gösteri) güzel. Gösteri mekânın önünde ya da **içinde**:
+    giydirme bitince Meryem binanın kapısından **içeri girer** (camiye, ninenin evine) ve gösteri içeride olur.
+    **Adap anı genişletilmeli:** her durakta 3-5 edep, birçok örnekle (ör. nine evinde: görünce ilk ne yapılır, nasıl
+    oturulur, nasıl konuşulur, gürültü yapmamak; camide cami edebi; bir yerde misafirperverlik çok örnekle). Yeni plan
+    önerildi (aşağıdaki "Durak planı (taslak 2)"), "fikir tamam" bekleniyor. Kod yok.
 - Durak akışı (~3-5 dk): kısa resimli hikâye + anlatıcı sesi (görev: "nineni ziyarete gidiyoruz") → giydirme (aynı ekran,
   görevle ilgili nazik ipucu; puan yok) → o mekânın önünde gösteri (sahne yerine; oradakiler kalp atar) → adap anı (iki
   resimli seçenek; yanlışta ceza yok, nazik açıklama ve yeniden seçme) → kelime kartı + ıstılah albüme → hediye kutusu.
 - Durak başına adap / kelime / ıstılah taslağı sunuldu (aşağıdaki sohbette); kullanıcının düzeltmesi bekleniyor.
 - Sorular: ıstılahtan kastı (önerim: o durumda söylenen dinî söz: Bismillah, Selâmün aleyküm, Maşallah…), anlatıcı kim,
   önce kaç durakla başlanacağı (önerim 3 durak + harita, Redmi'de deneme).
+
+### Durak planı (taslak 2, 17 Aralık 2026; onay bekliyor)
+
+- Akış (~6-8 dk, her bölümden sonra kaldığı yer saklanır): 1) Haritada bina büyür, anne sesiyle görev ("Bugün ninemizi
+  ziyarete gidiyoruz"). 2) Giydirme: üstte görev kartı; bazı yerlerde edep giydirmenin içinde (camiye başörtüsüz
+  gidilmez: anne nazikçe başörtüsü adımını açar). Düğme "Sahneye çık" yerine "Camiye gir" vb. 3) **İçeri giriş:** binanın
+  kapısına yaklaşma (resim büyür), kapı açılır, içeri geçiş; iç mekân resmi (ninenin oturma odası, caminin içi), içerideki
+  kişiler kalp/çiçek atar. 4) **Edep yolculuğu:** 4-5 küçük an; her an farklı oyun: iki resimden doğruyu seçme, sırayla
+  dokunma (ayakkabıyı çıkar → sağ ayakla gir), odada bulup dokunma (ninenin düşen gözlüğü), sessiz/gürültülü seçme,
+  sözü söyleme (Meryem "Esselâmü aleyküm" der, nine cevap verir). Yanlışta ceza yok: anne açıklar, yeniden dener. Doğruda
+  Meryem o işi yapar, içerideki kişi sevinir. 5) Kapanış: anne bir cümleyle toparlar, **Edep defteri** sayfası (kelime,
+  ıstılah, öğrenilen edeplerin resimleri; dokununca anne sesi) albüme girer, hediye kutusu tek tek açılır.
+- Görsel maliyet planı: her durağa bina dışı + iç mekân (2 resim) + edep resimleri tek "ikon sayfası"nda (bir resimde
+  ~12 küçük resim, betikle kesilir): 9 durak × 3 = 27 resim (~12 bin kredi) + 38 hediye (~17 bin) + anne sesi.
+- Durak başına edep taslağı (kullanıcıya sunuldu): Nine evi (Saygı; "Esselâmü aleyküm"), Okul (Düzen/öğrenmek;
+  "Bismillah"), Cami (cami edebi; "Allah kabul etsin"), Park (paylaşmak, sıra; "Maşallah"), İftar sofrası
+  (misafirperverlik, şükür; "Bismillah / Elhamdülillah"), Çarşı (dürüstlük, kanaat; "Bereket versin"), Bayram (sevinci
+  paylaşmak, barışmak; "Bayramınız mübarek olsun"), Kına gecesi (muhabbet; "Allah mesut etsin"), Düğün (tebrik, hayır dua;
+  "Hayırlı olsun, Allah mesut etsin").
+- İlk aşama önerisi: harita + ilk 3 durak (Nine evi, Okul, Cami) tam; Redmi'de denenir; sonra kalanlar.
 
 ## Çizim yolu (çalışan yöntem, 16 Aralık 2026)
 
