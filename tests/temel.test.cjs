@@ -12,14 +12,14 @@ after(async () => env && (await env.close()));
 const resimlerYuklendi = (page) =>
   page.$$eval('.meryem img', (l) => l.every((i) => i.complete && i.naturalWidth > 0));
 
-test('giriş: başlık, Meryem beyaz iç elbisesiyle, yakında düğmeleri kapalı', async () => {
+test('giriş: başlık, Meryem beyaz iç elbisesiyle, Yarışma yakında', async () => {
   const p = await openApp(env);
   await p.waitForSelector('.baslik');
   assert.match(await p.textContent('.baslik'), /Hanım\s*Hanımcık/);
   assert.deepEqual(await katmanlar(p), ['govde', 'sac']);
   await p.waitForFunction(() => [...document.querySelectorAll('.meryem img')].every((i) => i.complete));
   assert.ok(await resimlerYuklendi(p), 'Meryem resimleri yüklenmedi');
-  assert.equal(await p.locator('.yakinda-sira button:disabled').count(), 2);
+  assert.equal(await p.locator('.yakinda-sira button:disabled').count(), 1); // yalnız Yarışma (Harita açıldı)
   // müzik ve efektler dokunmadan önce iner (ilk dokunuşta beklemeden çalsın; eskiden 3-5 sn gecikiyordu)
   await p.waitForFunction(
     () => ['muzik', 'pof', 'tik', 'alkis', 'miyav', 'cik'].every((s) => performance.getEntriesByType('resource').some((e) => e.name.endsWith(`/ses/${s}.mp3`))),

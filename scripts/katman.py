@@ -9,7 +9,8 @@ kalıp ile düzenlenmiş resim arasındaki fark, o kıyafetin katmanıdır.
   python3 scripts/katman.py sac bas-mor bas-pembe ...  # başörtülerinden taşan saçı govde'den ayır → sac.webp
   (sıra: govde, fark'lar, en son sac; govde yeniden çıkarılırsa sac da yeniden çalıştırılmalı)
 
-Bölgeler (kalıbın boyuna göre, y oranı): bas (baş ve omuz), govde (boyundan aşağı), ayak, el, tam.
+Bölgeler (kalıbın boyuna göre, y oranı): bas (baş ve omuz), govde (boyundan aşağı), ayak, el, tam, taki (kolye, broş).
+  --bacaksiz: kısa çizilmiş etekte görünen bacakları atar (altta kalıbın uzun beyaz iç elbisesi görünür).
 Hepsi kalıpla aynı tuvalde (1664x2496, 2:3) konumlanır; dosya kırpılmış saklanır, yeri src/giysi-yer.json'da yazar.
 """
 import json
@@ -35,6 +36,7 @@ BOLGE = {  # y aralığı (kalıbın boyuna oran) ve x aralığı
     'ayak': ((0.80, 1.0), (0.0, 1.0)),
     'el': ((0.25, 0.75), (0.0, 1.0)),
     'tam': ((0.0, 1.0), (0.0, 1.0)),
+    'taki': ((0.17, 0.45), (0.0, 1.0)),  # kolye, broş: ince halka; içi (boyun, elbise) doldurulmaz
 }
 
 
@@ -128,7 +130,7 @@ def sac(baslar):
     kaydet(renk, a * (1 - yum), 'govde')
 
 
-def fark(ad, bolge, esik=22.0, kaynak=None):
+def fark(ad, bolge, esik=22.0, kaynak=None, bacaksiz=False):
     base = oku(KALIP)
     img = oku(URETIM / f'{kaynak or ad}.jpg')
     if img.shape != base.shape:
@@ -156,8 +158,11 @@ def fark(ad, bolge, esik=22.0, kaynak=None):
         el[:int(0.40 * KH)] = False
         el[int(0.62 * KH):] = False
         m |= ndi.binary_dilation(el, iterations=2)
-    m = ndi.binary_closing(m, iterations=6)
-    m = ndi.binary_fill_holes(m)
+    if bolge == 'taki':
+        m = ndi.binary_closing(m, iterations=2)
+    else:
+        m = ndi.binary_closing(m, iterations=6)
+        m = ndi.binary_fill_holes(m)
     lab, n = ndi.label(m)
     if n:
         boy = ndi.sum(m, lab, range(1, n + 1))
@@ -193,6 +198,14 @@ def fark(ad, bolge, esik=22.0, kaynak=None):
         dolu = ndi.binary_erosion(dolu, iterations=1)
         renk = np.where(dolu[..., None], img, renk)
         alfa = np.where(dolu, 1.0, alfa)
+        if bacaksiz:
+            # etek kısa çizildiyse görünen bacaklar katmana girmesin: altta kalıbın uzun beyaz iç elbisesi görünür
+            hsv2 = np.asarray(Image.fromarray(img.astype(np.uint8)).convert('HSV'), np.float32) / 255
+            h2 = hsv2[..., 0]
+            bacak = ((h2 < 0.12) | (h2 > 0.95)) & (hsv2[..., 1] > 0.12) & (hsv2[..., 2] > 0.45)
+            bacak[:int(0.75 * KH)] = False
+            bacak = ndi.binary_dilation(ndi.binary_opening(bacak, iterations=2), iterations=3)
+            alfa = np.where(bacak, 0.0, alfa)
     kaydet(renk, alfa, ad)
 
 
@@ -206,6 +219,7 @@ if __name__ == '__main__':
     elif komut == 'sac':
         sac(sys.argv[2:])
     elif komut == 'fark':
-        fark(sys.argv[2], sys.argv[3], *(float(x) for x in sys.argv[4:5]))
+        ek = [x for x in sys.argv[4:] if not x.startswith('--')]
+        fark(sys.argv[2], sys.argv[3], *(float(x) for x in ek[:1]), bacaksiz='--bacaksiz' in sys.argv)
     else:
         raise SystemExit(__doc__)

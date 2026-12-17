@@ -1,13 +1,17 @@
-// Hanım Hanımcık: giriş, giydirme (sol/sağ seçim + süs çekmecesi) ve sahne gösterisi.
+// Hanım Hanımcık: giriş, giydirme (sol/sağ seçim + süs çekmecesi), sahne gösterisi, harita ve duraklar.
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { ANA, BOLUMLER, CEKMECE, SUSLER, type Bolum, type Esya, type Kiyafet, resim, onizleme, susDegistir, giy as parcaGiy, karistir, BOS } from './katalog';
+import { ANA, BOLUMLER, CEKMECE, SUSLER, type Bolum, type Esya, type Kiyafet, resim, onizleme, susDegistir, giy as parcaGiy, karistir, BOS, acikMi } from './katalog';
+import { DURAKLAR, durakBul, durakSozleri, type Durak } from './duraklar';
+import { DurakEkran, DefterSayfa, Altyazi } from './Durak';
+import { Harita } from './Harita';
+import { type Asama } from './durum';
 import { Meryem, type Pof } from './Meryem';
 import { Oda } from './Oda';
 import { yukle, sakla, type Durum } from './durum';
-import { ayarla, efekt, ilkDokunus } from './ses';
+import { ayarla, efekt, ilkDokunus, konus, konusmaHazirla, sus } from './ses';
 
 declare const __BUILD__: string;
-type Ekran = 'giris' | 'giydir' | 'sahne';
+type Ekran = 'giris' | 'giydir' | 'sahne' | 'harita' | 'durak' | 'defter';
 type Adim = Bolum | 'sus';
 
 export function App() {
@@ -27,9 +31,13 @@ export function App() {
   }, []);
 
   const [tur, setTur] = useState(0);
+  const [durakId, setDurakId] = useState<string | null>(null);
+  const durak = durakId ? durakBul(durakId) : undefined;
+  const ilerleme = durak ? durum.ilerleme[durak.id] || { asama: 'gorev' as Asama, an: 0 } : undefined;
   const giy = (k: Kiyafet) => setDurum((d) => ({ ...d, kiyafet: k }));
   const git = (e: Ekran) => {
     efekt('tik');
+    sus();
     // sahnede alkış bittiyse yeni giydirme baştan başlar: kıyafet sıfır, seçenekler yeniden karışır
     if (e === 'giydir' && durum.yeniTur) {
       setDurum((d) => ({ ...d, kiyafet: BOS, yeniTur: false }));
@@ -38,10 +46,56 @@ export function App() {
     setEkran(e);
   };
 
+  /** Haritada bir durağa girince: yarım kaldıysa oradan, değilse baştan (temiz kıyafetle) */
+  const durakBasla = (id: string) => {
+    const d = durakBul(id)!;
+    konusmaHazirla(['g_hediye', 'g_dolap', 'g_defter', ...durakSozleri(d)]);
+    setDurakId(id);
+    const il = durum.ilerleme[id];
+    // hediyesi açılmış (an 1) durak yeniden oynanırsa baştan başlar
+    if (!il || (il.asama === 'hediye' && il.an === 1)) {
+      setDurum((o) => ({ ...o, kiyafet: BOS, yeniTur: false, ilerleme: { ...o.ilerleme, [id]: { asama: 'gorev', an: 0 } } }));
+      setTur((t) => t + 1);
+    }
+    setEkran('durak');
+  };
+  const ilerle = (asama: Asama, an = 0) =>
+    setDurum((o) => (durakId ? { ...o, ilerleme: { ...o.ilerleme, [durakId]: { asama, an } } } : o));
+  /** Hediye kutusu açılınca: eşyalar dolaba, durak biter (bir sonraki açılır).
+   *  İlerleme 'hediye' an 1 olarak kalır: ekran açık hediyeleri göstermeye devam eder. */
+  const hediyeAc = () =>
+    setDurum((o) =>
+      !durak
+        ? o
+        : {
+            ...o,
+            acik: [...o.acik, ...durak.hediyeler!.filter((h) => !o.acik.includes(h))],
+            bitti: o.bitti.includes(durak.id) ? o.bitti : [...o.bitti, durak.id],
+            ilerleme: { ...o.ilerleme, [durak.id]: { asama: 'hediye', an: 1 } },
+          }
+    );
+
   return (
     <div class={'uygulama ekran-' + ekran}>
       {ekran === 'giris' && <Giris kiyafet={durum.kiyafet} git={git} />}
-      {ekran === 'giydir' && <Giydir key={tur} kiyafet={durum.yeniTur ? BOS : durum.kiyafet} giy={giy} git={git} />}
+      {ekran === 'giydir' && <Giydir key={tur} kiyafet={durum.yeniTur ? BOS : durum.kiyafet} giy={giy} git={git} acik={durum.acik} />}
+      {ekran === 'harita' && (
+        <Harita bitti={durum.bitti} ilerleme={durum.ilerleme} ilkKez={!durum.haritaGordu} sec={durakBasla} git={git}
+          gordu={() => setDurum((o) => ({ ...o, haritaGordu: true }))} />
+      )}
+      {ekran === 'defter' && <Defter bitti={durum.bitti} git={git} />}
+      {ekran === 'durak' && durak && ilerleme && (ilerleme.asama === 'giydir' ? (
+        <Giydir key={'d' + tur} kiyafet={durum.kiyafet} giy={giy} git={git} acik={durum.acik}
+          gorev={{ durak, bitir: () => ilerle(durak.kapi ? 'kapi' : 'ic', 0) }} />
+      ) : (
+        <DurakEkran key={durak.id + ilerleme.asama} durak={durak} asama={ilerleme.asama} an={ilerleme.an} kiyafet={durum.kiyafet}
+          ilerle={ilerle} hediyeAc={hediyeAc} cik={() => git('harita')}
+          giydir={() => {
+            setDurum((o) => ({ ...o, yeniTur: false }));
+            setTur((t) => t + 1);
+            git('giydir');
+          }} />
+      ))}
       {ekran === 'sahne' && <Sahne kiyafet={durum.kiyafet} git={git} bitir={() => setDurum((d) => ({ ...d, yeniTur: true }))} />}
       <button class="ayar-dugme" aria-label="Ayarlar" onClick={() => (efekt('tik'), setAyarAcik(true))}>
         ⚙️
@@ -87,8 +141,8 @@ function Giris({ kiyafet, git }: { kiyafet: Kiyafet; git: (e: Ekran) => void }) 
           👗 Giydir
         </button>
         <div class="yakinda-sira">
-          <button class="kucuk-dugme" disabled>
-            🗺️ Harita <small>yakında</small>
+          <button class="kucuk-dugme" data-test="harita-dugme" onClick={() => git('harita')}>
+            🗺️ Harita
           </button>
           <button class="kucuk-dugme" disabled>
             🏆 Yarışma <small>yakında</small>
@@ -105,11 +159,20 @@ function ikili(n: number, p: number): [number, number] {
   return [a, (a + 1) % n];
 }
 
-function Giydir({ kiyafet, giy, git }: { kiyafet: Kiyafet; giy: (k: Kiyafet) => void; git: (e: Ekran) => void }) {
+type GorevAyar = { durak: Durak; bitir: () => void };
+
+function Giydir({ kiyafet, giy, git, acik, gorev }: {
+  kiyafet: Kiyafet; giy: (k: Kiyafet) => void; git: (e: Ekran) => void; acik: string[]; gorev?: GorevAyar;
+}) {
   const [adim, setAdim] = useState<Adim>(kiyafet.elbise ? 'sus' : 'elbise');
   const [sira, setSira] = useState(() => Object.fromEntries(BOLUMLER.map((b) => [b, 0])) as Record<Bolum, number>);
   // her giydirme turunda seçenekler başka sırayla gelir
-  const [liste] = useState(() => Object.fromEntries(BOLUMLER.map((b) => [b, karistir(ANA[b].esyalar)])) as Record<Bolum, Esya[]>);
+  // hediye eşyaları kutusu açılınca dolaba girer
+  const [liste] = useState(
+    () => Object.fromEntries(BOLUMLER.map((b) => [b, karistir(ANA[b].esyalar.filter((e) => acikMi(e, acik)))])) as Record<Bolum, Esya[]>
+  );
+  const [uyari, setUyari] = useState<string | null>(null);
+  const [soz, setSoz] = useState<string | null>(null);
   const [pof, setPof] = useState<Pof[]>([]);
   const [yeniId, setYeniId] = useState<string>();
   const [tepki, setTepki] = useState(0); // odadaki kedi ve kuş her yeni parçada sevinir
@@ -151,16 +214,34 @@ function Giydir({ kiyafet, giy, git }: { kiyafet: Kiyafet; giy: (k: Kiyafet) => 
     setAdim(a);
   };
 
+  /** Durakta giydirme bitti: şart olan parça yoksa (camide başörtüsü) anne hatırlatır ve o adımı açar */
+  const gorevBitir = () => {
+    if (!gorev) return;
+    const g = gorev.durak.gerek;
+    if (g && !kiyafet[g.bolum]) {
+      efekt('tik');
+      clearTimeout(ileri.current);
+      setAdim(g.bolum);
+      setUyari(g.bolum);
+      setSoz(g.soz);
+      konus(g.soz).then(() => setSoz(null));
+      return;
+    }
+    efekt('pof');
+    gorev.bitir();
+  };
+
   return (
     <div class="giydir">
       <Parilti n={10} />
       <div class="ust">
-        <button class="geri" aria-label="Ana sayfa" onClick={() => git('giris')}>
-          🏠
+        <button class="geri" aria-label={gorev ? 'Haritaya dön' : 'Ana sayfa'} onClick={() => git(gorev ? 'harita' : 'giris')}>
+          {gorev ? '🗺️' : '🏠'}
         </button>
         <div class="adimlar">
           {BOLUMLER.map((b) => (
-            <button key={b} class={'adim' + (adim === b ? ' secili' : '') + (kiyafet[b] ? ' tamam' : '')} onClick={() => adimGit(b)}>
+            <button key={b} class={'adim' + (adim === b ? ' secili' : '') + (kiyafet[b] ? ' tamam' : '') + (uyari === b && !kiyafet[b] ? ' uyari' : '')}
+              data-adim={b} onClick={() => adimGit(b)}>
               {ANA[b].simge}
               <span>{ANA[b].ad}</span>
             </button>
@@ -171,6 +252,17 @@ function Giydir({ kiyafet, giy, git }: { kiyafet: Kiyafet; giy: (k: Kiyafet) => 
         </div>
       </div>
 
+      {gorev && (
+        <div class="gorev-kart" data-test="gorev-kart">
+          <span>{gorev.durak.simge}</span>
+          {gorev.durak.ipucu}
+        </div>
+      )}
+      {soz && (
+        <div class="giydir-altyazi">
+          <Altyazi id={soz} />
+        </div>
+      )}
       <div class="sahne-alani">
         <Oda tepki={tepki} />
         <Meryem kiyafet={kiyafet} pof={pof} yeniId={yeniId} sinif="giydir-meryem" />
@@ -182,7 +274,7 @@ function Giydir({ kiyafet, giy, git }: { kiyafet: Kiyafet; giy: (k: Kiyafet) => 
             <div class="cekmece-baslik" title={g.ad}>
               {g.simge}
             </div>
-            {SUSLER.filter((s) => g.turler.includes(s.tur)).map((s) => (
+            {SUSLER.filter((s) => g.turler.includes(s.tur) && acikMi(s, acik)).map((s) => (
               <button
                 key={s.id}
                 class={'sus' + (kiyafet.susler.includes(s.id) ? ' takili' : '')}
@@ -210,9 +302,15 @@ function Giydir({ kiyafet, giy, git }: { kiyafet: Kiyafet; giy: (k: Kiyafet) => 
         ) : (
           <div class="sus-alt">
             <p class="ipucu">Yandaki süslere dokun, Meryem'i süsle!</p>
-            <button class="buyuk-dugme sahneye" data-test="sahneye" disabled={!kiyafet.elbise} onClick={() => git('sahne')}>
-              🌟 Sahneye çık!
-            </button>
+            {gorev ? (
+              <button class="buyuk-dugme sahneye" data-test="gorev-bitir" disabled={!kiyafet.elbise} onClick={gorevBitir}>
+                {gorev.durak.dugme}
+              </button>
+            ) : (
+              <button class="buyuk-dugme sahneye" data-test="sahneye" disabled={!kiyafet.elbise} onClick={() => git('sahne')}>
+                🌟 Sahneye çık!
+              </button>
+            )}
           </div>
         )}
       </div>
@@ -396,6 +494,36 @@ function Sahne({ kiyafet, git, bitir }: { kiyafet: Kiyafet; git: (e: Ekran) => v
       <button class="geri sahne-geri" aria-label="Geri" onClick={() => git('giydir')}>
         ⬅️
       </button>
+    </div>
+  );
+}
+
+// ---------------- Edep Defteri ----------------
+
+function Defter({ bitti, git }: { bitti: string[]; git: (e: Ekran) => void }) {
+  const [soz, setSoz] = useState<string | null>(null);
+  const sayfalar = DURAKLAR.filter((d) => bitti.includes(d.id) && d.kelime);
+  useEffect(() => () => sus(), []);
+  return (
+    <div class="defter" data-test="defter-ekran">
+      <div class="harita-ust">
+        <button class="geri" aria-label="Haritaya dön" onClick={() => git('harita')}>
+          🗺️
+        </button>
+        <h2>📖 Edep Defterim</h2>
+        <span />
+      </div>
+      <div class="defter-liste">
+        {sayfalar.length === 0 && <p class="defter-bos">Durakları bitirdikçe defterin dolacak. 🌸</p>}
+        {sayfalar.map((d) => (
+          <DefterSayfa key={d.id} durak={d} onClick={() => (setSoz(d.defterSoz!), konus(d.defterSoz!))} />
+        ))}
+      </div>
+      {soz && (
+        <div class="harita-altyazi">
+          <Altyazi id={soz} />
+        </div>
+      )}
     </div>
   );
 }

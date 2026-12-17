@@ -128,7 +128,7 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
   efekti, 4 aday ×8 kredi; kaynaklar `model-kaynak/ses/miyav-a/b`, `cik-a/b`, seçilen miyav-a ve cik-b; -18 LUFS).
   Test: `temel` › "giydirme odası" (kedi balonların üstüne binmez).
 
-## Harita (16 Aralık 2026: kullanıcı "haritaya geçelim" dedi; öneri sunuldu, "fikir tamam" bekleniyor, kod yok)
+## Harita (16 Aralık 2026: kullanıcı "haritaya geçelim" dedi; 17 Aralık: "fikir tamam, harita ve ilk 3 durakla başla")
 
 - Öneri: mahalle haritası (tek boyalı resim, aşağıdan yukarı kıvrılan yol), 10 durak sırayla açılır: Ev, Okul, Park,
   Nine evi, Çarşı, İftar sofrası, Bayram yeri, Kış bahçesi, Kına gecesi, Düğün salonu.
@@ -164,7 +164,7 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
 - Sorular: ıstılahtan kastı (önerim: o durumda söylenen dinî söz: Bismillah, Selâmün aleyküm, Maşallah…), anlatıcı kim,
   önce kaç durakla başlanacağı (önerim 3 durak + harita, Redmi'de deneme).
 
-### Durak planı (taslak 2, 17 Aralık 2026; onay bekliyor)
+### Durak planı (taslak 2, 17 Aralık 2026; kullanıcı onayladı, ilk 3 durak yapıldı: aşağıda "Harita ve ilk 3 durak")
 
 - Akış (~6-8 dk, her bölümden sonra kaldığı yer saklanır): 1) Haritada bina büyür, anne sesiyle görev ("Bugün ninemizi
   ziyarete gidiyoruz"). 2) Giydirme: üstte görev kartı; bazı yerlerde edep giydirmenin içinde (camiye başörtüsüz
@@ -183,6 +183,52 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
   paylaşmak, barışmak; "Bayramınız mübarek olsun"), Kına gecesi (muhabbet; "Allah mesut etsin"), Düğün (tebrik, hayır dua;
   "Hayırlı olsun, Allah mesut etsin").
 - İlk aşama önerisi: harita + ilk 3 durak (Nine evi, Okul, Cami) tam; Redmi'de denenir; sonra kalanlar.
+
+## Harita ve ilk 3 durak (17 Aralık 2026, yapıldı)
+
+- Ekranlar: giriş › 🗺️ Harita (`src/Harita.tsx`) › durak (`src/Durak.tsx`, `DurakEkran`) ve 📖 Edep Defteri (`Defter`, App.tsx).
+  Durak verisi tek yerde: `src/duraklar.ts` (`DURAKLAR`; sıra Nine evi, Okul, Cami, Park, İftar, Çarşı, Bayram, Kına,
+  Düğün; `hazir: false` olanlar "yakında"). Bir durak bitince (hediye kutusu açılınca) sonraki açılır (`acikDurak`).
+- Harita: kaydırılan dikey mahalle, pembe yol (SVG), binalar yolun karşı yanında, yuvarlak durak düğmeleri (kilitli gri 🔒,
+  açık sarı numara, biten mor ✓, yarım kalan halkalı), şimdiki durakta Meryem'in yüzlü iğnesi. İlk gelişte anne tanıtır
+  (`haritaGordu`). Kilitliye dokununca `g_kilit`, hazır olmayan sıradaki durakta `g_yakinda`.
+- Durak aşamaları (`Asama`, her biri durumda saklanır, sayfa yenilense de kaldığı yerden): `gorev` (bina + anne görevi) ›
+  `giydir` (aynı giydirme ekranı, üstte görev kartı, düğme "🚪 Nineme git" vb.; `gerek` varsa, camide başörtüsü, anne
+  hatırlatır ve o adımı açar) › `kapi` (sıralı kartlar: kapıyı çal/selam/ayakkabı; camide ayakkabı-sağ ayak) › kapı açılır ›
+  `ic` (iç mekân resmi, ev sahibi karşılar, 5 edep anı) › `kapanis` (öğrenilenler listesi) › `defter` (Edep Defteri sayfası:
+  kelime, güzel söz, edepler) › `hediye` (kutu; açılınca eşyalar `acik`'e, durak `bitti`'ye, ilerleme `hediye` an 1 kalır;
+  biten durak yeniden oynanınca baştan başlar, kıyafet sıfırlanır).
+- Edep anı türleri (`An`): `iki` (iki resimli kart, doğru/yanlış), `sira` (kartlara sırayla dokun; yanlışta baştan),
+  `soz` (Meryem'in söyleyeceği söz balonu; dokununca söyler, karşıdaki cevap verir), `bul` (resimde parlayan eşyaları bul,
+  hedefe uçar: ev sahibi, çanta 🎒, rahle). Yanlışta ceza yok: anne açıklar, yeniden seçilir. Doğruda edep kartı + ▶ Devam
+  (konuşma bitince çıkar), ev sahibi kalp atar, Meryem zıplar.
+- İç mekân resmi 2:3, ekran yüksekliğince; `odak` resmin hangi yüzdesinin ortada duracağı. Koordinatlar (sahip, eşya, hedef)
+  resmin yüzdesi. Meryem sağda/solda (`meryem`), ekranın %30-72 yüksekliğinde: bulunacak eşyalar onun altına gelmesin
+  (görünür bant: Meryem'in yanı ya da resmin %74-80'i; altta konuşma paneli var).
+- Hediyeler (`katalog.ts` › `hediye: '<durak>'`; o zamana kadar dolapta görünmez, `acikMi`): Nine evi: güllü pudra başörtüsü,
+  inci kolye, gül broş, kurdele toka · Okul: lacivert yakalı elbise, mavi başörtüsü, mavi eldiven, yıldız toka · Cami: krem
+  sedef elbise, krem başörtüsü, hilal kolye, krem babet. Yeni süs türleri `kolye` (z6) ve `bros` (z8), çekmecede 💎 Takı.
+- Durum (`hanim-v1`, sürüm değişmedi): `acik` (açılan hediyeler), `bitti`, `ilerleme: { [durak]: { asama, an } }`,
+  `haritaGordu`. Eski kayıtta giyili ama açılmamış hediye eşyası `yukle()` ile çıkarılır.
+- Konuşmalar: `data/konusma.json` (67 cümle, `{ id: [kim, metin] }`; `g_` genel, `n_` nine, `o_` okul, `c_` cami).
+  Sesler (ElevenLabs, `eleven_multilingual_v2`): **anne Perihan** `EVZ9Mv5NEajeG0B2GSD5`, nine Ayla `5Sv4oz4UmgctrUXTqWne`,
+  öğretmen Nazlı `o9DOmAyPjfFu8AfoFAnM`, caminin teyzesi Zeynep `NWc9YnQGIYYS3jEBQKN5`. Aynı sesin cümleleri tek seferde
+  `<break time="2.5s" />` ile üretildi (`model-kaynak/konusma/*.mp3`, hangi parçada hangi cümleler: `parti.json`), sonra
+  `python3 scripts/konusma-kes.py` sessizliklerden böler (sayı tutmazsa durur), -17 LUFS → `public/konusma/<id>.mp3` (~2 MB).
+  Cümle değişirse yalnız o sesin partisi yeniden üretilir. Oyunda `konus(id)` (ses.ts): müzik kısılır, altyazı görünür.
+- Resimler: binalar `model-kaynak/harita/bina-*.jpg` (1:1, izometrik, gri zemin; 9 durağın hepsi hazır), iç mekânlar `ic-*.jpg`
+  (2:3), edep resimleri iki "ikon sayfası" (`ikon-1`, `ikon-2`, her birinde lila çerçeveli 12 resim). `python3
+  scripts/harita-resim.py` → `public/harita/<id>.webp` (480 px), `public/ic/<id>.webp`, `public/edep/a1..a12, b1..b12.webp`.
+  Meryem'in iğnedeki yüzü `public/harita/yuz.webp` (kalıptan kesildi).
+- `katman.py`: `taki` bölgesi (kolye/broş; kolyenin içi doldurulmaz), `--bacaksiz` (kısa etekli elbisede bacak tenini atar,
+  altından beyaz iç elbise görünür: lacivert okul elbisesi).
+- Test kancaları: `window.__konusmaYok` (konuşmalar beklenmez), `window.__kapiBekle` (kapı açılışı ms). Testler
+  `tests/harita.test.cjs` (açılma kuralları, nine evi baştan sona, okul, camide başörtüsü şartı, kaldığı yerden sürme,
+  defter, bütün dosyaların yayında olması). Sonsuz zıplayan düğmeler (durak yuvarlağı, söz balonu, bulunacak eşya, kutu)
+  Playwright'ta "stabil değil" diye tıklanamıyor: test bunların animasyonunu kapatan bir stil ekler.
+- Harcama (ElevenLabs): 9 bina ×~305, 12 hediye ×458, 3 iç mekân + 2 ikon sayfası ×458, konuşmalar ~2.740 kredi.
+- Sıradaki: kullanıcı Redmi'de dener. Sonra kalan 6 durak (binaları hazır; iç mekân, edep resimleri, hediyeler, konuşmalar
+  gerekir), Ev ve Kış bahçesi, en son yarışma (Fıstık).
 
 ## Çizim yolu (çalışan yöntem, 16 Aralık 2026)
 
