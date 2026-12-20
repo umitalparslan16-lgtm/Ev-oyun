@@ -17,7 +17,7 @@ function Katman({ id, z, yeni }: { id: string; z: number; yeni?: boolean }) {
       src={resim(id)}
       alt=""
       draggable={false}
-      style={{ left: yuzde(y.x), top: yuzde(y.y), width: yuzde(y.w), height: yuzde(y.h), zIndex: z }}
+      style={{ left: yuzde(y.x), top: yuzde(y.y), width: yuzde(y.w), height: yuzde(y.h), zIndex: Math.round(z * 10) /* z kesirli olabilir (kolye 7.5) */ }}
     />
   );
 }
@@ -86,7 +86,7 @@ export function Meryem({ kiyafet, pof, yeniId, sinif = '' }: { kiyafet: Kiyafet;
               top: yuzde(kirpY.y),
               width: yuzde(kirpY.w),
               height: yuzde(kirpY.h),
-              zIndex: 8, // başörtüsünün (yüzü de içinde) üstünde; yalnız göz bölgesi
+              zIndex: 80, // başörtüsünün (yüzü de içinde) üstünde; yalnız göz bölgesi (katmanlar z × 10)
               opacity: kirp ? 1 : 0,
             }}
           />

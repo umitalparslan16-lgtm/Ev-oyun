@@ -376,22 +376,59 @@ test('iftar: kapıda misafiri karşılama (iki seçenek), yanlışta nazik açı
   await p.context().close();
 });
 
-test('çanta: çarşıdan önce çekmecede çanta bölümü yok; açılınca çanta ile buket birlikte takılır', async () => {
+// 20 Aralık 2026: çanta çekmeceden üstteki sol/sağ adımlara taşındı (kullanıcı istedi); kolye başörtüsünün üstünde.
+test('çanta: ilk çanta açılmadan adımı yok; açılınca üstte 👜 Çanta adımı, çantasız seçilir, buketle birlikte takılır', async () => {
   let p = await ac(bos({ kiyafet: { elbise: 'elbise-mor', susler: [] } }));
   await p.click('[data-test=giydir]');
+  assert.equal(await p.$('.adim[data-adim=canta]'), null);
   await p.click('[data-test=adim-sus]');
   assert.ok(!(await p.textContent('[data-test=cekmece]')).includes('👜'));
   await p.context().close();
 
-  p = await ac(bos({ kiyafet: { elbise: 'elbise-mor', susler: [] }, acik: ['canta-mor', 'canta-fener'] }));
+  p = await ac(bos({ kiyafet: { susler: [] }, acik: ['canta-mor', 'canta-fener'] }));
   await p.click('[data-test=giydir]');
-  await p.click('[data-test=adim-sus]');
-  assert.ok((await p.textContent('[data-test=cekmece]')).includes('👜'));
-  await p.click('[data-sus=canta-mor]');
+  // taçtan sonra çanta adımı gelir
+  await p.click('.adim[data-adim=tac]');
+  await p.click('.balon.sol');
+  await p.waitForSelector('.balon.canta', { timeout: 3000 });
+  assert.ok(await p.$('.adim[data-adim=canta].secili'));
+  assert.deepEqual(await p.$$eval('.balon', (l) => l.map((b) => b.dataset.esya)), ['canta-mor', 'canta-fener']);
+  // 7 adım (çanta + süsle dahil) ekrana sığar, ayar düğmesinin altına girmez
+  const sig = await p.evaluate(() => {
+    const a = document.querySelector('.adimlar');
+    const son = a.lastElementChild.getBoundingClientRect().right;
+    return a.scrollWidth <= a.clientWidth + 1 && son <= document.querySelector('.ayar-dugme').getBoundingClientRect().left;
+  });
+  assert.ok(sig, 'üstteki adımlar taşıyor');
+  assert.match(await p.textContent('[data-test=bos]'), /çantasız/);
+  await p.click('.balon.sag');
+  await p.waitForFunction(() => JSON.parse(localStorage.getItem('hanim-v1')).kiyafet.canta === 'canta-fener');
+  await p.waitForSelector('[data-test=cekmece]', { timeout: 3000 }); // çantadan sonra süsle adımı
+  assert.ok(!(await p.textContent('[data-test=cekmece]')).includes('👜'), 'çekmecede çanta yok');
   await p.click('[data-sus=buket]');
-  await p.click('[data-sus=canta-fener]'); // aynı türden tek çanta
-  const k = (await getDurum(p)).kiyafet.susler;
-  assert.ok(k.includes('buket') && k.includes('canta-fener') && !k.includes('canta-mor'), JSON.stringify(k));
+  const d = await getDurum(p);
+  assert.equal(d.kiyafet.canta, 'canta-fener');
+  assert.ok(d.kiyafet.susler.includes('buket'));
+  const k = await p.$$eval('.meryem .katman:not(.kirp)', (l) => l.map((x) => x.dataset.id));
+  assert.ok(k.includes('canta-fener') && k.includes('buket'), k.join());
+  // çantasız
+  await p.click('.adim[data-adim=canta]');
+  await p.click('[data-test=bos]');
+  await p.waitForFunction(() => JSON.parse(localStorage.getItem('hanim-v1')).kiyafet.canta === null);
+  assert.deepEqual(p.errors, []);
+  await p.context().close();
+});
+
+test('eski kayıt: çekmeceden takılmış çanta üstteki çanta adımına taşınır; kolye başörtüsünün üstünde', async () => {
+  const p = await ac(bos({ kiyafet: { elbise: 'elbise-mor', bas: 'bas-mor', susler: ['canta-mor', 'kolye-inci', 'buket'] }, acik: ['canta-mor', 'kolye-inci'] }));
+  await p.click('[data-test=giydir]');
+  await p.waitForSelector('[data-test=cekmece]');
+  const d = await getDurum(p);
+  assert.equal(d.kiyafet.canta, 'canta-mor');
+  assert.deepEqual(d.kiyafet.susler.sort(), ['buket', 'kolye-inci']);
+  const k = await p.$$eval('.meryem .katman:not(.kirp)', (l) => l.map((x) => x.dataset.id));
+  assert.ok(k.indexOf('bas-mor') < k.indexOf('kolye-inci'), 'kolye başörtüsünün altında kalmamalı: ' + k);
+  assert.ok(k.includes('canta-mor'));
   assert.deepEqual(p.errors, []);
   await p.context().close();
 });

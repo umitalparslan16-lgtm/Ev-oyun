@@ -85,7 +85,7 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
   kıyafetleri çıkar, sürüm). Fıstık ve yarışma bu denemede yok.
 - Kurallar `src/katalog.ts`: aynı türden tek süs; başörtüsü ile toka birlikte olmaz (biri takılınca öbürü çıkar); başörtüsü
   takılınca `sac` katmanı (başörtüsünden taşan topuz ucu) gizlenir. Katman sırası (z): gövde 1, saç 2, ayakkabı 3,
-  elbise 4, toka 6, başörtüsü 7, taç/saç gülü/yaka gülü/göz kırpma 8, buket 9. Göz kırpma başörtüsünün üstünde olmalı
+  elbise 4, toka 6, başörtüsü 7, kolye 7.5 (20 Aralık 2026'dan beri), taç/saç gülü/yaka gülü/göz kırpma 8, buket 9. Göz kırpma başörtüsünün üstünde olmalı
   (başörtüsü katmanı yüzü de içeriyor).
 - Canlılık (`src/Meryem.tsx`, `src/stil.css`): nefes + hafif salınma, 2-5 sn'de göz kırpma, yeni parçada "belir" ve parıltı
   patlaması. Hepsi transform/opacity; büyük öğede animasyonlu `filter` ve `mix-blend-mode` kullanma (telefonda pahalı).
@@ -288,6 +288,15 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
 - Testler: `temel` › "bluz ve etek", `harita` › yeni 4 durak baştan sona, "evimiz" (bluz+etekle giyinip kapı sırası),
   "hasta ziyareti" (kapı). 35 test.
 - Harcama: 16 hediye + 4 iç mekân + 2 ikon sayfası (×458) + 4 bina (×305) ≈ 11.300, konuşmalar ≈ 3.500 kredi.
+
+## Çanta üste, kolye görünür (20 Aralık 2026, kullanıcı: "Çantayı da yukarıya al. kolyeler başörtüsünün altında kalıyor")
+
+- **Çanta** çekmeceden üstteki sol/sağ adımlara taşındı: `ANA.canta` (`CANTA`, z 9, "🚫 çantasız"), adımlar Elbise ›
+  Ayakkabı › Eldiven › Başörtüsü › Taç › **Çanta** › Süsle. Çantaların hepsi hediye olduğu için adım ilk çanta açılınca
+  görünür (`adimlar` = eşyası açık bölümler). 7 adımda `.adimlar.cok` yazıları küçültür (393 px'e sığar; test denetler).
+  Eski kayıtta süslerdeki çanta `yukle()` ile `kiyafet.canta`'ya taşınır. Çekmecede Çiçek, Toka, Takı kaldı.
+- **Kolye** z 7.5: başörtüsünün (7) üstünde, taç/broş (8) altında. Katmanların CSS `zIndex`'i z × 10 (göz kırpma 80,
+  parıltı patlaması 200).
 
 ## Çizim yolu (çalışan yöntem, 16 Aralık 2026)
 

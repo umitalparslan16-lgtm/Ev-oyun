@@ -174,6 +174,8 @@ function Giydir({ kiyafet, giy, git, acik, gorev }: {
     () => Object.fromEntries(PARCALAR.map((b) => [b, karistir(ANA[b].esyalar.filter((e) => acikMi(e, acik)))])) as Record<Bolum, Esya[]>
   );
   const takimVar = liste.ust.length + liste.etek.length > 0;
+  /** Üstteki adımlar: hiç eşyası açılmamış bölüm (ör. çanta, hepsi hediye) görünmez */
+  const adimlar = BOLUMLER.filter((b) => liste[b].length);
   /** Elbise adımında gösterilen bölüm */
   const goster = (a: Bolum): Bolum => (a === 'elbise' && takimVar && liste[parca].length ? parca : a);
   const [uyari, setUyari] = useState<string | null>(null);
@@ -203,8 +205,8 @@ function Giydir({ kiyafet, giy, git, acik, gorev }: {
     ileri.current = window.setTimeout(() => {
       // bluzdan sonra etek (etek giyilmemişse), sonra ayakkabı
       if (b === 'ust' && id && liste.etek.length && !kiyafet.etek) return setParca('etek');
-      const i = BOLUMLER.indexOf(b === 'ust' || b === 'etek' ? 'elbise' : b);
-      setAdim(i + 1 < BOLUMLER.length ? BOLUMLER[i + 1] : 'sus');
+      const i = adimlar.indexOf(b === 'ust' || b === 'etek' ? 'elbise' : b);
+      setAdim(i + 1 < adimlar.length ? adimlar[i + 1] : 'sus');
     }, 1100);
   };
 
@@ -245,8 +247,8 @@ function Giydir({ kiyafet, giy, git, acik, gorev }: {
         <button class="geri" aria-label={gorev ? 'Haritaya dön' : 'Ana sayfa'} onClick={() => git(gorev ? 'harita' : 'giris')}>
           {gorev ? '🗺️' : '🏠'}
         </button>
-        <div class="adimlar">
-          {BOLUMLER.map((b) => (
+        <div class={'adimlar' + (adimlar.length > 5 ? ' cok' : '')}>
+          {adimlar.map((b) => (
             <button key={b} class={'adim' + (adim === b ? ' secili' : '') + ((b === 'elbise' ? giyinik(kiyafet) : kiyafet[b]) ? ' tamam' : '') + (uyari === b && !kiyafet[b] ? ' uyari' : '')}
               data-adim={b} onClick={() => adimGit(b)}>
               {ANA[b].simge}

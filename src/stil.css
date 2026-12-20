@@ -190,7 +190,7 @@ button:disabled {
   position: absolute;
   width: 0;
   height: 0;
-  z-index: 20;
+  z-index: 200; /* katmanların (z × 10, en çok 90) üstünde */
   pointer-events: none;
 }
 .patlama .halka {
@@ -366,6 +366,17 @@ button:disabled {
   white-space: nowrap;
   font-weight: 800;
   color: #8a5aac;
+}
+/* 7 adım (çanta açılınca) 393 px'e sığsın */
+.adimlar.cok {
+  gap: 2px;
+}
+.adimlar.cok .adim {
+  padding: 3px 2px;
+  font-size: 1.05rem;
+}
+.adimlar.cok .adim span {
+  font-size: 0.5rem;
 }
 .adim.secili {
   background: #fff;

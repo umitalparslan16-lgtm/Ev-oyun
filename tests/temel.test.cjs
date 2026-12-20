@@ -68,7 +68,7 @@ test('sol/sağ: elbise, ayakkabı, eldiven, başörtüsü, taç sırayla seçili
   await p.waitForSelector('[data-test=sahneye]', { timeout: 3000 });
   const d = await getDurum(p);
   assert.deepEqual(d.kiyafet, {
-    elbise: 'elbise-kina', ust: null, etek: null, ayakkabi: 'ayakkabi-pembe', eldiven: 'eldiven-pembe', bas: 'bas-mor', tac: 'tac-mor', susler: [],
+    elbise: 'elbise-kina', ust: null, etek: null, ayakkabi: 'ayakkabi-pembe', eldiven: 'eldiven-pembe', bas: 'bas-mor', tac: 'tac-mor', canta: null, susler: [],
   });
   // katman sırası: gövde altta, ayakkabı elbisenin altında, eldiven elbisenin (kol ucunun) üstünde, taç başörtüsünün üstünde
   const k = await katmanlar(p);
@@ -169,7 +169,7 @@ test('alkış bitince "Yeniden giydir" baştan başlar: kıyafet sıfır, ilk ad
   assert.deepEqual(await katmanlar(p), ['govde', 'sac']);
   await p.waitForFunction(() => JSON.parse(localStorage.getItem('hanim-v1')).kiyafet.elbise === null);
   const d = await getDurum(p);
-  assert.deepEqual(d.kiyafet, { elbise: null, ust: null, etek: null, ayakkabi: null, eldiven: null, bas: null, tac: null, susler: [] });
+  assert.deepEqual(d.kiyafet, { elbise: null, ust: null, etek: null, ayakkabi: null, eldiven: null, bas: null, tac: null, canta: null, susler: [] });
   assert.equal(d.yeniTur, false);
   assert.equal(await p.locator('.adim.tamam').count(), 0);
   assert.deepEqual(p.errors, []);
@@ -276,7 +276,7 @@ test('ayarlar: müzik ve sesler kapanınca çalmaz, ayar kalıcı', async () => 
   await p.click('.ayar-dugme');
   await p.click('[data-test=cikar]');
   await p.waitForFunction(() => JSON.parse(localStorage.getItem('hanim-v1')).kiyafet.elbise === null);
-  assert.deepEqual((await getDurum(p)).kiyafet, { elbise: null, ust: null, etek: null, ayakkabi: null, eldiven: null, bas: null, tac: null, susler: [] });
+  assert.deepEqual((await getDurum(p)).kiyafet, { elbise: null, ust: null, etek: null, ayakkabi: null, eldiven: null, bas: null, tac: null, canta: null, susler: [] });
   assert.deepEqual(await katmanlar(p), ['govde', 'sac']);
   await p.context().close();
 });
