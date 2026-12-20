@@ -10,7 +10,7 @@ kalıp ile düzenlenmiş resim arasındaki fark, o kıyafetin katmanıdır.
   (sıra: govde, fark'lar, en son sac; govde yeniden çıkarılırsa sac da yeniden çalıştırılmalı)
 
 Bölgeler (kalıbın boyuna göre, y oranı): bas (baş ve omuz), govde (boyundan aşağı), ayak, el (eldiven), elde (çanta,
-buket), tam, taki (kolye, broş).
+buket), tam, taki (kolye, broş), ust (bluz, gömlek, kazak), etek.
   --bacaksiz: kısa çizilmiş etekte görünen bacakları atar (altta kalıbın uzun beyaz iç elbisesi görünür).
 Hepsi kalıpla aynı tuvalde (1664x2496, 2:3) konumlanır; dosya kırpılmış saklanır, yeri src/giysi-yer.json'da yazar.
 """
@@ -39,6 +39,8 @@ BOLGE = {  # y aralığı (kalıbın boyuna oran) ve x aralığı
     'elde': ((0.25, 0.80), (0.0, 1.0)),  # elde tutulan (çanta, buket): elin teni katmana girmez, eldiven altta görünür
     'tam': ((0.0, 1.0), (0.0, 1.0)),
     'taki': ((0.17, 0.45), (0.0, 1.0)),  # kolye, broş: ince halka; içi (boyun, elbise) doldurulmaz
+    'ust': ((0.17, 0.56), (0.0, 1.0)),  # bluz, gömlek, kazak (kalçaya kadar; kalıbın beyaz eteği değişmez)
+    'etek': ((0.26, 0.93), (0.0, 1.0)),  # etek (belden aşağı; kalıbın beyaz bluzu değişmez), tül gibi doldurulur
 }
 
 
@@ -174,7 +176,26 @@ def fark(ad, bolge, esik=22.0, kaynak=None, bacaksiz=False):
     # arka plana taşan yerde griyi çıkar
     renk, a_arka = arka_alfa(img)
     alfa = np.minimum(yumusak, a_arka)
-    if bolge == 'govde':
+    if bolge == 'ust':
+        # bluzun eteğinin altında kalıbın beyaz eteği değişmeden kalır: katmana girerse renkli eteğin üstünde beyaz
+        # şerit olur. Her sütunda aşağıdan yukarı çıkılır: etek gibi görünen (kalıpla aynı ya da renksiz beyaz/gri:
+        # kıvrım çizgileri biraz kaymış olabilir) yer atılır, ilk renkli pikselde (bluzun etek ucu) durulur.
+        kalca, alt = int(0.44 * KH), int(0.60 * KH)
+        b_ = img[kalca:alt]
+        renksiz = (b_.max(-1) - b_.min(-1) < 26) & (b_.min(-1) > 120)
+        etekgibi = (d[kalca:alt] < 25) | renksiz
+        h_ = alt - kalca
+        # her sütunda en alttan başlayan kesintisiz "etek gibi" bölüm
+        ters = etekgibi[::-1]
+        uzun = np.where(ters.all(0), h_, np.argmin(ters, axis=0))  # alttan kaç satır etek
+        uzun = ndi.median_filter(uzun, size=9)
+        sat = np.arange(h_)[:, None]
+        sil = sat >= (h_ - uzun)[None, :]
+        sil = ndi.binary_dilation(sil, iterations=2)
+        yum = 1 - cv2.GaussianBlur(sil.astype(np.float32), (0, 0), 1.0)
+        alfa[kalca:alt] = np.minimum(alfa[kalca:alt], yum)
+        alfa[alt:] = 0
+    if bolge in ('govde', 'etek'):
         # tül etek: dış çizgiyle gövde arasındaki saydam kalan yer dolsun (yalnız etek hizası; kol altı boşluk kalsın)
         dolu = ndi.binary_fill_holes(ndi.binary_closing(alfa > 0.5, iterations=4))
         dolu[:int(0.40 * KH)] = False

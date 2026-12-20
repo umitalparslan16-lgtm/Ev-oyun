@@ -67,6 +67,7 @@ async function anlariGec(p, n) {
   }
 }
 // iki seçenekli anların doğru kartları (duraklar.ts'den: "dogru: { r: 'a4'")
+const SIRA = ['nine', 'okul', 'cami', 'park', 'iftar', 'carsi', 'bayram', 'kina', 'dugun', 'ev', 'hasta', 'kutuphane', 'kis'];
 const DOGRU = Object.fromEntries([...DURAK_TS.matchAll(/dogru: \{ r: '(\w+)'/g)].map((m) => [m[1], true]));
 
 test('harita: ilk durak açık, sonrakiler kilitli; kilide dokununca anne söyler; ilk açılışta tanıtım bir kez', async () => {
@@ -75,7 +76,7 @@ test('harita: ilk durak açık, sonrakiler kilitli; kilide dokununca anne söyle
   await konustu(p, 'g_harita');
   assert.ok(await p.$('.durak-disk.acik[data-durak=nine]'));
   assert.ok(await p.$('.durak-disk.kilitli[data-durak=okul]'));
-  assert.equal(await p.locator('.durak-disk.kilitli').count(), 8);
+  assert.equal(await p.locator('.durak-disk.kilitli').count(), 12);
   // iğne şimdiki durakta (nine)
   const pin = await p.$eval('[data-test=pin]', (e) => e.style.top);
   assert.equal(pin, await p.$eval('[data-durak=nine]', (e) => e.style.top));
@@ -291,13 +292,13 @@ test('Edep Defteri: biten durakların sayfaları; sayfaya dokununca anne okur', 
 
 test('dosyalar: binalar, iç mekânlar, edep resimleri, bütün konuşmalar ve hediyeler yayında', () => {
   const var_ = (f) => assert.ok(fs.existsSync(path.join(SITE, f)) && fs.statSync(path.join(SITE, f)).size > 500, f);
-  for (const id of ['nine', 'okul', 'cami', 'park', 'iftar', 'carsi', 'bayram', 'kina', 'dugun']) var_(`harita/${id}.webp`);
+  for (const id of SIRA) var_(`harita/${id}.webp`);
   var_('harita/yuz.webp');
-  for (const id of ['nine', 'okul', 'cami', 'park', 'iftar', 'carsi', 'bayram', 'kina', 'dugun']) var_(`ic/${id}.webp`);
+  for (const id of SIRA) var_(`ic/${id}.webp`);
   for (const r of new Set([...DURAK_TS.matchAll(/\{ r: '(\w+)'/g)].map((m) => m[1]))) var_(`edep/${r}.webp`);
   for (const id of Object.keys(KONUSMA)) var_(`konusma/${id}.mp3`);
   // duraklar.ts'de geçen her konuşma kimliği konusma.json'da var
-  for (const m of DURAK_TS.matchAll(/'((?:[nocgpbkd]|if|cr)_[a-z_]+)'/g)) assert.ok(KONUSMA[m[1]], 'konuşma yok: ' + m[1]);
+  for (const m of DURAK_TS.matchAll(/'((?:[nocgpbkd]|if|cr|ev|hs|kt|ks)_[a-z_]+)'/g)) assert.ok(KONUSMA[m[1]], 'konuşma yok: ' + m[1]);
   for (const m of DURAK_TS.matchAll(/hediyeler: \[([^\]]*)\]/g))
     for (const h of [...m[1].matchAll(/'([\w-]+)'/g)].map((x) => x[1])) var_(`giysi/${h}.webp`);
   // service worker hepsini saklar (telefonda çevrimdışı da açılsın)
@@ -305,8 +306,8 @@ test('dosyalar: binalar, iç mekânlar, edep resimleri, bütün konuşmalar ve h
   for (const f of ['harita/nine.webp', 'ic/cami.webp', 'edep/b12.webp', 'konusma/n_gorev.mp3']) assert.ok(sw.includes(f), 'sw: ' + f);
 });
 
-// 17 Aralık 2026: kalan 6 durak. Her biri iç mekândan sona kadar oynanır; hediyeleri dolaba girer, sonraki durak açılır.
-const SIRA = ['nine', 'okul', 'cami', 'park', 'iftar', 'carsi', 'bayram', 'kina', 'dugun'];
+// 17 Aralık 2026: kalan 6 durak; 20 Aralık 2026: Evimiz, Hasta ziyareti, Kütüphane, Kış bahçesi.
+// Her biri iç mekândan sona kadar oynanır; hediyeleri dolaba girer, sonraki durak açılır.
 const HEDIYE = {
   park: ['elbise-seftali', 'bas-yesil', 'eldiven-yesil', 'kolye-kelebek', 'toka-papatya'],
   iftar: ['elbise-gece', 'bas-lacivert', 'eldiven-altin', 'tac-hilal', 'canta-fener'],
@@ -314,6 +315,10 @@ const HEDIYE = {
   bayram: ['elbise-fusya', 'bas-fusya', 'ayakkabi-kirmizi', 'tac-pembe', 'canta-kurdele'],
   kina: ['elbise-bindalli', 'bas-kirmizi', 'kolye-gerdan', 'eldiven-kirmizi'],
   dugun: ['elbise-nedime', 'tac-gumus', 'ayakkabi-gumus', 'buket-beyaz', 'toka-inci'],
+  ev: ['bluz-lila', 'gomlek-nane', 'etek-mor', 'etek-gul'],
+  hasta: ['bluz-pembe', 'etek-tul', 'buket-papatya', 'toka-kalp'],
+  kutuphane: ['gomlek-mavi', 'bluz-sari', 'etek-ekose', 'canta-kitap'],
+  kis: ['kazak-lila', 'kazak-turkuaz', 'etek-kadife', 'eldiven-yun'],
 };
 for (const id of Object.keys(HEDIYE)) {
   test(`${id}: iç mekândaki anlar, kapanış, defter, hediyeler; sonraki durak açılır`, async () => {
@@ -336,14 +341,14 @@ for (const id of Object.keys(HEDIYE)) {
     const d = await getDurum(p);
     assert.deepEqual(d.bitti, [...bitti, id]);
     for (const h of HEDIYE[id]) assert.ok(d.acik.includes(h), h);
-    if (id === 'dugun') await konustu(p, 'g_son'); // son durak: anne bütün mahalleyi kutlar
+    if (id === 'kis') await konustu(p, 'g_son'); // son durak: anne bütün mahalleyi kutlar
     else assert.ok(!(await sesler(p)).includes('k:g_son'));
     await p.reload();
     await haritayaGit(p);
     assert.ok(await p.$(`.durak-disk.tamam[data-durak=${id}]`));
     const sonraki = SIRA[SIRA.indexOf(id) + 1];
     if (sonraki) assert.ok(await p.$(`.durak-disk.acik[data-durak=${sonraki}]`), sonraki + ' açılmalı');
-    else assert.equal(await p.locator('.durak-disk.tamam').count(), 9);
+    else assert.equal(await p.locator('.durak-disk.tamam').count(), SIRA.length);
     assert.deepEqual(p.errors, []);
     await p.context().close();
   });
@@ -387,6 +392,50 @@ test('çanta: çarşıdan önce çekmecede çanta bölümü yok; açılınca ça
   await p.click('[data-sus=canta-fener]'); // aynı türden tek çanta
   const k = (await getDurum(p)).kiyafet.susler;
   assert.ok(k.includes('buket') && k.includes('canta-fener') && !k.includes('canta-mor'), JSON.stringify(k));
+  assert.deepEqual(p.errors, []);
+  await p.context().close();
+});
+
+test('evimiz: bluz ve etekle giyinip eve dönülür; kapıda selam, ayakkabı, el yıkama sırası', async () => {
+  const p = await ac(bos({ bitti: SIRA.slice(0, 9), acik: ['bluz-lila', 'etek-mor'], ilerleme: { ev: { asama: 'giydir', an: 0 } } }));
+  await haritayaGit(p);
+  await p.click('[data-durak=ev]', { force: true });
+  await p.waitForSelector('[data-test=gorev-kart]');
+  await p.click('[data-parca=ust]');
+  await p.click('.balon.ust');
+  await p.waitForSelector('.balon.etek', { timeout: 3000 });
+  await p.click('.balon.etek');
+  await p.waitForFunction(() => JSON.parse(localStorage.getItem('hanim-v1')).kiyafet.etek === 'etek-mor');
+  await p.click('[data-test=adim-sus]');
+  assert.match(await p.textContent('[data-test=gorev-bitir]'), /Eve dön/);
+  await p.click('[data-test=gorev-bitir]');
+  await asamaBekle(p, 'kapi');
+  await p.waitForSelector('.an-sira .kart');
+  // sırayı bozunca nazik açıklama
+  await p.click('.kart[data-kart=f1]');
+  await konustu(p, 'ev_kapi_yanlis');
+  for (const k of ['a2', 'a3', 'f1']) await p.click(`.kart[data-kart=${k}]`);
+  await p.waitForSelector('[data-test=edep]');
+  await p.click('[data-test=devam]');
+  await asamaBekle(p, 'ic');
+  await konustu(p, 'ev_karsilama');
+  assert.deepEqual(p.errors, []);
+  await p.context().close();
+});
+
+test('hasta ziyareti: kapı yavaşça çalınır (iki seçenek)', async () => {
+  const p = await ac(bos({ bitti: SIRA.slice(0, 10), kiyafet: { elbise: 'elbise-mor', susler: [] }, ilerleme: { hasta: { asama: 'kapi', an: 0 } } }));
+  await haritayaGit(p);
+  await p.click('[data-durak=hasta]', { force: true });
+  await asamaBekle(p, 'kapi');
+  await p.waitForSelector('.an-iki .kart');
+  await p.click('.kart[data-kart=f8]');
+  await konustu(p, 'hs_kapi_yanlis');
+  await p.click('.kart[data-kart=a1]');
+  await p.waitForSelector('[data-test=edep]');
+  await p.click('[data-test=devam]');
+  await asamaBekle(p, 'ic');
+  await konustu(p, 'hs_karsilama');
   assert.deepEqual(p.errors, []);
   await p.context().close();
 });

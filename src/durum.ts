@@ -1,5 +1,5 @@
 // Kalıcı durum (localStorage 'hanim-v1'): ayarlar ve Meryem'in son kıyafeti.
-import { BOS, BOLUMLER, type Kiyafet, esyaBul, bolumu } from './katalog';
+import { BOS, PARCALAR, type Kiyafet, esyaBul, bolumu } from './katalog';
 
 /** Bir durağın neresinde kalındı (her bölümden sonra saklanır; çıkılıp girilince oradan sürer) */
 export type Asama = 'gorev' | 'giydir' | 'kapi' | 'ic' | 'kapanis' | 'defter' | 'hediye';
@@ -27,8 +27,9 @@ export function yukle(): Durum {
     const susler: string[] = Array.isArray(k.susler) ? k.susler.filter(var_) : [];
     // eskiden taç ve başörtüsü çekmecedeydi (süs); artık sol/sağ seçimle giyilen parçalar: oraya taşınır
     const kiyafet = { ...BOS };
-    for (const b of BOLUMLER) kiyafet[b] = var_(k[b]) && bolumu(k[b]) === b ? k[b] : susler.find((x) => bolumu(x) === b) || null;
+    for (const b of PARCALAR) kiyafet[b] = var_(k[b]) && bolumu(k[b]) === b ? k[b] : susler.find((x) => bolumu(x) === b) || null;
     kiyafet.susler = susler.filter((x) => !bolumu(x));
+    if (kiyafet.elbise) kiyafet.ust = kiyafet.etek = null;
     if (kiyafet.bas) kiyafet.susler = kiyafet.susler.filter((x) => !x.startsWith('toka'));
     const dizi = (x: unknown) => (Array.isArray(x) ? x.filter((y): y is string => typeof y === 'string') : []);
     const ilerleme: Record<string, Ilerleme> = {};
@@ -37,7 +38,7 @@ export function yukle(): Durum {
         if (v && typeof v.asama === 'string') ilerleme[k] = { asama: v.asama, an: Number(v.an) || 0 };
     const acik = dizi(d.acik);
     // giyili kalmış ama henüz açılmamış hediye olmasın (eski kayıtta olamaz; yine de)
-    for (const b of BOLUMLER) if (kiyafet[b] && esyaBul(kiyafet[b]!)?.hediye && !acik.includes(kiyafet[b]!)) kiyafet[b] = null;
+    for (const b of PARCALAR) if (kiyafet[b] && esyaBul(kiyafet[b]!)?.hediye && !acik.includes(kiyafet[b]!)) kiyafet[b] = null;
     kiyafet.susler = kiyafet.susler.filter((x) => !esyaBul(x)?.hediye || acik.includes(x));
     return {
       v: 1, muzik: d.muzik !== false, ses: d.ses !== false, kiyafet, yeniTur: d.yeniTur === true,

@@ -65,5 +65,5 @@ if __name__ == '__main__':
         bina(p.stem[5:])
     for p in sorted(KAY.glob('ic-*.jpg')):
         ic(p.stem[3:])
-    for i, harf in enumerate('abcde'):
+    for i, harf in enumerate('abcdefg'):
         ikon(f'ikon-{i + 1}.jpg', harf)

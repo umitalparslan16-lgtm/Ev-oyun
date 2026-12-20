@@ -1,6 +1,6 @@
 // Hanım Hanımcık: giriş, giydirme (sol/sağ seçim + süs çekmecesi), sahne gösterisi, harita ve duraklar.
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { ANA, BOLUMLER, CEKMECE, SUSLER, type Bolum, type Esya, type Kiyafet, resim, onizleme, susDegistir, giy as parcaGiy, karistir, BOS, acikMi } from './katalog';
+import { ANA, BOLUMLER, PARCALAR, CEKMECE, giyinik, SUSLER, type Bolum, type Esya, type Kiyafet, resim, onizleme, susDegistir, giy as parcaGiy, karistir, BOS, acikMi } from './katalog';
 import { DURAKLAR, durakBul, durakSozleri, type Durak } from './duraklar';
 import { DurakEkran, DefterSayfa, Altyazi } from './Durak';
 import { Harita } from './Harita';
@@ -164,13 +164,18 @@ type GorevAyar = { durak: Durak; bitir: () => void };
 function Giydir({ kiyafet, giy, git, acik, gorev }: {
   kiyafet: Kiyafet; giy: (k: Kiyafet) => void; git: (e: Ekran) => void; acik: string[]; gorev?: GorevAyar;
 }) {
-  const [adim, setAdim] = useState<Adim>(kiyafet.elbise ? 'sus' : 'elbise');
-  const [sira, setSira] = useState(() => Object.fromEntries(BOLUMLER.map((b) => [b, 0])) as Record<Bolum, number>);
+  const [adim, setAdim] = useState<Adim>(giyinik(kiyafet) ? 'sus' : 'elbise');
+  // Elbise adımında elbise mi, bluz mu, etek mi seçiliyor (bluz/etek hediyeleri açılınca seçim çıkar)
+  const [parca, setParca] = useState<'elbise' | 'ust' | 'etek'>(kiyafet.ust || kiyafet.etek ? 'ust' : 'elbise');
+  const [sira, setSira] = useState(() => Object.fromEntries(PARCALAR.map((b) => [b, 0])) as Record<Bolum, number>);
   // her giydirme turunda seçenekler başka sırayla gelir
   // hediye eşyaları kutusu açılınca dolaba girer
   const [liste] = useState(
-    () => Object.fromEntries(BOLUMLER.map((b) => [b, karistir(ANA[b].esyalar.filter((e) => acikMi(e, acik)))])) as Record<Bolum, Esya[]>
+    () => Object.fromEntries(PARCALAR.map((b) => [b, karistir(ANA[b].esyalar.filter((e) => acikMi(e, acik)))])) as Record<Bolum, Esya[]>
   );
+  const takimVar = liste.ust.length + liste.etek.length > 0;
+  /** Elbise adımında gösterilen bölüm */
+  const goster = (a: Bolum): Bolum => (a === 'elbise' && takimVar && liste[parca].length ? parca : a);
   const [uyari, setUyari] = useState<string | null>(null);
   const [soz, setSoz] = useState<string | null>(null);
   const [pof, setPof] = useState<Pof[]>([]);
@@ -196,7 +201,9 @@ function Giydir({ kiyafet, giy, git, acik, gorev }: {
     clearTimeout(ileri.current);
     // seçince kısa bir bakış, sonra sıradaki adım
     ileri.current = window.setTimeout(() => {
-      const i = BOLUMLER.indexOf(b);
+      // bluzdan sonra etek (etek giyilmemişse), sonra ayakkabı
+      if (b === 'ust' && id && liste.etek.length && !kiyafet.etek) return setParca('etek');
+      const i = BOLUMLER.indexOf(b === 'ust' || b === 'etek' ? 'elbise' : b);
       setAdim(i + 1 < BOLUMLER.length ? BOLUMLER[i + 1] : 'sus');
     }, 1100);
   };
@@ -240,7 +247,7 @@ function Giydir({ kiyafet, giy, git, acik, gorev }: {
         </button>
         <div class="adimlar">
           {BOLUMLER.map((b) => (
-            <button key={b} class={'adim' + (adim === b ? ' secili' : '') + (kiyafet[b] ? ' tamam' : '') + (uyari === b && !kiyafet[b] ? ' uyari' : '')}
+            <button key={b} class={'adim' + (adim === b ? ' secili' : '') + ((b === 'elbise' ? giyinik(kiyafet) : kiyafet[b]) ? ' tamam' : '') + (uyari === b && !kiyafet[b] ? ' uyari' : '')}
               data-adim={b} onClick={() => adimGit(b)}>
               {ANA[b].simge}
               <span>{ANA[b].ad}</span>
@@ -293,22 +300,39 @@ function Giydir({ kiyafet, giy, git, acik, gorev }: {
 
       <div class="alt">
         {adim !== 'sus' ? (
-          <SolSag key={adim} bolum={adim} liste={liste[adim]} p={sira[adim]} secili={kiyafet[adim]} sec={(id) => sec(adim, id)}
-            bos={ANA[adim].bos ? () => sec(adim, null) : undefined}
-            baska={() => {
-              efekt('tik');
-              setSira((s) => ({ ...s, [adim]: s[adim] + 1 }));
-            }}
-          />
+          <>
+            {adim === 'elbise' && takimVar && (
+              <div class="parca-sec" data-test="parca-sec">
+                {(['elbise', 'ust', 'etek'] as const).filter((b) => liste[b].length).map((b) => (
+                  <button key={b} class={'parca' + (parca === b ? ' secili' : '') + (kiyafet[b] ? ' tamam' : '')} data-parca={b}
+                    onClick={() => (efekt('tik'), clearTimeout(ileri.current), setParca(b))}>
+                    {b === 'etek' ? <EtekSimge /> : ANA[b].simge} {ANA[b].ad}
+                  </button>
+                ))}
+              </div>
+            )}
+            {(() => {
+              const g = goster(adim);
+              return (
+                <SolSag key={g} bolum={g} liste={liste[g]} p={sira[g]} secili={kiyafet[g]} sec={(id) => sec(g, id)}
+                  bos={ANA[g].bos ? () => sec(g, null) : undefined}
+                  baska={() => {
+                    efekt('tik');
+                    setSira((s) => ({ ...s, [g]: s[g] + 1 }));
+                  }}
+                />
+              );
+            })()}
+          </>
         ) : (
           <div class="sus-alt">
             <p class="ipucu">Yandaki süslere dokun, Meryem'i süsle!</p>
             {gorev ? (
-              <button class="buyuk-dugme sahneye" data-test="gorev-bitir" disabled={!kiyafet.elbise} onClick={gorevBitir}>
+              <button class="buyuk-dugme sahneye" data-test="gorev-bitir" disabled={!giyinik(kiyafet)} onClick={gorevBitir}>
                 {gorev.durak.dugme}
               </button>
             ) : (
-              <button class="buyuk-dugme sahneye" data-test="sahneye" disabled={!kiyafet.elbise} onClick={() => git('sahne')}>
+              <button class="buyuk-dugme sahneye" data-test="sahneye" disabled={!giyinik(kiyafet)} onClick={() => git('sahne')}>
                 🌟 Sahneye çık!
               </button>
             )}
@@ -319,13 +343,25 @@ function Giydir({ kiyafet, giy, git, acik, gorev }: {
   );
 }
 
+/** Etek simgesi (emojisi yok) */
+function EtekSimge() {
+  return (
+    <svg class="etek-simge" viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M6 3h8l1 3H5z" fill="#8e44c9" />
+      <path d="M5 6h10l3.5 11c-3 1.6-14 1.6-17 0z" fill="#c07ae8" />
+      <path d="M8 6l-2 11M12 6l2 11M10 6v11.5" stroke="#8e44c9" stroke-width="0.8" fill="none" />
+    </svg>
+  );
+}
+
 function SolSag({ bolum, liste: l, p, secili, sec, baska, bos }: {
   bolum: Bolum; liste: Esya[]; p: number; secili: string | null; sec: (id: string) => void; baska: () => void; bos?: () => void;
 }) {
   const [a, b] = ikili(l.length, p);
-  const ikisi = [l[a], l[b]];
+  // tek eşya varsa (ör. ilk etek) tek balon
+  const ikisi = l.length > 1 ? [l[a], l[b]] : l.slice(0, 1);
   return (
-    <div class="solsag" key={p}>
+    <div class={'solsag' + (ikisi.length < 2 ? ' tek' : '')} key={p}>
       {ikisi.map((e, i) => (
         <button
           key={e.id}
@@ -337,9 +373,11 @@ function SolSag({ bolum, liste: l, p, secili, sec, baska, bos }: {
           <span class="ad">{e.ad}</span>
         </button>
       ))}
-      <button class="baska" aria-label="Başka seçenekler" data-test="baska" onClick={baska}>
-        🔄
-      </button>
+      {l.length > 2 && (
+        <button class="baska" aria-label="Başka seçenekler" data-test="baska" onClick={baska}>
+          🔄
+        </button>
+      )}
       {bos && (
         <button class="bos-dugme" aria-label={`${ANA[bolum].ad} olmasın`} data-test="bos" onClick={bos}>
           <span>🚫</span>

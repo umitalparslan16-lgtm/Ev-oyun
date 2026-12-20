@@ -236,7 +236,7 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
   2. ✅ **Altyazıya dokununca yeniden okunur** (🔊 simgesi). Durakta cevabı beklenen bir soru varsa (`*_soru`) yanlış
      cevaptan sonra da soru okunur; doğru cevaptan (`*_aferin`, `*_cevap`) sonra o an yazan cümle (`useKonus` › `tekrar`).
      Haritada ve giydirmede yazan cümle okunur. Test: `harita` › "altyazıya dokununca soru yeniden okunur".
-- Sıradaki: Ev ve Kış bahçesi, en son yarışma (Fıstık).
+- Sıradaki: en son yarışma (Fıstık). (Ev ve Kış bahçesi 20 Aralık 2026'da eklendi.)
 
 ## Kalan 6 durak (17 Aralık 2026, kullanıcı: "Şimdi diğer durakları da aç"; 9 durağın hepsi oynanır)
 
@@ -262,6 +262,32 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
   (çanta ve buket eldivenin üstüne binince eldiveni örtmesin).
 - Test: `harita` › her yeni durak iç mekândan sona, iftarın kapısı, çanta çekmecesi.
 - Harcama: 29 hediye + 6 iç mekân + 3 ikon sayfası ×458 ≈ 17.400 kredi, konuşmalar ~4.840 kredi.
+
+## Dört yeni durak ve bluz/etek (20 Aralık 2026, kullanıcı: "Yeni duraklar aç bütün ayrıntılarıyla hazırla. Hediyeleri gömlek/buluz gibi uzun kollu şeyler altına etek giyilcek şekilde hediyeler olsun.")
+
+- Düğün salonundan sonra 4 durak (13 durak; `SON = 'kis'`, `g_son` artık kış bahçesinde):
+  - **Evimiz** (`ev`, ev sahibi anne; kapı: selam › ayakkabı › el yıkama; anlar: "Efendim anneciğim", kardeşle paylaşmak,
+    oyuncakları kutuya toplamak, sofrayı kurmak, "Allah razı olsun"; Yardımseverlik).
+  - **Hasta ziyareti** (`hasta`, Hatice teyze; kapı: yavaşça çal / yumrukla; "Geçmiş olsun, Allah şifa versin", yavaş
+    konuşmak, çiçek-portakal-mektup götürmek, dua etmek / ilaçlarla oynamamak; Şefkat).
+  - **Kütüphane** (`kutuphane`, yeni kişi **Rabia abla** `kutuphaneci`, ses Duygu C `Rnbz9MZgX4nkmTzXgezp`; fısıldamak,
+    ayraç, kitapları rafa koymak, temiz elle okumak, "Rabbi zidnî ilmâ"; İlim).
+  - **Kış bahçesi** (`kis`, Zehra; "Sübhanallah", kuş yemliğine yem, birlikte kardan adam, atkıyı paylaşmak, kediciğe yuva;
+    Cömertlik).
+- Konuşma önekleri `ev_`, `hs_`, `kt_`, `ks_` (75 cümle); partiler `anne10-14`, `teyze2`, `kutuphaneci`, `arkadas2`.
+- Edep resimleri `ikon-6`, `ikon-7` → `public/edep/f1-f12`, `g1-g12`.
+- **Bluz/etek düzeni:** yeni bölümler `ust` (bluz, gömlek, kazak) ve `etek` (`katalog.ts` › `UST`, `ETEK`, z 4; katman
+  sırası `PARCALAR`: elbise, etek, ust…, etek bluzun altında). Elbise ile bluz/etek birlikte olmaz (`giy`). Üstteki
+  adımlar değişmedi; bluz/etek hediyesi açılınca Elbise adımında "👗 Elbise · 👚 Bluz · Etek" seçimi çıkar (`parca-sec`);
+  bluz seçilince sıra eteğe geçer. Sahneye/göreve çıkmak için elbise ya da bluz/etek gerekir (`giyinik`). Tek seçenekli
+  bölümde tek balon, iki seçenekte 🔄 yok.
+- Hediyeler (16): Evimiz bluz-lila, gomlek-nane, etek-mor, etek-gul · Hasta bluz-pembe, etek-tul, buket-papatya, toka-kalp
+  · Kütüphane gomlek-mavi, bluz-sari, etek-ekose, canta-kitap · Kış kazak-lila, kazak-turkuaz, etek-kadife, eldiven-yun.
+- `katman.py`: `ust` bölgesi (kalıbın beyaz eteği her sütunda alttan yukarı taranıp atılır, bluzun eteği temiz kalır) ve
+  `etek` bölgesi (etek satır satır doldurulur). Birleşik önizleme için bluzu bir eteğin üstünde dene.
+- Testler: `temel` › "bluz ve etek", `harita` › yeni 4 durak baştan sona, "evimiz" (bluz+etekle giyinip kapı sırası),
+  "hasta ziyareti" (kapı). 35 test.
+- Harcama: 16 hediye + 4 iç mekân + 2 ikon sayfası (×458) + 4 bina (×305) ≈ 11.300, konuşmalar ≈ 3.500 kredi.
 
 ## Çizim yolu (çalışan yöntem, 16 Aralık 2026)
 

@@ -68,7 +68,7 @@ test('sol/sağ: elbise, ayakkabı, eldiven, başörtüsü, taç sırayla seçili
   await p.waitForSelector('[data-test=sahneye]', { timeout: 3000 });
   const d = await getDurum(p);
   assert.deepEqual(d.kiyafet, {
-    elbise: 'elbise-kina', ayakkabi: 'ayakkabi-pembe', eldiven: 'eldiven-pembe', bas: 'bas-mor', tac: 'tac-mor', susler: [],
+    elbise: 'elbise-kina', ust: null, etek: null, ayakkabi: 'ayakkabi-pembe', eldiven: 'eldiven-pembe', bas: 'bas-mor', tac: 'tac-mor', susler: [],
   });
   // katman sırası: gövde altta, ayakkabı elbisenin altında, eldiven elbisenin (kol ucunun) üstünde, taç başörtüsünün üstünde
   const k = await katmanlar(p);
@@ -169,7 +169,7 @@ test('alkış bitince "Yeniden giydir" baştan başlar: kıyafet sıfır, ilk ad
   assert.deepEqual(await katmanlar(p), ['govde', 'sac']);
   await p.waitForFunction(() => JSON.parse(localStorage.getItem('hanim-v1')).kiyafet.elbise === null);
   const d = await getDurum(p);
-  assert.deepEqual(d.kiyafet, { elbise: null, ayakkabi: null, eldiven: null, bas: null, tac: null, susler: [] });
+  assert.deepEqual(d.kiyafet, { elbise: null, ust: null, etek: null, ayakkabi: null, eldiven: null, bas: null, tac: null, susler: [] });
   assert.equal(d.yeniTur, false);
   assert.equal(await p.locator('.adim.tamam').count(), 0);
   assert.deepEqual(p.errors, []);
@@ -276,7 +276,7 @@ test('ayarlar: müzik ve sesler kapanınca çalmaz, ayar kalıcı', async () => 
   await p.click('.ayar-dugme');
   await p.click('[data-test=cikar]');
   await p.waitForFunction(() => JSON.parse(localStorage.getItem('hanim-v1')).kiyafet.elbise === null);
-  assert.deepEqual((await getDurum(p)).kiyafet, { elbise: null, ayakkabi: null, eldiven: null, bas: null, tac: null, susler: [] });
+  assert.deepEqual((await getDurum(p)).kiyafet, { elbise: null, ust: null, etek: null, ayakkabi: null, eldiven: null, bas: null, tac: null, susler: [] });
   assert.deepEqual(await katmanlar(p), ['govde', 'sac']);
   await p.context().close();
 });
@@ -308,4 +308,65 @@ test('bütün katman resimleri, sesler ve simgeler derlemede var', () => {
   const sw = fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8');
   assert.match(sw, /giysi\/govde\.webp/);
   assert.match(sw, /ses\/muzik\.mp3/);
+});
+
+// 20 Aralık 2026: bluz/gömlek/kazak + etek hediyeleri. Açılınca Elbise adımında "Elbise · Bluz · Etek" seçimi çıkar.
+test('bluz ve etek: hediyeler açılmadan seçim yok; bluzdan sonra etek gelir; elbise ikisini, bluz elbiseyi çıkarır', async () => {
+  let p = await openApp(env);
+  await p.click('[data-test=giydir]');
+  await p.waitForSelector('.balon.elbise');
+  assert.equal(await p.$('[data-test=parca-sec]'), null, 'hediye açılmadan bluz/etek seçimi görünmez');
+  await p.context().close();
+
+  p = await openApp(env, { durum: { v: 1, muzik: false, ses: false, kiyafet: { susler: [] }, acik: ['bluz-lila', 'gomlek-nane', 'etek-mor', 'etek-gul'], bitti: [], ilerleme: {} } });
+  await p.click('[data-test=giydir]');
+  await p.waitForSelector('[data-test=parca-sec]');
+  assert.deepEqual(await p.$$eval('[data-parca]', (l) => l.map((x) => x.dataset.parca)), ['elbise', 'ust', 'etek']);
+  await p.click('[data-test=adim-sus]');
+  assert.ok(await p.$('[data-test=sahneye]:disabled'), 'hiçbir şey giyilmeden sahneye çıkılmaz');
+  await p.click('.adim[data-adim=elbise]');
+  await p.click('[data-parca=ust]');
+  await p.waitForSelector('.balon.ust');
+  assert.deepEqual(await esyalar(p), ['bluz-lila', 'gomlek-nane']);
+  assert.equal(await p.locator('[data-test=baska]').count(), 0, 'iki seçenek varken 🔄 yok');
+  await p.click('.balon.sol');
+  // bluzdan sonra etek sırası gelir
+  await p.waitForSelector('.balon.etek', { timeout: 3000 });
+  assert.ok(await p.$('[data-parca=etek].secili'));
+  assert.ok(await p.$('[data-parca=ust].tamam'));
+  await p.click('.balon.sag');
+  await p.waitForSelector('.balon.ayakkabi', { timeout: 3000 });
+  await p.click('[data-test=adim-sus]');
+  assert.ok(await p.$('[data-test=sahneye]:not(:disabled)'), 'bluz ve etekle sahneye çıkılır');
+  let d = await getDurum(p);
+  assert.equal(d.kiyafet.ust, 'bluz-lila');
+  assert.equal(d.kiyafet.etek, 'etek-gul');
+  assert.equal(d.kiyafet.elbise, null);
+  let k = await katmanlar(p);
+  assert.ok(k.indexOf('etek-gul') < k.indexOf('bluz-lila'), 'etek bluzun altında: ' + k);
+  assert.ok(await resimlerYuklendi(p));
+  // elbise seçilince bluz ve etek çıkar
+  await p.click('.adim[data-adim=elbise]');
+  await p.click('[data-parca=elbise]');
+  await p.waitForSelector('.balon.elbise');
+  await p.click('.balon.sol');
+  await p.waitForFunction(() => JSON.parse(localStorage.getItem('hanim-v1')).kiyafet.elbise !== null);
+  d = await getDurum(p);
+  assert.equal(d.kiyafet.ust, null);
+  assert.equal(d.kiyafet.etek, null);
+  // bluz seçilince elbise çıkar
+  await p.click('.adim[data-adim=elbise]');
+  await p.click('[data-parca=ust]');
+  await p.click('.balon.sag');
+  await p.waitForFunction(() => JSON.parse(localStorage.getItem('hanim-v1')).kiyafet.ust === 'gomlek-nane');
+  d = await getDurum(p);
+  assert.equal(d.kiyafet.elbise, null);
+  k = await katmanlar(p);
+  assert.ok(k.includes('gomlek-nane') && !k.some((x) => x.startsWith('elbise-')), k.join());
+  // sayfa yenilenince bluz/etek seçimi kaldığı yerden
+  await p.reload();
+  await p.click('[data-test=giydir]');
+  assert.deepEqual((await katmanlar(p)).filter((x) => x.startsWith('gomlek')), ['gomlek-nane']);
+  assert.deepEqual(p.errors, []);
+  await p.context().close();
 });

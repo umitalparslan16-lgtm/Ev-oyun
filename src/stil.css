@@ -814,6 +814,46 @@ button:disabled {
     opacity: 1;
   }
 }
+.solsag.tek {
+  justify-content: center;
+}
+/* Elbise adımında elbise / bluz / etek seçimi (20 Aralık 2026) */
+.parca-sec {
+  position: absolute;
+  left: 50%;
+  top: -44px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 3;
+}
+.parca {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 11px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 3px 0 #d7b1ef, 0 4px 10px rgba(110, 40, 160, 0.18);
+  font-weight: 800;
+  font-size: 0.82rem;
+  color: #7b3fb0;
+  white-space: nowrap;
+}
+.parca.secili {
+  background: linear-gradient(#c785f0, #9b4fd6);
+  color: #fff;
+  box-shadow: 0 3px 0 #7a35b0, 0 4px 10px rgba(110, 40, 160, 0.3);
+}
+.parca.tamam:not(.secili)::after {
+  content: '✓';
+  color: #3fae6a;
+  margin-left: 2px;
+}
+.etek-simge {
+  width: 1.05em;
+  height: 1.05em;
+}
 .baska {
   position: absolute;
   left: 50%;
