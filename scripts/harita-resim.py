@@ -57,8 +57,48 @@ def bina(ad):
 
 def zemin():
     im = Image.open(KAY / 'zemin.jpg').convert('RGB').resize((2400, 1600), Image.LANCZOS)
+    # üst ve alt kenar yumuşak: altındaki çevre resmi (cevre) 64 birim bindiği için kesik ağaç çizgisi görünmez
+    y = np.arange(1600)
+    a = np.clip(np.minimum(y, 1599 - y) / 84, 0, 1)
+    a = (a * a * (3 - 2 * a) * 255).astype(np.uint8)
+    im.putalpha(Image.fromarray(np.repeat(a[:, None], 2400, 1)))
     im.save(KOK / 'public' / 'harita' / 'zemin.webp', quality=76, method=6)
     print('zemin', (KOK / 'public' / 'harita' / 'zemin.webp').stat().st_size // 1024, 'KB')
+
+
+
+def cevre():
+    """Mahallenin çevresi (uzaktan bakınca üstte ve altta görünür): aynı zemin, arsaları ağaçlı. Mahalleye 936 birim kaydırılarak
+    eklenir (sokak deseninin 4 tekrarı), bu yüzden sokaklar birleşir. Yerler src/mahalle.ts ile aynı (1500x1000)."""
+    import random
+    r = random.Random(7)
+    im = Image.open(KAY / 'zemin.jpg').convert('RGB').resize((1500, 1000), Image.LANCZOS).convert('RGBA')
+    agac = {a: Image.open(KOK / 'public' / 'harita' / f'e-{a}.webp').convert('RGBA') for a in ('agac', 'kiraz', 'selvi', 'mor-agac', 'cali', 'tarh')}
+    en = {'agac': 82, 'kiraz': 84, 'selvi': 42, 'mor-agac': 80, 'cali': 50, 'tarh': 58}
+    # 936 aşağı kaydırılmış kafes: merkezler (170 + 232c, 200 + 117r - 936)
+    dik = []
+    for c in range(-1, 7):
+        for s in range(-3, 14):
+            y = 200 + 117 * s - 936
+            if (c + s) % 2 or not (190 <= y <= 905):
+                continue
+            x = 170 + 232 * c
+            tur = r.choice(['kiraz', 'mor-agac', 'agac', 'agac', 'karisik'])
+            for dx, dy in [(0, -48), (-74, -8), (70, -12), (-6, 12), (-40, 40), (44, 38)]:
+                a = tur if tur != 'karisik' else r.choice(['kiraz', 'mor-agac', 'agac', 'selvi'])
+                if dy > 30:
+                    a = r.choice(['cali', 'tarh', 'cali'])
+                elif r.random() < 0.18:
+                    a = 'selvi'
+                dik.append((y + dy + r.randint(-6, 6), x + dx + r.randint(-9, 9), a, r.uniform(0.88, 1.15)))
+    kat = Image.new('RGBA', (1900, 1400))  # kenardan taşan ağaçlar için paylı
+    for y, x, a, o in sorted(dik):
+        w = round(en[a] * o)
+        t = agac[a].resize((w, round(agac[a].height * w / agac[a].width)), Image.LANCZOS)
+        kat.alpha_composite(t, (round(x - w / 2) + 200, round(y - t.height) + 200))
+    im.alpha_composite(kat.crop((200, 200, 1700, 1200)))
+    im.convert('RGB').resize((1350, 900), Image.LANCZOS).save(KOK / 'public' / 'harita' / 'cevre.webp', quality=72, method=6)
+    print('cevre', (KOK / 'public' / 'harita' / 'cevre.webp').stat().st_size // 1024, 'KB')
 
 
 ESYA = ['agac', 'kiraz', 'selvi', 'mor-agac', 'lamba', 'bank', 'cali', 'cicek-araba', 'bisiklet', 'kedi', 'bufe', 'tarh']
@@ -118,6 +158,7 @@ if __name__ == '__main__':
             bina(p.stem[5:])
     esyalar()
     zemin()
+    cevre()
     for p in sorted(KAY.glob('ic-*.jpg')):
         ic(p.stem[3:])
     for i, harf in enumerate('abcdefghij'):

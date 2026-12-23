@@ -328,7 +328,17 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
 - Testler: `harita` › 5 durak baştan sona; "mahalle" (yalnız yana kayar, oklar, Meryem'i bul; düğmeler ve adlar birbirine binmez).
 - Bulmacada eşyalar konuşma panelinin üst kenarına göre yukarı alınır (`Bul`, `ResizeObserver`): yazı uzayınca panel eşyayı
   örtüyordu (yalnız bulutta, geniş yazı tipiyle yakalandı).
-- Harcama: görseller ≈ 16.600 kredi (28 × 458, 9 × ~305, zemin 1.031), konuşmalar ≈ 4.460. Redmi'de henüz denenmedi.
+- Harcama: görseller ≈ 16.600 kredi (28 × 458, 9 × ~305, zemin 1.031), konuşmalar ≈ 4.460. Kullanıcı gördü: "Gayet güzel".
+
+### Yakınlaşıp uzaklaşma (23 Aralık 2026, kullanıcı: "yakınlaşıp uzaklaşma özelliği de ekle, mahalleyi geniş görebilelim")
+
+- `src/yakinlik.ts` (`useYakinlik`): iki parmak ve sol altta ＋ / － (basamaklar: bütünü sığan ~0.33, 0.6, 1, 1.5, 2; açılış hep 1).
+  Hareket sürerken yalnız `.mahalle-alan`'ın `transform`'u oynar, bitince `--h` (boy) yazılır ve kaydırma aynı noktada kalır.
+  ＋ ile Meryem ekrandaysa ekranda kalır. Harita kenardan kopmaz.
+- Düğme, iğne ve adların ölçeği `--o` (haritadan az küçülür; `scale`), 0.62'den uzakta adlar gizlenir (`.adsiz`).
+- Uzaktan bakınca üstte ve altta `public/harita/cevre.webp` (`harita-resim.py` › `cevre()`: aynı zemin + elimizdeki ağaçlar,
+  kredi harcanmadı) puslanarak devam eder; 936 birim kaydırılınca sokaklar birleşir. `zemin.webp`'nin üst/alt kenarı saydamlaşır.
+- Testler: `harita` › "yakınlaşma düğmeleri", "iki parmak" (CDP ile gerçek dokunuş). Telefonda akıcılığı henüz denenmedi.
 
 ## Çizim yolu (çalışan yöntem, 16 Aralık 2026)
 

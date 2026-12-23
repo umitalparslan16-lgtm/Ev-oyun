@@ -1425,17 +1425,100 @@ button:disabled {
   overflow: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
+  /* iki parmakla yakınlaşmayı yakinlik.ts yapar, sayfa büyümesin */
+  touch-action: pan-x pan-y;
+  background: #deeecd;
   scrollbar-width: none;
 }
 .harita-kaydir::-webkit-scrollbar {
   display: none;
 }
+.harita-kaydir * {
+  touch-action: inherit;
+}
+/* alan: en az ekran boyunda; mahalle uzaktan bakınca ortasında durur. --h mahallenin boyu, --o işaretlerin ölçeği (yakinlik.ts) */
+.mahalle-alan {
+  --h: max(100%, 620px);
+  --o: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: calc(var(--h) * 1.5);
+  height: max(100%, var(--h));
+  overflow: hidden;
+  isolation: isolate;
+  transform-origin: 0 0;
+}
+.mahalle-alan.oynuyor {
+  overflow: visible;
+  will-change: transform;
+}
+.mahalle-alan.yumusak,
+.mahalle-alan.yumusak :is(.durak-disk, .bina-ad, .harita-pin, .kelebek) {
+  transition: transform 0.26s ease-out, scale 0.26s ease-out, opacity 0.26s;
+}
+.mahalle-dis {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: var(--h);
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+/* 936 / 1000: sokak deseninin 4 tekrarı, sokaklar mahalleninkiyle birleşir */
+.mahalle-dis.ust {
+  top: calc(50% - var(--h) * 1.436);
+}
+.mahalle-dis.alt {
+  top: calc(50% + var(--h) * 0.436);
+}
+.durak-disk,
+.bina-ad,
+.harita-pin,
+.kelebek {
+  scale: var(--o);
+}
+.mahalle-alan.adsiz .bina-ad {
+  opacity: 0;
+}
+.harita-zum {
+  position: absolute;
+  left: 12px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 4px 12px rgba(60, 20, 90, 0.35);
+}
+.harita-zum button {
+  width: 50px;
+  height: 50px;
+  padding: 11px;
+  background: none;
+}
+.harita-zum button + button {
+  border-top: 2px solid #eadcf5;
+}
+.harita-zum svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #8a43c4;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+}
+.harita-zum button:disabled svg {
+  stroke: #d3c6dc;
+}
 /* mahalle: ekranın boyunu kaplayan 3:2 düzlem, sağa sola kaydırılır; içindeki her şey yüzdeyle yerleşir */
 .mahalle {
   position: relative;
-  height: max(100%, 620px);
-  min-width: 100%;
-  aspect-ratio: 3 / 2;
+  flex: none;
+  width: 100%;
+  height: var(--h);
   overflow: hidden;
   container-type: size;
   /* binaların z sırası içeride kalsın: oklar ve altyazı hep üstte */
@@ -1591,10 +1674,10 @@ button:disabled {
   animation: suzul 95s linear infinite;
 }
 .bulut.b0 {
-  top: 0;
+  top: 2.5%;
 }
 .bulut.b1 {
-  top: 4%;
+  top: 6%;
   width: 8%;
   animation-duration: 130s;
   animation-delay: -70s;
@@ -1733,6 +1816,7 @@ button:disabled {
   width: 62px;
   height: 74px;
   margin: -106px 0 0 -31px;
+  transform-origin: 50% 106px;
   pointer-events: none;
   animation: pin 1.4s ease-in-out infinite;
 }

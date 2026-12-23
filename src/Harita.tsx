@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { DURAKLAR, acikDurak, type Durak } from './duraklar';
 import { BOY, EN, ESYA, KARO, KOSE, arsa, disk, nokta, parcalar, yolCiz } from './mahalle';
 import { efekt, konus, sus } from './ses';
+import { useYakinlik } from './yakinlik';
 import { Altyazi } from './Durak';
 
 type Props = { bitti: string[]; ilerleme: Record<string, unknown>; ilkKez: boolean; gordu: () => void; sec: (id: string) => void; git: (e: 'giris' | 'defter') => void };
@@ -14,9 +15,13 @@ const y = (v: number) => `${((v / BOY) * 100).toFixed(3)}%`;
 const yer = (p: { x: number; y: number }) => ({ left: x(p.x), top: y(p.y) });
 /** Binanın karosu arsaya oturur: karonun ön köşesi arsanın ortasından bu kadar aşağıda */
 const ON = KARO / 4 + 12;
+const PUS = 'rgba(222, 238, 205,';
+const DIS_UST = { backgroundImage: `linear-gradient(to top, ${PUS} 0) 8%, ${PUS} 0.55) 60%, ${PUS} 1) 92%), url(./harita/cevre.webp)` };
+const DIS_ALT = { backgroundImage: `linear-gradient(to bottom, ${PUS} 0) 8%, ${PUS} 0.55) 60%, ${PUS} 1) 92%), url(./harita/cevre.webp)` };
 
 export function Harita({ bitti, ilerleme, ilkKez, gordu, sec, git }: Props) {
   const kaydir = useRef<HTMLDivElement>(null);
+  const alan = useRef<HTMLDivElement>(null);
   const [soz, setSoz] = useState<string | null>(null);
   const [salla, setSalla] = useState<string | null>(null);
   // kenar okları ve "beni bul": yalnız gerektiğinde görünür
@@ -40,7 +45,8 @@ export function Harita({ bitti, ilerleme, ilkKez, gordu, sec, git }: Props) {
     const k = kaydir.current;
     if (!k) return;
     const px = (simdiYer.x / EN) * k.scrollWidth - k.scrollLeft;
-    const g = { sol: k.scrollLeft > 24, sag: k.scrollLeft < k.scrollWidth - k.clientWidth - 24, uzak: px < 10 || px > k.clientWidth - 10 };
+    const py = (simdiYer.y / BOY) * k.scrollHeight - k.scrollTop;
+    const g = { sol: k.scrollLeft > 24, sag: k.scrollLeft < k.scrollWidth - k.clientWidth - 24, uzak: px < 10 || px > k.clientWidth - 10 || (k.scrollHeight > k.clientHeight + 1 && (py < 10 || py > k.clientHeight - 10)) };
     setGor((o) => (o.sol === g.sol && o.sag === g.sag && o.uzak === g.uzak ? o : g));
   };
   const git1 = (yon: 1 | -1) => {
@@ -49,18 +55,18 @@ export function Harita({ bitti, ilerleme, ilkKez, gordu, sec, git }: Props) {
     k?.scrollBy({ left: yon * k.clientWidth * 0.75, behavior: 'smooth' });
   };
 
+  // harita boyu burada ölçülür; ortalamadan önce çalışmalı (etkiler sırayla)
+  const { basamak, uc } = useYakinlik(kaydir, alan, () => bak());
+
   useEffect(() => {
     ortala(false);
     bak();
-    const b = () => bak();
-    window.addEventListener('resize', b);
     if (ilkKez) {
       gordu();
       setSoz('g_harita');
       konus('g_harita').catch(() => {});
     }
     return () => {
-      window.removeEventListener('resize', b);
       sus();
     };
   }, []);
@@ -110,6 +116,10 @@ export function Harita({ bitti, ilerleme, ilkKez, gordu, sec, git }: Props) {
       </div>
       <div class="harita-pencere">
         <div class="harita-kaydir" ref={kaydir} onScroll={bak} data-test="kaydir">
+          <div class="mahalle-alan" ref={alan} data-test="alan">
+          {/* uzaktan bakınca mahallenin üstü ve altı: aynı sokaklar ağaçlıklarla, puslanarak devam eder */}
+          <div class="mahalle-dis ust" style={DIS_UST} />
+          <div class="mahalle-dis alt" style={DIS_ALT} />
           <div class="mahalle">
             <img class="mahalle-zemin" src="./harita/zemin.webp" alt="" draggable={false} />
             <svg class="harita-yol" viewBox={`0 0 ${EN} ${BOY}`} aria-hidden="true">
@@ -173,6 +183,7 @@ export function Harita({ bitti, ilerleme, ilkKez, gordu, sec, git }: Props) {
             </div>
             <Canlilik />
           </div>
+          </div>
         </div>
         {gor.sol && (
           <button class="harita-ok sol" aria-label="Sola git" data-test="ok-sol" onClick={() => git1(-1)}>
@@ -184,6 +195,15 @@ export function Harita({ bitti, ilerleme, ilkKez, gordu, sec, git }: Props) {
             ▶
           </button>
         )}
+        <div class="harita-zum">
+          {([[1, 'Yakınlaş', 'yakin'], [-1, 'Uzaklaş', 'uzak']] as const).map(([yon, ad, t]) => (
+            <button key={t} aria-label={ad} data-test={t} disabled={uc[t]} onClick={() => (efekt('tik'), basamak(yon, { u: simdiYer.x / EN, v: simdiYer.y / BOY }))}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d={yon > 0 ? 'M12 5v14M5 12h14' : 'M5 12h14'} />
+              </svg>
+            </button>
+          ))}
+        </div>
         {gor.uzak && (
           <button class="harita-bul" aria-label="Meryem nerede?" data-test="beni-bul" onClick={() => (efekt('tik'), ortala(true))}>
             <img src="./harita/yuz.webp" alt="" />

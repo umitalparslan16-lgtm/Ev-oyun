@@ -303,7 +303,7 @@ test('dosyalar: binalar, iç mekânlar, edep resimleri, bütün konuşmalar ve h
     for (const h of [...m[1].matchAll(/'([\w-]+)'/g)].map((x) => x[1])) var_(`giysi/${h}.webp`);
   // service worker hepsini saklar (telefonda çevrimdışı da açılsın)
   const sw = fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8');
-  for (const f of ['harita/nine.webp', 'ic/cami.webp', 'edep/b12.webp', 'edep/j12.webp', 'harita/zemin.webp', 'ic/gar.webp', 'konusma/n_gorev.mp3']) assert.ok(sw.includes(f), 'sw: ' + f);
+  for (const f of ['harita/nine.webp', 'ic/cami.webp', 'edep/b12.webp', 'edep/j12.webp', 'harita/zemin.webp', 'harita/cevre.webp', 'ic/gar.webp', 'konusma/n_gorev.mp3']) assert.ok(sw.includes(f), 'sw: ' + f);
 });
 
 // 17 Aralık 2026: kalan 6 durak; 20 Aralık 2026: Evimiz, Hasta ziyareti, Kütüphane, Kış bahçesi;
@@ -554,4 +554,73 @@ test('bulmaca: soru yazısı uzasa da eşyalar konuşma panelinin üstünde kal�
     assert.deepEqual(p.errors, []);
     await p.context().close();
   }
+});
+
+// 23 Aralık 2026 (kullanıcı): yakınlaşıp uzaklaşma, mahallenin bütününü görme.
+const zum = (p) => p.$eval('[data-test=alan]', (e) => (e.style.transform ? null : +e.dataset.z));
+const zumBekle = (p, kosul) => p.waitForFunction(`(() => { const e = document.querySelector('[data-test=alan]'); const z = +e.dataset.z; return !e.style.transform && !e.classList.contains('oynuyor') && (${kosul}); })()`);
+const kutusu = (p, s) => p.$eval(s, (e) => { const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2, w: r.width }; });
+
+test('yakınlaşma düğmeleri: en uzakta bütün duraklar ekranda ve dokunulur; yakınlaşınca Meryem ekranda kalır', async () => {
+  const p = await ac(bos({ bitti: SIRA.slice(0, 6) }));
+  await haritayaGit(p);
+  assert.equal(await zum(p), 1);
+  await p.click('[data-test=uzak]');
+  await zumBekle(p, 'z < 0.7 && z > 0.5');
+  await p.click('[data-test=uzak]');
+  await zumBekle(p, 'z < 0.4');
+  assert.ok(await p.$('[data-test=uzak]:disabled'), 'en uzakta düğme kapanır');
+  const o = await p.$eval('[data-test=kaydir]', (k) => [k.scrollWidth - k.clientWidth, k.scrollHeight - k.clientHeight]);
+  assert.ok(o[0] <= 1 && o[1] <= 1, 'bütünü sığmalı: ' + o);
+  const disari = await p.$$eval('.durak-disk', (l) => l.filter((e) => { const r = e.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth || r.top < 0 || r.bottom > innerHeight || r.width < 18; }).length);
+  assert.equal(disari, 0);
+  assert.equal(await p.$('[data-test=ok-sol]'), null);
+  assert.equal(await p.$('[data-test=ok-sag]'), null);
+  for (const z of ['z === 0.6', 'z === 1', 'z === 1.5', 'z === 2']) {
+    await p.click('[data-test=yakin]');
+    await zumBekle(p, z);
+    const m = await kutusu(p, '[data-durak=bayram]');
+    assert.ok(m.x > 0 && m.x < 393 && m.y > 60 && m.y < 873, z + ' Meryem ekranda: ' + JSON.stringify(m));
+  }
+  assert.ok(await p.$('[data-test=yakin]:disabled'));
+  // uzaktan da durağa girilir
+  for (let i = 0; i < 4; i++) {
+    const once = await zum(p);
+    await p.click('[data-test=uzak]');
+    await zumBekle(p, 'z < ' + (once - 0.05));
+  }
+  await p.click('[data-durak=bayram]', { force: true });
+  await p.waitForSelector('[data-test=harita]', { state: 'detached' });
+  assert.deepEqual(p.errors, []);
+  await p.context().close();
+});
+
+test('iki parmak: açınca yakınlaşır, kapatınca uzaklaşır; parmakların arasındaki yer kaymaz, durak açılmaz', async () => {
+  const p = await ac(bos({ bitti: SIRA.slice(0, 6) }));
+  await haritayaGit(p);
+  const c = await p.context().newCDPSession(p);
+  const dokunus = (type, l) => c.send('Input.dispatchTouchEvent', { type, touchPoints: l.map(([x, y], id) => ({ x, y, id })) });
+  const cimdik = async (bas, son, mx, my) => {
+    await dokunus('touchStart', [[mx, my - bas]]);
+    await dokunus('touchStart', [[mx, my - bas], [mx, my + bas]]);
+    for (let i = 1; i <= 8; i++) {
+      const d = bas + ((son - bas) * i) / 8;
+      await dokunus('touchMove', [[mx, my - d], [mx, my + d]]);
+    }
+    await dokunus('touchEnd', [[mx, my + son]]);
+    await dokunus('touchEnd', []);
+  };
+  const a = await kutusu(p, '[data-bina=carsi]');
+  await cimdik(60, 100, a.x, a.y);
+  await zumBekle(p, 'z > 1.5 && z < 1.8');
+  const b = await kutusu(p, '[data-bina=carsi]');
+  assert.ok(Math.abs(a.x - b.x) < 6 && Math.abs(a.y - b.y) < 6, 'parmakların altındaki bina kaymamalı: ' + JSON.stringify([a, b]));
+  assert.ok(b.w / a.w > 1.5);
+  await cimdik(200, 40, 196, 450);
+  await zumBekle(p, 'z < 0.4');
+  assert.ok(await p.$('[data-test=harita]'), 'iki parmak durağı açmamalı');
+  // sayfanın kendisi büyümez
+  assert.equal(await p.evaluate(() => visualViewport.scale), 1);
+  assert.deepEqual(p.errors, []);
+  await p.context().close();
 });
