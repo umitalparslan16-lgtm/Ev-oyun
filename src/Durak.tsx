@@ -345,6 +345,18 @@ function AnPanel({ an, soyle, bitti, sevin, soyledi }: {
 /** Odada eşya bulma: dokununca hedefe (ev sahibi ya da çanta) uçar */
 function Bul({ an, soyle, sevin, durum }: { an: Extract<An, { tur: 'bul' }>; soyle: (id: string) => Promise<void>; sevin: () => void; durum: (n: number) => void }) {
   const [bulunan, setBulunan] = useState<number[]>([]);
+  // alttaki konuşma panelinin üst kenarı: uzun yazıda (ya da geniş yazı tipinde) panel büyür, eşyalar onun altında kalmasın
+  const [panel, setPanel] = useState(0);
+  const yer = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const p = yer.current?.closest('.ic')?.querySelector<HTMLElement>('.ic-panel');
+    if (!p) return;
+    const olc = () => setPanel(p.offsetTop);
+    const g = new ResizeObserver(olc);
+    g.observe(p);
+    olc();
+    return () => g.disconnect();
+  }, []);
   useEffect(() => {
     soyle(an.soru).catch(() => {});
   }, []);
@@ -361,6 +373,7 @@ function Bul({ an, soyle, sevin, durum }: { an: Extract<An, { tur: 'bul' }>; soy
   };
   return (
     <>
+      <span ref={yer} hidden />
       {an.hedef.e && (
         <span class="bul-hedef" style={{ left: `${an.hedef.x}%`, top: `${an.hedef.y}%` }} aria-hidden="true">
           {an.hedef.e}
@@ -368,7 +381,7 @@ function Bul({ an, soyle, sevin, durum }: { an: Extract<An, { tur: 'bul' }>; soy
       )}
       {an.esyalar.map((e, i) => (
         <button key={i} class={'bul-esya' + (bulunan.includes(i) ? ' bulundu' : '')} data-test="bul-esya"
-          style={bulunan.includes(i) ? { left: `${an.hedef.x}%`, top: `${an.hedef.y}%` } : { left: `${e.x}%`, top: `${e.y}%`, animationDelay: `${i * 0.3}s` }}
+          style={bulunan.includes(i) ? { left: `${an.hedef.x}%`, top: `${an.hedef.y}%` } : { left: `${e.x}%`, top: panel ? `min(${e.y}%, ${panel - 34}px)` : `${e.y}%`, animationDelay: `${i * 0.3}s` }}
           onClick={() => bul(i)} aria-label="Bul">
           {e.e}
         </button>

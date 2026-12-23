@@ -536,3 +536,22 @@ test('mahalle: durak düğmeleri birbirine ve binaların adlarına binmez, hiçb
   assert.deepEqual(p.errors, []);
   await p.context().close();
 });
+
+// 23 Aralık 2026: bulutta yazı tipi geniş olunca soru uzadı, panel bulunacak eşyanın üstüne gelip dokunmayı engelledi.
+test('bulmaca: soru yazısı uzasa da eşyalar konuşma panelinin üstünde kalır, hepsine dokunulur', async () => {
+  for (const [id, an] of [['firin', 3], ['bahce', 2], ['gar', 1]]) {
+    const p = await ac(bos({ bitti: SIRA.slice(0, SIRA.indexOf(id)), ilerleme: { [id]: { asama: 'ic', an } } }));
+    await p.addStyleTag({ content: '.altyazi{font-size:1.45rem!important}' });
+    await haritayaGit(p);
+    await p.click(`[data-durak=${id}]`, { force: true });
+    await p.waitForSelector('[data-test=bul-esya]');
+    await p.waitForFunction(() => {
+      const t = document.querySelector('.ic-panel').getBoundingClientRect().top;
+      return document.querySelector('.ic-panel .altyazi') && [...document.querySelectorAll('[data-test=bul-esya]')].every((e) => e.getBoundingClientRect().bottom <= t);
+    });
+    for (const b of await p.$$('[data-test=bul-esya]')) await b.click({ timeout: 5000 });
+    await p.waitForSelector('[data-test=edep]');
+    assert.deepEqual(p.errors, []);
+    await p.context().close();
+  }
+});

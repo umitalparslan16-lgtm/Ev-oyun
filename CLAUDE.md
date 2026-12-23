@@ -326,6 +326,8 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
   Çiftlik gomlek-ekose, etek-kot, ayakkabi-cizme, canta-tavsan · Kermes elbise-gokkusagi, bas-seftali, kolye-kalp,
   eldiven-gokkusagi · Gar elbise-yolcu, bas-erik, canta-valiz, ayakkabi-bot.
 - Testler: `harita` › 5 durak baştan sona; "mahalle" (yalnız yana kayar, oklar, Meryem'i bul; düğmeler ve adlar birbirine binmez).
+- Bulmacada eşyalar konuşma panelinin üst kenarına göre yukarı alınır (`Bul`, `ResizeObserver`): yazı uzayınca panel eşyayı
+  örtüyordu (yalnız bulutta, geniş yazı tipiyle yakalandı).
 - Harcama: görseller ≈ 16.600 kredi (28 × 458, 9 × ~305, zemin 1.031), konuşmalar ≈ 4.460. Redmi'de henüz denenmedi.
 
 ## Çizim yolu (çalışan yöntem, 16 Aralık 2026)
