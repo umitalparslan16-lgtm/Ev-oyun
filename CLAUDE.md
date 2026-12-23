@@ -320,7 +320,7 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
   - **Çiftlik** (`ciftlik`, Dedem `dede`, ses Dede Hasan `V6jwrhELTameIoMZ1qOx`; Merhamet, "Bârekallah"),
   - **Kermes** (`kermes`, öğretmen; İyilik, "Hakkını helal et"),
   - **Tren garı** (`gar`, Esma abla; Emanet, "Allah'a emanet ol").
-- Konuşma önekleri `fr_ bh_ cf_ km_ gr_` (105 cümle); partiler `anne15-19, firinci, nine3, dede, ogretmen2, gelin3`. Edep
+- Konuşma önekleri `fr_ bh_ cf_ km_ gr_` (99 cümle); partiler `anne15-19, firinci, nine3, dede, ogretmen2, gelin3`. Edep
   resimleri `ikon-8..10` → `public/edep/h1-h12, i1-i12, j1-j12`.
 - Hediyeler (20): Fırın bluz-cilek, etek-puan, canta-sepet, toka-kiraz · Bahçe elbise-lavanta, bas-lavanta, tac-lale, buket-lale ·
   Çiftlik gomlek-ekose, etek-kot, ayakkabi-cizme, canta-tavsan · Kermes elbise-gokkusagi, bas-seftali, kolye-kalp,
