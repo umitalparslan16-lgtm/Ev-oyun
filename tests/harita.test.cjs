@@ -67,7 +67,7 @@ async function anlariGec(p, n) {
   }
 }
 // iki seçenekli anların doğru kartları (duraklar.ts'den: "dogru: { r: 'a4'")
-const SIRA = ['nine', 'okul', 'cami', 'park', 'iftar', 'carsi', 'bayram', 'kina', 'dugun', 'ev', 'hasta', 'kutuphane', 'kis'];
+const SIRA = ['nine', 'okul', 'cami', 'park', 'iftar', 'carsi', 'bayram', 'kina', 'dugun', 'ev', 'hasta', 'kutuphane', 'kis', 'firin', 'bahce', 'ciftlik', 'kermes', 'gar'];
 const DOGRU = Object.fromEntries([...DURAK_TS.matchAll(/dogru: \{ r: '(\w+)'/g)].map((m) => [m[1], true]));
 
 test('harita: ilk durak açık, sonrakiler kilitli; kilide dokununca anne söyler; ilk açılışta tanıtım bir kez', async () => {
@@ -76,7 +76,7 @@ test('harita: ilk durak açık, sonrakiler kilitli; kilide dokununca anne söyle
   await konustu(p, 'g_harita');
   assert.ok(await p.$('.durak-disk.acik[data-durak=nine]'));
   assert.ok(await p.$('.durak-disk.kilitli[data-durak=okul]'));
-  assert.equal(await p.locator('.durak-disk.kilitli').count(), 12);
+  assert.equal(await p.locator('.durak-disk.kilitli').count(), SIRA.length - 1);
   // iğne şimdiki durakta (nine)
   const pin = await p.$eval('[data-test=pin]', (e) => e.style.top);
   assert.equal(pin, await p.$eval('[data-durak=nine]', (e) => e.style.top));
@@ -298,15 +298,16 @@ test('dosyalar: binalar, iç mekânlar, edep resimleri, bütün konuşmalar ve h
   for (const r of new Set([...DURAK_TS.matchAll(/\{ r: '(\w+)'/g)].map((m) => m[1]))) var_(`edep/${r}.webp`);
   for (const id of Object.keys(KONUSMA)) var_(`konusma/${id}.mp3`);
   // duraklar.ts'de geçen her konuşma kimliği konusma.json'da var
-  for (const m of DURAK_TS.matchAll(/'((?:[nocgpbkd]|if|cr|ev|hs|kt|ks)_[a-z_]+)'/g)) assert.ok(KONUSMA[m[1]], 'konuşma yok: ' + m[1]);
+  for (const m of DURAK_TS.matchAll(/'((?:[nocgpbkd]|if|cr|ev|hs|kt|ks|fr|bh|cf|km|gr)_[a-z_]+)'/g)) assert.ok(KONUSMA[m[1]], 'konuşma yok: ' + m[1]);
   for (const m of DURAK_TS.matchAll(/hediyeler: \[([^\]]*)\]/g))
     for (const h of [...m[1].matchAll(/'([\w-]+)'/g)].map((x) => x[1])) var_(`giysi/${h}.webp`);
   // service worker hepsini saklar (telefonda çevrimdışı da açılsın)
   const sw = fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8');
-  for (const f of ['harita/nine.webp', 'ic/cami.webp', 'edep/b12.webp', 'konusma/n_gorev.mp3']) assert.ok(sw.includes(f), 'sw: ' + f);
+  for (const f of ['harita/nine.webp', 'ic/cami.webp', 'edep/b12.webp', 'edep/j12.webp', 'harita/zemin.webp', 'ic/gar.webp', 'konusma/n_gorev.mp3']) assert.ok(sw.includes(f), 'sw: ' + f);
 });
 
-// 17 Aralık 2026: kalan 6 durak; 20 Aralık 2026: Evimiz, Hasta ziyareti, Kütüphane, Kış bahçesi.
+// 17 Aralık 2026: kalan 6 durak; 20 Aralık 2026: Evimiz, Hasta ziyareti, Kütüphane, Kış bahçesi;
+// 23 Aralık 2026: Fırın, Çiçek bahçesi, Çiftlik, Kermes, Tren garı.
 // Her biri iç mekândan sona kadar oynanır; hediyeleri dolaba girer, sonraki durak açılır.
 const HEDIYE = {
   park: ['elbise-seftali', 'bas-yesil', 'eldiven-yesil', 'kolye-kelebek', 'toka-papatya'],
@@ -319,6 +320,11 @@ const HEDIYE = {
   hasta: ['bluz-pembe', 'etek-tul', 'buket-papatya', 'toka-kalp'],
   kutuphane: ['gomlek-mavi', 'bluz-sari', 'etek-ekose', 'canta-kitap'],
   kis: ['kazak-lila', 'kazak-turkuaz', 'etek-kadife', 'eldiven-yun'],
+  firin: ['bluz-cilek', 'etek-puan', 'canta-sepet', 'toka-kiraz'],
+  bahce: ['elbise-lavanta', 'bas-lavanta', 'tac-lale', 'buket-lale'],
+  ciftlik: ['gomlek-ekose', 'etek-kot', 'ayakkabi-cizme', 'canta-tavsan'],
+  kermes: ['elbise-gokkusagi', 'bas-seftali', 'kolye-kalp', 'eldiven-gokkusagi'],
+  gar: ['elbise-yolcu', 'bas-erik', 'canta-valiz', 'ayakkabi-bot'],
 };
 for (const id of Object.keys(HEDIYE)) {
   test(`${id}: iç mekândaki anlar, kapanış, defter, hediyeler; sonraki durak açılır`, async () => {
@@ -341,7 +347,7 @@ for (const id of Object.keys(HEDIYE)) {
     const d = await getDurum(p);
     assert.deepEqual(d.bitti, [...bitti, id]);
     for (const h of HEDIYE[id]) assert.ok(d.acik.includes(h), h);
-    if (id === 'kis') await konustu(p, 'g_son'); // son durak: anne bütün mahalleyi kutlar
+    if (id === 'gar') await konustu(p, 'g_son'); // son durak: anne bütün mahalleyi kutlar
     else assert.ok(!(await sesler(p)).includes('k:g_son'));
     await p.reload();
     await haritayaGit(p);
@@ -473,6 +479,60 @@ test('hasta ziyareti: kapı yavaşça çalınır (iki seçenek)', async () => {
   await p.click('[data-test=devam]');
   await asamaBekle(p, 'ic');
   await konustu(p, 'hs_karsilama');
+  assert.deepEqual(p.errors, []);
+  await p.context().close();
+});
+
+// 23 Aralık 2026: harita enlemesine, derli toplu bir mahalle oldu.
+test('mahalle: ekranın boyunu kaplar, yalnız sağa sola kayar; şimdiki durak ekranda açılır, oklar ve "Meryem nerede" çalışır', async () => {
+  const p = await ac(bos({ bitti: SIRA.slice(0, 13) }));
+  await haritayaGit(p);
+  await p.waitForFunction(() => document.querySelector('.mahalle-zemin').complete && document.querySelector('.mahalle-zemin').naturalWidth > 0);
+  const o = await p.$eval('[data-test=kaydir]', (k) => ({ en: k.scrollWidth / k.clientWidth, boy: k.scrollHeight - k.clientHeight }));
+  assert.ok(o.en > 2 && o.en < 4, 'en: ' + o.en);
+  assert.ok(o.boy <= 1, 'dikeyde kaymamalı: ' + o.boy);
+  const ekranda = (s) => p.$eval(s, (e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight; });
+  assert.ok(await ekranda('[data-durak=firin]'), 'şimdiki durak ekranda açılmalı');
+  assert.equal(await p.$('[data-test=beni-bul]'), null);
+  // sola gidince Meryem ekrandan çıkar, düğmesi onu geri getirir
+  await p.click('[data-test=ok-sol]');
+  await p.waitForSelector('[data-test=beni-bul]');
+  await p.click('[data-test=beni-bul]');
+  await p.waitForSelector('[data-test=beni-bul]', { state: 'detached' });
+  await p.waitForFunction(() => { const r = document.querySelector('[data-durak=firin]').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; });
+  // en sağa kaydırınca sağ ok kaybolur
+  await p.$eval('[data-test=kaydir]', (k) => k.scrollTo({ left: 99999, behavior: 'instant' }));
+  await p.waitForSelector('[data-test=ok-sag]', { state: 'detached' });
+  assert.deepEqual(p.errors, []);
+  await p.context().close();
+});
+
+test('mahalle: durak düğmeleri birbirine ve binaların adlarına binmez, hiçbir resim eksik değil', async () => {
+  const p = await ac(bos({ bitti: SIRA.slice(0, 4) }));
+  await haritayaGit(p);
+  await p.waitForFunction(() => [...document.querySelectorAll('.mahalle img')].every((i) => i.complete));
+  const h = await p.evaluate(() => {
+    const kotu = [...document.querySelectorAll('.mahalle img')].filter((i) => !i.naturalWidth).map((i) => i.src);
+    const kutu = (s) => [...document.querySelectorAll(s)].map((e) => [e.dataset.durak || e.textContent, e.getBoundingClientRect()]);
+    const hepsi = [...kutu('.durak-disk'), ...kutu('.bina-ad')];
+    for (let i = 0; i < hepsi.length; i++)
+      for (let j = i + 1; j < hepsi.length; j++) {
+        const [a, x] = hepsi[i];
+        const [b, y] = hepsi[j];
+        if (x.left < y.right && y.left < x.right && x.top < y.bottom && y.top < x.bottom) kotu.push(a + ' × ' + b);
+      }
+    return kotu;
+  });
+  assert.deepEqual(h, []);
+  assert.equal(await p.locator('.harita-bina[data-bina]').count(), SIRA.length);
+  assert.equal(await p.locator('.harita-bina[data-kose]').count(), 3);
+  // süs köşeye dokununca bir şey açılmaz, yalnız kıpırdar
+  await p.click('[data-kose=meydan]', { force: true });
+  await p.waitForSelector('[data-kose=meydan].salla');
+  assert.ok(await p.$('[data-test=harita]'));
+  // binanın kendisine dokununca da durak açılır
+  await p.click('[data-bina=iftar] img', { force: true });
+  await p.waitForSelector('[data-test=harita]', { state: 'detached' });
   assert.deepEqual(p.errors, []);
   await p.context().close();
 });

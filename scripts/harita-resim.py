@@ -55,6 +55,12 @@ def bina(ad):
     print(ad, im.size, (KOK / 'public' / 'harita' / f'{ad}.webp').stat().st_size // 1024, 'KB')
 
 
+def zemin():
+    im = Image.open(KAY / 'zemin.jpg').convert('RGB').resize((2400, 1600), Image.LANCZOS)
+    im.save(KOK / 'public' / 'harita' / 'zemin.webp', quality=76, method=6)
+    print('zemin', (KOK / 'public' / 'harita' / 'zemin.webp').stat().st_size // 1024, 'KB')
+
+
 ESYA = ['agac', 'kiraz', 'selvi', 'mor-agac', 'lamba', 'bank', 'cali', 'cicek-araba', 'bisiklet', 'kedi', 'bufe', 'tarh']
 
 
@@ -111,6 +117,7 @@ if __name__ == '__main__':
         if p.stem != 'bina-esya':
             bina(p.stem[5:])
     esyalar()
+    zemin()
     for p in sorted(KAY.glob('ic-*.jpg')):
         ic(p.stem[3:])
     for i, harf in enumerate('abcdefghij'):

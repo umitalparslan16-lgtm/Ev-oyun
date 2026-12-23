@@ -34,6 +34,9 @@ export const ELBISE: Esya[] = [
   { id: 'elbise-fusya', ad: 'Bayramlık', z: 4, hediye: 'bayram' },
   { id: 'elbise-bindalli', ad: 'Bindallı', z: 4, hediye: 'kina' },
   { id: 'elbise-nedime', ad: 'Nedime', z: 4, hediye: 'dugun' },
+  { id: 'elbise-lavanta', ad: 'Lavanta', z: 4, hediye: 'bahce' },
+  { id: 'elbise-gokkusagi', ad: 'Gökkuşağı', z: 4, hediye: 'kermes' },
+  { id: 'elbise-yolcu', ad: 'Yolculuk', z: 4, hediye: 'gar' },
 ];
 
 /** Bluz, gömlek, kazak: kalçaya kadar, eteğin belini örter (hepsi hediye; 20 Aralık 2026) */
@@ -45,6 +48,8 @@ export const UST: Esya[] = [
   { id: 'bluz-sari', ad: 'Papatyalı bluz', z: 4, hediye: 'kutuphane' },
   { id: 'kazak-lila', ad: 'Örgü kazak', z: 4, hediye: 'kis' },
   { id: 'kazak-turkuaz', ad: 'Kar taneli kazak', z: 4, hediye: 'kis' },
+  { id: 'bluz-cilek', ad: 'Çilekli bluz', z: 4, hediye: 'firin' },
+  { id: 'gomlek-ekose', ad: 'Lila ekose', z: 4, hediye: 'ciftlik' },
 ];
 
 /** Uzun etekler: üstte kalıbın beyaz bluzu görünür, bluz giyilince onun altında kalır */
@@ -54,6 +59,8 @@ export const ETEK: Esya[] = [
   { id: 'etek-tul', ad: 'Yıldızlı tül etek', z: 4, hediye: 'hasta' },
   { id: 'etek-ekose', ad: 'Ekose etek', z: 4, hediye: 'kutuphane' },
   { id: 'etek-kadife', ad: 'Kadife etek', z: 4, hediye: 'kis' },
+  { id: 'etek-puan', ad: 'Puantiyeli', z: 4, hediye: 'firin' },
+  { id: 'etek-kot', ad: 'Papatyalı kot', z: 4, hediye: 'ciftlik' },
 ];
 
 export const AYAKKABI: Esya[] = [
@@ -67,6 +74,8 @@ export const AYAKKABI: Esya[] = [
   { id: 'ayakkabi-sari', ad: 'Limon sarısı', z: 3, hediye: 'carsi' },
   { id: 'ayakkabi-kirmizi', ad: 'Kırmızı rugan', z: 3, hediye: 'bayram' },
   { id: 'ayakkabi-gumus', ad: 'Gümüş', z: 3, hediye: 'dugun' },
+  { id: 'ayakkabi-cizme', ad: 'Çiçekli çizme', z: 3, hediye: 'ciftlik' },
+  { id: 'ayakkabi-bot', ad: 'Yolcu botu', z: 3, hediye: 'gar' },
 ];
 
 /** Eldivenler elbisenin kol ucunun üstünde, buketin altında */
@@ -81,6 +90,7 @@ export const ELDIVEN: Esya[] = [
   { id: 'eldiven-sari', ad: 'Güneş sarısı', z: 5, hediye: 'carsi' },
   { id: 'eldiven-kirmizi', ad: 'Kırmızı saten', z: 5, hediye: 'kina' },
   { id: 'eldiven-yun', ad: 'Yün eldiven', z: 5, hediye: 'kis' },
+  { id: 'eldiven-gokkusagi', ad: 'Gökkuşağı', z: 5, hediye: 'kermes' },
 ];
 
 /** Başörtüsü yüzü de içerir (çizim kalıbın başı yeniden çizilmiş hâli); takılınca saç ve toka görünmez */
@@ -97,6 +107,9 @@ export const BAS: Esya[] = [
   { id: 'bas-lacivert', ad: 'Gece mavisi', z: 7, hediye: 'iftar' },
   { id: 'bas-fusya', ad: 'Fuşya', z: 7, hediye: 'bayram' },
   { id: 'bas-kirmizi', ad: 'Kırmızı tül', z: 7, hediye: 'kina' },
+  { id: 'bas-lavanta', ad: 'Lavanta', z: 7, hediye: 'bahce' },
+  { id: 'bas-seftali', ad: 'Şeftali', z: 7, hediye: 'kermes' },
+  { id: 'bas-erik', ad: 'Erik moru', z: 7, hediye: 'gar' },
 ];
 
 export const TAC: Esya[] = [
@@ -107,6 +120,7 @@ export const TAC: Esya[] = [
   { id: 'tac-hilal', ad: 'Hilalli taç', z: 8, hediye: 'iftar' },
   { id: 'tac-pembe', ad: 'Pembe taç', z: 8, hediye: 'bayram' },
   { id: 'tac-gumus', ad: 'Gümüş taç', z: 8, hediye: 'dugun' },
+  { id: 'tac-lale', ad: 'Laleli taç', z: 8, hediye: 'bahce' },
 ];
 
 /** Çanta sağ elde (buket sol elde). 20 Aralık 2026: çekmeceden sol/sağ seçime taşındı (kullanıcı istedi). */
@@ -115,6 +129,9 @@ export const CANTA: Esya[] = [
   { id: 'canta-fener', ad: 'Fener çanta', z: 9, hediye: 'iftar' },
   { id: 'canta-kurdele', ad: 'Kurdeleli çanta', z: 9, hediye: 'bayram' },
   { id: 'canta-kitap', ad: 'Kitap çanta', z: 9, hediye: 'kutuphane' },
+  { id: 'canta-sepet', ad: 'Hasır sepet', z: 9, hediye: 'firin' },
+  { id: 'canta-tavsan', ad: 'Tavşan çanta', z: 9, hediye: 'ciftlik' },
+  { id: 'canta-valiz', ad: 'Mini valiz', z: 9, hediye: 'gar' },
 ];
 
 /** bos: bu parça olmadan da olur; seçimde "olmasın" düğmesi çıkar (16 Aralık 2026, kullanıcı istedi) */
@@ -153,6 +170,9 @@ export const SUSLER: Sus[] = [
   { id: 'bros-gul', ad: 'Gül broş', tur: 'bros', z: 8, hediye: 'nine' },
   { id: 'buket-beyaz', ad: 'Beyaz gül buketi', tur: 'buket', z: 9, hediye: 'dugun' },
   { id: 'buket-papatya', ad: 'Papatya demeti', tur: 'buket', z: 9, hediye: 'hasta' },
+  { id: 'toka-kiraz', ad: 'Kiraz toka', tur: 'toka', z: 6, hediye: 'firin' },
+  { id: 'kolye-kalp', ad: 'Kalp kolye', tur: 'kolye', z: 7.5, hediye: 'kermes' },
+  { id: 'buket-lale', ad: 'Lale buketi', tur: 'buket', z: 9, hediye: 'bahce' },
 ];
 
 /** Çekmecedeki gruplar (başlık simgesi ve içindekiler) */

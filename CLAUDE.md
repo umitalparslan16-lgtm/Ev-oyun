@@ -189,7 +189,7 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
 - Ekranlar: giriş › 🗺️ Harita (`src/Harita.tsx`) › durak (`src/Durak.tsx`, `DurakEkran`) ve 📖 Edep Defteri (`Defter`, App.tsx).
   Durak verisi tek yerde: `src/duraklar.ts` (`DURAKLAR`; sıra Nine evi, Okul, Cami, Park, İftar, Çarşı, Bayram, Kına,
   Düğün; `hazir: false` olanlar "yakında"). Bir durak bitince (hediye kutusu açılınca) sonraki açılır (`acikDurak`).
-- Harita: kaydırılan dikey mahalle, pembe yol (SVG), binalar yolun karşı yanında, yuvarlak durak düğmeleri (kilitli gri 🔒,
+- (Harita görünüşü 23 Aralık 2026'da değişti, aşağıda "Enlemesine mahalle".) Harita: kaydırılan dikey mahalle, pembe yol (SVG), binalar yolun karşı yanında, yuvarlak durak düğmeleri (kilitli gri 🔒,
   açık sarı numara, biten mor ✓, yarım kalan halkalı), şimdiki durakta Meryem'in yüzlü iğnesi. İlk gelişte anne tanıtır
   (`haritaGordu`). Kilitliye dokununca `g_kilit`, hazır olmayan sıradaki durakta `g_yakinda`.
 - Durak aşamaları (`Asama`, her biri durumda saklanır, sayfa yenilense de kaldığı yerden): `gorev` (bina + anne görevi) ›
@@ -297,6 +297,36 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
   Eski kayıtta süslerdeki çanta `yukle()` ile `kiyafet.canta`'ya taşınır. Çekmecede Çiçek, Toka, Takı kaldı.
 - **Kolye** z 7.5: başörtüsünün (7) üstünde, taç/broş (8) altında. Katmanların CSS `zIndex`'i z × 10 (göz kırpma 80,
   parıltı patlaması 200).
+
+## Enlemesine mahalle ve 5 yeni durak (23 Aralık 2026, kullanıcı: "haritada yeni duraklar aç… daha kaliteli hale getir… enlemesine haritayı genişlet, derli toplu bir mahalleye dönüştür")
+
+- **Harita baştan yapıldı:** uzun dikey yol yerine sokaklı, derli toplu bir mahalle. Ekranın boyunu kaplar (3:2 düzlem, en az
+  620 px boy), telefonda ~3 ekran eninde; yalnız sağa sola kayar, şimdiki durak ortada açılır. Kenarda ◀ ▶, Meryem ekrandan
+  çıkınca sağ altta yüzlü düğme (onu geri bulur). Üstte "n / 18 durak".
+  - Plan tek yerde: `src/mahalle.ts` (1500×1000 birim; arsalar çapraz kafeste sütun c, sıra r, c + r çift; `ARSA`, `KOSE`, `ESYA`).
+    Durak düğmesi arsanın sağ ön kenarındaki sokakta (son sütunda sol ön). Yol sokaklardan geçer (`kavsaklar`, en kısa yol):
+    gidilen kısım mor şerit, kalan beyaz noktalar; aynı sokak iki kez geçilirse nokta bir kez çizilir (`parcalar`).
+  - Zemin tek boyalı resim: `scripts/mahalle-zemin.py` taslağı (sokaklar ve boş arsalar) → ElevenLabs'te bina tarzında boyatıldı
+    (`model-kaynak/harita/zemin.jpg`, 3:2 4K) → `harita-resim.py` › `zemin()` → `public/harita/zemin.webp` (2400×1600, ~580 KB).
+    Arsa planı değişirse taslak ve resim de yenilenmeli.
+  - Süs köşeleri (durak değil; dokununca cıvıltı ve kıpırdama): meydan, gölet, koru. Sokak eşyaları `e-*.webp` (`esyalar()`:
+    tek sayfadan bağlı parçalara ayrılır; `delik()` dalların arasındaki gri zemini siler).
+  - Binaların altındaki toprak kesiti `clip-path` ile gizlenir (`cqw` birimi: `.mahalle` container). Kilitli bina soluk
+    (saydam değil: yol altından görünmesin). Bulutlar yalnız üst kenardan geçer; kuşlar çatıların üstünde kötü durduğu için yok.
+  - Anne altyazısı haritada artık üstte (aşağıdaki durakları örtmesin).
+- **5 durak daha (18 durak; `SON = 'gar'`):** kış bahçesinden sonra
+  - **Fırın** (`firin`, Emine teyze `firinci`, ses Birgül `5NSKPdyhYtKjejoW8FWP`; Nimet, "Kolay gelsin"),
+  - **Çiçek bahçesi** (`bahce`, nine; Sabır, "İnşallah"),
+  - **Çiftlik** (`ciftlik`, Dedem `dede`, ses Dede Hasan `V6jwrhELTameIoMZ1qOx`; Merhamet, "Bârekallah"),
+  - **Kermes** (`kermes`, öğretmen; İyilik, "Hakkını helal et"),
+  - **Tren garı** (`gar`, Esma abla; Emanet, "Allah'a emanet ol").
+- Konuşma önekleri `fr_ bh_ cf_ km_ gr_` (105 cümle); partiler `anne15-19, firinci, nine3, dede, ogretmen2, gelin3`. Edep
+  resimleri `ikon-8..10` → `public/edep/h1-h12, i1-i12, j1-j12`.
+- Hediyeler (20): Fırın bluz-cilek, etek-puan, canta-sepet, toka-kiraz · Bahçe elbise-lavanta, bas-lavanta, tac-lale, buket-lale ·
+  Çiftlik gomlek-ekose, etek-kot, ayakkabi-cizme, canta-tavsan · Kermes elbise-gokkusagi, bas-seftali, kolye-kalp,
+  eldiven-gokkusagi · Gar elbise-yolcu, bas-erik, canta-valiz, ayakkabi-bot.
+- Testler: `harita` › 5 durak baştan sona; "mahalle" (yalnız yana kayar, oklar, Meryem'i bul; düğmeler ve adlar birbirine binmez).
+- Harcama: görseller ≈ 16.600 kredi (28 × 458, 9 × ~305, zemin 1.031), konuşmalar ≈ 4.460. Redmi'de henüz denenmedi.
 
 ## Çizim yolu (çalışan yöntem, 16 Aralık 2026)
 
