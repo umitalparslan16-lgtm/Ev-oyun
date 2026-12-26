@@ -5,7 +5,7 @@
 // Resimler: bina public/harita/<id>.webp, iç mekân public/ic/<id>.webp, edep resimleri public/edep/<a1..j12>.webp.
 import konusma from '../data/konusma.json';
 
-export type Kim = 'anne' | 'nine' | 'ogretmen' | 'hoca' | 'arkadas' | 'teyze' | 'satici' | 'gelin' | 'kutuphaneci' | 'firinci' | 'dede';
+export type Kim = 'anne' | 'nine' | 'ogretmen' | 'hoca' | 'arkadas' | 'teyze' | 'satici' | 'gelin' | 'kutuphaneci' | 'firinci' | 'dede' | 'fistik';
 export const KONUSMA = konusma as unknown as Record<string, [Kim, string]>;
 export const KIM: Record<Kim, { ad: string; simge: string }> = {
   anne: { ad: 'Annem', simge: '👩' },
@@ -19,6 +19,7 @@ export const KIM: Record<Kim, { ad: string; simge: string }> = {
   kutuphaneci: { ad: 'Rabia abla', simge: '📚' },
   firinci: { ad: 'Emine teyze', simge: '🧕' },
   dede: { ad: 'Dedem', simge: '👴' },
+  fistik: { ad: 'Fıstık', simge: '👩‍🦰' },
 };
 
 /** Resimli seçenek: resim public/edep/<r>.webp */

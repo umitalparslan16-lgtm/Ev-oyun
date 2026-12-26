@@ -5,7 +5,6 @@
  "g_hediye": ["anne", "Bak, bir hediye kutusu var! Dokun da açalım."],
  "g_dolap": ["anne", "Hediyeler dolabına eklendi. Artık giydirirken bunları da seçebilirsin."],
  "g_defter": ["anne", "Öğrendiklerimizi Edep Defterine yazdık. Aferin sana!"],
-
  "n_gorev": ["anne", "Meryemciğim, bugün ninemizi ziyarete gidiyoruz. Ninemiz bizi çok özledi. Hadi ona güzel bir kıyafet seçelim."],
  "n_kapi_soru": ["anne", "Ninemizin kapısına geldik. Önce ne yaparız? Resimlere sırayla dokun."],
  "n_kapi_yanlis": ["anne", "Önce kapıyı nazikçe çalarız, sonra selam veririz, en son ayakkabılarımızı düzgünce çıkarırız. Bir daha deneyelim."],
@@ -27,7 +26,6 @@
  "n_kapanis": ["anne", "Ninemize selam verdik, elini öptük, edeplice oturduk, onu güzelce dinledik ve ona yardım ettik. İşte buna saygı denir."],
  "n_hediye": ["nine", "Bu hediyeler senin, gülüm. Yine gel, olur mu?"],
  "n_defter": ["anne", "Bugünkü kelimemiz saygı. Saygı, büyüklerimizi sevmek, onları dinlemek ve incitmemektir. Bugünkü sözümüz, esselâmü aleyküm. Anlamı, Allah'ın selamı üzerinize olsun."],
-
  "o_gorev": ["anne", "Bugün okula gidiyoruz. Okulda yeni şeyler öğreneceğiz. Hadi, okula uygun güzel bir kıyafet seçelim."],
  "o_karsilama": ["ogretmen", "Günaydın Meryem, hoş geldin! Hadi yerine geç bakalım."],
  "o_bul_soru": ["anne", "Eşyaların yere dağılmış. Kalemi, defteri, boya kalemini ve cetveli bul, çantana koy."],
@@ -46,7 +44,6 @@
  "o_kapanis": ["anne", "Eşyalarımızı topladık, bismillah dedik, öğretmenimizi dinledik, parmak kaldırdık ve arkadaşımıza yardım ettik. İşte buna düzen denir."],
  "o_hediye": ["ogretmen", "Bu hediyeler senin, Meryem. Yarın yine bekliyorum!"],
  "o_defter": ["anne", "Bugünkü kelimemiz düzen. Düzen, her şeyin yerli yerinde olması, işini sırayla ve güzelce yapmaktır. Bugünkü sözümüz, bismillahirrahmanirrahim. Anlamı, Rahman ve Rahim olan Allah'ın adıyla."],
-
  "c_gorev": ["anne", "Bugün camiye gidiyoruz. Camiye temiz giyinir, başörtümüzü takarak gideriz. Hadi güzel bir kıyafet seçelim."],
  "c_gerek": ["anne", "Camiye girerken başörtümüzü takarız. Hadi bir başörtüsü seçelim."],
  "c_kapi_soru": ["anne", "Caminin kapısına geldik. İçeri nasıl gireriz? Resimlere sırayla dokun."],
@@ -69,7 +66,6 @@
  "c_kapanis": ["anne", "Ayakkabılarımızı yerine koyduk, sağ ayakla girdik, yavaşça konuştuk, sakince yürüdük, namaz kılanın önünden geçmedik. Çıkarken de sol ayağımızla çıkarız. İşte buna cami edebi denir."],
  "c_hediye": ["hoca", "Bu hediyeler senin, kızım. Camimize yine bekleriz."],
  "c_defter": ["anne", "Bugünkü kelimemiz edep. Edep, her yerde ve her işte güzel davranmaktır. Bugünkü sözümüz, Allah kabul etsin. Namaz kılana söyleriz, cevabı da cümlemizden."],
-
  "p_gorev": ["anne", "Bugün parka gidiyoruz! Arkadaşın Zehra seni bekliyor. Hadi, parka uygun güzel bir kıyafet seçelim."],
  "p_karsilama": ["arkadas", "Meryem, geldin! Gel, birlikte oynayalım!"],
  "p_sira_soru": ["anne", "Salıncakta Zehra sallanıyor. Sen de binmek istiyorsun. Ne yaparsın?"],
@@ -88,7 +84,6 @@
  "p_kapanis": ["anne", "Sıramızı bekledik, düşen arkadaşımıza yardım ettik, kediciğe su verdik, parkı temizledik ve maşallah dedik. İşte buna nezaket denir."],
  "p_hediye": ["arkadas", "Bu hediyeler senin! Yarın yine parkta buluşalım mı?"],
  "p_defter": ["anne", "Bugünkü kelimemiz nezaket. Nezaket, herkese ve her canlıya kibar ve yumuşak davranmaktır. Bugünkü sözümüz, maşallah. Güzel bir şey görünce söyleriz. Anlamı, Allah dilemiş, ne güzel yaratmış."],
-
  "if_gorev": ["anne", "Bugün evimizde iftar var! Komşumuz Hatice teyze misafirimiz olacak. Hadi, misafirimizi güzel bir kıyafetle karşılayalım."],
  "if_kapi_soru": ["anne", "Kapı çaldı, misafirimiz geldi! Ne yaparsın?"],
  "if_kapi_yanlis": ["anne", "Misafiri kapıda yalnız bırakmayız. Güler yüzle karşılar, hoş geldiniz deriz."],
@@ -107,7 +102,6 @@
  "if_kapanis": ["anne", "Misafirimizi güler yüzle karşıladık, en güzel yere oturttuk, sofrayı hazırladık, ezanı sabırla bekledik ve elhamdülillah dedik. İşte buna misafirperverlik denir."],
  "if_hediye": ["teyze", "Bu hediyeler senin, Meryemciğim. Bir dahaki iftara da siz bize gelin, olur mu?"],
  "if_defter": ["anne", "Bugünkü kelimemiz misafirperverlik. Misafirperverlik, misafiri sevinçle karşılamak ve ona güzelce ikram etmektir. Bugünkü sözümüz, elhamdülillah. Anlamı, her şey için Allah'a hamdolsun."],
-
  "cr_gorev": ["anne", "Bugün seninle çarşıya gidiyoruz! Fatma teyzenin dükkânından alışveriş yapacağız. Hadi, güzel bir kıyafet seçelim."],
  "cr_karsilama": ["satici", "Hoş geldiniz! Buyurun güzel kızım, dükkânımıza hoş geldiniz."],
  "cr_bul_soru": ["anne", "Eyvah, raflardan birkaç eşya yere düşmüş. Bul, dokun da Fatma teyzeye verelim."],
@@ -126,7 +120,6 @@
  "cr_kapanis": ["anne", "Düşen eşyaları topladık, elimizdekine razı olduk, fazla parayı geri verdik, bereket versin dedik ve yaşlı teyzeye yardım ettik. İşte buna dürüstlük denir."],
  "cr_hediye": ["satici", "Bu hediyeler senin, güzel kızım. Dürüstlüğün için küçük bir armağan!"],
  "cr_defter": ["anne", "Bugünkü kelimemiz dürüstlük. Dürüstlük, her zaman doğruyu söylemek ve kimsenin hakkını almamaktır. Bugünkü sözümüz, Allah bereket versin. Alışverişte söyleriz, cevabı da cümlemize."],
-
  "b_gorev": ["anne", "Bugün bayram! Bayram yerinde ninemizle buluşacağız. Hadi, en güzel bayramlık kıyafetini seçelim."],
  "b_karsilama": ["nine", "Gel gülüm, gel! Bayramlığın ne kadar yakışmış, maşallah!"],
  "b_soz_soru": ["anne", "Bayramda büyüklerimizi görünce ne deriz? Balona dokun, sen de söyle."],
@@ -145,7 +138,6 @@
  "b_kapanis": ["anne", "Bayramlaştık, ninemizin elini öptük, arkadaşımızla barıştık, şekerlerimizi paylaştık ve yalnız komşumuzu ziyaret ettik. İşte buna kardeşlik denir."],
  "b_hediye": ["nine", "Bu bayram hediyeleri senin, gülüm. İyi bayramlar!"],
  "b_defter": ["anne", "Bugünkü kelimemiz kardeşlik. Kardeşlik, birbirimizi sevmek, küsleri barıştırmak ve sevinci paylaşmaktır. Bugünkü sözümüz, bayramınız mübarek olsun. Cevabı, sizin de bayramınız mübarek olsun."],
-
  "k_gorev": ["anne", "Bu akşam komşumuz Esma ablanın kına gecesi var. Esma abla yakında gelin olacak! Hadi, kına gecesine yakışır güzel bir kıyafet seçelim."],
  "k_karsilama": ["gelin", "Meryemciğim, hoş geldin! Seni gördüğüme çok sevindim."],
  "k_soz_soru": ["anne", "Yakında evlenecek olanlara ne deriz? Balona dokun, Esma ablaya sen de söyle."],
@@ -164,7 +156,6 @@
  "k_kapanis": ["anne", "Esma ablaya Allah mesut etsin dedik, hep birlikte el çırptık, mumları bulduk, onu teselli ettik ve önce büyüklerimize ikram ettik. İşte buna muhabbet denir."],
  "k_hediye": ["gelin", "Bu hediyeler senin, Meryemciğim. Düğünüme de mutlaka gel, olur mu?"],
  "k_defter": ["anne", "Bugünkü kelimemiz muhabbet. Muhabbet, birbirimizi sevmek ve sevinçli günlerde bir arada olmaktır. Bugünkü sözümüz, Allah mesut etsin. Evlenecek olanlara söyleriz, cevabı amin."],
-
  "d_gorev": ["anne", "Bugün Esma ablanın düğünü var ve sen onun nedimesisin! Hadi, düğüne yakışır en güzel kıyafetini seç."],
  "d_karsilama": ["gelin", "Nedimem geldi! Meryemciğim, ne kadar güzel olmuşsun, maşallah!"],
  "d_etek_soru": ["anne", "Esma ablanın gelinliğinin eteği çok uzun, yerde sürünüyor. Ne yaparsın?"],
@@ -183,9 +174,7 @@
  "d_kapanis": ["anne", "Gelinin eteğini özenle tuttuk, buketin çiçeklerini bulduk, sofrada edeplice yedik, yalnız kalan kızı aramıza aldık ve hayır dua ettik. İşte buna vefa denir."],
  "d_hediye": ["gelin", "Bu hediyeler senin, nedimeciğim. Bugünü hiç unutmayacağım!"],
  "d_defter": ["anne", "Bugünkü kelimemiz vefa. Vefa, sevdiklerimizi unutmamak ve mutlu günlerinde yanlarında olmaktır. Bugünkü sözümüz, Allah bir yastıkta kocatsın. Yeni evlenenlere söyleriz, ömür boyu mutlu olun demektir."],
-
  "g_son": ["anne", "Maşallah! Bütün mahalleyi gezdin, her durakta güzel edepler öğrendin. Seninle gurur duyuyorum!"],
-
  "ev_gorev": ["anne", "Bugün evde, ailemizle birlikteyiz! Küçük kardeşin seni çok özledi. Hadi, evde giymek için rahat ve güzel bir bluzla etek seçelim."],
  "ev_kapi_soru": ["anne", "Eve geldik! Eve girerken ne yaparız? Kartlara sırayla dokun."],
  "ev_kapi_yanlis": ["anne", "Önce selam veririz, sonra ayakkabılarımızı düzgünce çıkarırız, en son da ellerimizi yıkarız. Hadi, bir daha deneyelim."],
@@ -207,7 +196,6 @@
  "ev_kapanis": ["anne", "Eve selamla girdik, annemize hemen efendim dedik, kardeşimizle paylaştık, oyuncakları topladık, sofrayı kurduk ve Allah razı olsun dedik. İşte buna yardımseverlik denir."],
  "ev_hediye": ["anne", "Bu hediyeler senin, güzel kızım! Bluzlarla etekleri dilediğin gibi eşleştirebilirsin."],
  "ev_defter": ["anne", "Bugünkü kelimemiz yardımseverlik. Yardımseverlik, evde ve her yerde, kimse istemeden yardıma koşmaktır. Bugünkü sözümüz, Allah razı olsun. Bir iyilik görünce söyleriz. Cevabı, senden de razı olsun."],
-
  "hs_gorev": ["anne", "Komşumuz Hatice teyze hastalanmış, yatağından kalkamıyor. Hadi, onu ziyarete gidelim. Temiz ve güzel bir kıyafet seçelim."],
  "hs_kapi_soru": ["anne", "Hatice teyzenin kapısına geldik. Kapıyı nasıl çalarız?"],
  "hs_kapi_yanlis": ["anne", "İçeride hasta biri var. Kapıyı yumruklarsak onu korkuturuz. Yavaşça, nazikçe çalarız."],
@@ -226,7 +214,6 @@
  "hs_kapanis": ["anne", "Kapıyı yavaşça çaldık, geçmiş olsun dedik, yavaşça konuştuk, hediyelerimizi verdik ve hastamız için dua ettik. İşte buna şefkat denir."],
  "hs_hediye": ["teyze", "Beni ziyarete geldiğin için bu hediyeler senin, Meryemciğim. Kızlığımdan sakladığım güzel şeyler bunlar."],
  "hs_defter": ["anne", "Bugünkü kelimemiz şefkat. Şefkat, hastaya, küçüğe ve zor durumda olana yumuşak ve sevgiyle davranmaktır. Bugünkü sözümüz, geçmiş olsun, Allah şifa versin. Hastaya söyleriz. Cevabı, amin, sağ ol."],
-
  "kt_gorev": ["anne", "Bugün kütüphaneye gidiyoruz! Orada yüzlerce kitap var. Hadi, okumaya giderken giyeceğimiz güzel bir kıyafet seçelim."],
  "kt_karsilama": ["kutuphaneci", "Hoş geldin! Ben Rabia abla, kütüphanenin görevlisiyim. Kitaplarımız seni bekliyordu."],
  "kt_ses_soru": ["anne", "Kütüphanede herkes kitap okuyor. Arkadaşına bir şey söylemek istiyorsun. Nasıl konuşursun?"],
@@ -245,7 +232,6 @@
  "kt_kapanis": ["anne", "Fısıldayarak konuştuk, ayraç koyduk, kitapları rafına yerleştirdik, temiz elle okuduk ve Rabbi zidnî ilmâ dedik. İlim, okuyarak öğrenmektir."],
  "kt_hediye": ["kutuphaneci", "Bu hediyeler senin, minik okuyucumuz! Kitap çantanla yine gel, olur mu?"],
  "kt_defter": ["anne", "Bugünkü kelimemiz ilim. İlim, okuyarak, dinleyerek güzel ve faydalı şeyler öğrenmektir. Bugünkü sözümüz, Rabbi zidnî ilmâ. Kur'an'da geçen bir duadır. Anlamı, Rabbim, ilmimi artır."],
-
  "ks_gorev": ["anne", "Bak, dışarıda kar yağmış! Zehra kış bahçesinde seni bekliyor. Hadi, sıcacık bir kazak, etek ve eldiven seçelim."],
  "ks_karsilama": ["arkadas", "Meryem, gel gel! Kar ne kadar yumuşak, bembeyaz! Birlikte oynayalım!"],
  "ks_soz_soru": ["anne", "Her yer bembeyaz, ağaçlar kar giymiş. Allah'ın yarattığı güzelliği görünce ne deriz? Balona dokun, sen de söyle."],
@@ -264,7 +250,6 @@
  "ks_kapanis": ["anne", "Sübhanallah dedik, kuşlara yem verdik, birlikte kardan adam yaptık, atkımızı paylaştık ve kediciğe yuva yaptık. İşte buna cömertlik denir."],
  "ks_hediye": ["arkadas", "Bu hediyeler senin! Bir dahaki karda yine buluşalım mı?"],
  "ks_defter": ["anne", "Bugünkü kelimemiz cömertlik. Cömertlik, elindekini, sevdiğin şeyi bile gönülden paylaşmaktır. Bugünkü sözümüz, sübhanallah. Allah'ın yarattığı güzellikleri görünce söyleriz."],
-
  "fr_gorev": ["anne", "Mmm, ne güzel ekmek kokusu! Bugün fırına gidiyoruz. Hadi, çilekler gibi neşeli bir kıyafet seçelim."],
  "fr_karsilama": ["firinci", "Hoş geldin tatlı kızım! Ben Emine teyze. Ekmeklerimiz fırından yeni çıktı, sıcacık!"],
  "fr_soz_soru": ["anne", "Emine teyze sabah erkenden kalkmış, hamur yoğuruyor. Çalışan birini görünce ne deriz? Balona dokun, sen de söyle."],
@@ -286,7 +271,6 @@
  "fr_kapanis": ["anne", "Kolay gelsin dedik, ekmeği temizce aldık, yerdeki ekmeği kaldırdık, hiç israf etmedik ve komşumuzla paylaştık. Çünkü ekmek bir nimettir."],
  "fr_hediye": ["firinci", "Al bakalım tatlı kızım, bunlar benden sana! Çilekli bluzun da var."],
  "fr_defter": ["anne", "Bugünkü kelimemiz nimet. Nimet, Allah'ın bize verdiği bütün güzel şeylerdir. Bugünkü sözümüz, kolay gelsin. Çalışan birini görünce söyleriz."],
-
  "bh_gorev": ["anne", "Ninen çiçek bahçesinde fidan dikiyor, seni de çağırdı! Hadi, çiçekler kadar güzel bir kıyafet seçelim."],
  "bh_karsilama": ["nine", "Hoş geldin çiçeğim! Bak, laleler açtı, güller mis gibi kokuyor. Gel, birlikte çiçek dikelim."],
  "bh_sabir_soru": ["anne", "Ninenle bir tohum diktiniz. Tohum daha çiçek açmadı. Ne yaparsın?"],
@@ -305,7 +289,6 @@
  "bh_kapanis": ["anne", "Tohumu suladık, gülü dalında kokladık, arıyı sakince izledik ve inşallah dedik. Beklemeyi bilmeye sabır denir."],
  "bh_hediye": ["nine", "Bak kuzum, bahçemin renklerinden sana hediyeler hazırladım. Güle güle giy!"],
  "bh_defter": ["anne", "Bugünkü kelimemiz sabır. Sabır, acele etmeden, sızlanmadan güzelce beklemektir. Bugünkü sözümüz, inşallah. Allah izin verirse demektir. Yapacağımız işleri söylerken deriz."],
-
  "cf_gorev": ["anne", "Bugün dedenin çiftliğine gidiyoruz! Kuzular, tavşanlar seni bekliyor. Hadi, çiftlikte rahat edeceğimiz bir kıyafet seçelim."],
  "cf_kapi_soru": ["anne", "Çiftliğin tahta kapısından içeri girdin. Hayvanlar bahçede dolaşıyor. Kapıyı ne yaparsın?"],
  "cf_kapi_yanlis": ["anne", "Kapı açık kalırsa kuzular yola çıkar, kaybolabilir. Girince kapıyı kapatırız."],
@@ -327,7 +310,6 @@
  "cf_kapanis": ["anne", "Kapıyı kapattık, kuzuyu usulca sevdik, hayvanları doyurduk, suyu boşa akıtmadık ve kuzuyu annesine götürdük. İşte buna merhamet denir."],
  "cf_hediye": ["dede", "Bunlar da dedenden sana, güzel torunum! Çizmelerinle yine gel, olur mu?"],
  "cf_defter": ["anne", "Bugünkü kelimemiz merhamet. Merhamet, insanlara ve hayvanlara acımak, onlara yumuşak davranmaktır. Bugünkü sözümüz, bârekallah. Allah bereketini artırsın demektir."],
-
  "km_gorev": ["anne", "Bugün okulumuzda kermes var! Kermeste satılanların parası, ihtiyacı olan çocuklara gidecek. Hadi, rengârenk bir kıyafet seçelim."],
  "km_karsilama": ["ogretmen", "Hoş geldin Meryemciğim! Kermesimiz başladı. Senin yardımın bize çok iyi gelecek."],
  "km_oyuncak_soru": ["anne", "Kermese bir oyuncak vermek istiyorsun. Hangisini verirsin?"],
@@ -346,7 +328,6 @@
  "km_kapanis": ["anne", "Güzel bir oyuncak verdik, sessizce yardım ettik, güler yüzle karşıladık ve helalleştik. İşte bunların hepsi iyilik."],
  "km_hediye": ["ogretmen", "Bugün çok çalıştın Meryemciğim. Bu rengârenk hediyeler senin!"],
  "km_defter": ["anne", "Bugünkü kelimemiz iyilik. İyilik, karşılık beklemeden birini sevindirmektir. Bugünkü sözümüz, hakkını helal et. Birinin bizde emeği varsa, ondan gönül hoşluğu isteriz."],
-
  "gr_gorev": ["anne", "Esma abla bugün trenle yeni evine gidiyor. Onu uğurlamaya gara gidiyoruz! Hadi, yolculara yakışan şık bir kıyafet seçelim."],
  "gr_kapi_soru": ["anne", "Tren tam saatinde kalkacak. Evden çıkma vakti geldi. Ne yaparsın?"],
  "gr_kapi_yanlis": ["anne", "Oyalanırsak treni kaçırırız, Esma abla da bizi bekler. Zamanında hazır oluruz."],
@@ -367,5 +348,49 @@
  "gr_soz_cevap": ["gelin", "Sen de Allah'a emanet ol, canım Meryem! Sana mektup yazacağım!"],
  "gr_kapanis": ["anne", "Vaktinde hazır olduk, sarı çizgide bekledik, nineye yer verdik ve Esma ablanın çiçeğine güzelce baktık. Emanete sahip çıkmak çok güzel bir huydur."],
  "gr_hediye": ["gelin", "Bunlar da sana benden hatıra! Bir gün sen de bana trenle gelirsin, inşallah."],
- "gr_defter": ["anne", "Bugünkü kelimemiz emanet. Emanet, korumamız için bize bırakılan şeydir. Bugünkü sözümüz, Allah'a emanet ol. Allah seni korusun demektir. Vedalaşırken söyleriz."]
+ "gr_defter": ["anne", "Bugünkü kelimemiz emanet. Emanet, korumamız için bize bırakılan şeydir. Bugünkü sözümüz, Allah'a emanet ol. Allah seni korusun demektir. Vedalaşırken söyleriz."],
+ "y_lobi": ["anne", "Yarışma salonuna hoş geldin! Bir perde seç, yarışma başlasın."],
+ "y_bahar": ["anne", "Bugün Bahar Şenliği var! Çiçekli, cıvıl cıvıl giyinelim."],
+ "y_bayram": ["anne", "Bugün Bayram Sabahı yarışması! En güzel bayramlıklarımızı giyelim."],
+ "y_gece": ["anne", "Bu akşam Yıldızlı Gece var! Gece mavisi, yıldızlı, ışıl ışıl giyinelim."],
+ "y_gokkusagi": ["anne", "Bugün Gökkuşağı Partisi var! Renkli mi renkli, neşeli mi neşeli giyinelim."],
+ "y_kis": ["anne", "Bugün Kış Masalı var! Karlar gibi beyaz, sıcacık giyinelim."],
+ "y_dugun": ["anne", "Bu akşam Düğün Şöleni var! İncili, zarif, çok şık giyinelim."],
+ "y_yardim": ["anne", "Fıstık telaşlandı. Ona hangisini verelim?"],
+ "y_kazan_m": ["anne", "Bu yarışmanın birincisi... Meryem!"],
+ "y_kazan_f": ["anne", "Bu yarışmanın birincisi... Fıstık!"],
+ "y_ders_m": ["anne", "Kazandın ama hiç övünmedin, güzelce teşekkür ettin. Aferin sana!"],
+ "y_ders_f": ["anne", "Arkadaşının sevincine sevindin. İşte bu, birincilikten de güzel!"],
+ "y_f_bahar": ["fistik", "Ben geldim! Bugün çiçek gibi olacağım. Hatta çiçek bahçesi gibi!"],
+ "y_f_bayram": ["fistik", "Bayram mı dediniz? Şeker de var mı? Şey, yani, ben hazırım!"],
+ "y_f_gece": ["fistik", "Yıldız gibi parlayacağım! Cebime el feneri bile koydum!"],
+ "y_f_gokkusagi": ["fistik", "Bütün renkleri giysem olur mu? Olur olur, hepsini giyeyim!"],
+ "y_f_kis": ["fistik", "Brrr! Üşümeyeyim diye üç kat giyindim. Yuvarlanıyorum!"],
+ "y_f_dugun": ["fistik", "Düğün var, düğün var! Pastayı gören oldu mu?"],
+ "y_f_ayakkabi": ["fistik", "Bir ayağıma onu, bir ayağıma bunu giydim. Karar veremedim ki!"],
+ "y_f_corap": ["fistik", "Bu eldiven mi, çorap mı? Neyse, elime oldu!"],
+ "y_f_ordek": ["fistik", "Başımda bir ördek var. Vak vak! Çok yakıştı bence!"],
+ "y_f_caydanlik": ["fistik", "Çantam yok ama çaydanlığım var! İçine şeker koydum."],
+ "y_f_muz": ["fistik", "Toka bulamadım, muz taktım. Acıkınca da yerim!"],
+ "y_f_supurge": ["fistik", "Buket yerine süpürge aldım. Sahneyi de süpürürüm!"],
+ "y_f_dikkat": ["fistik", "Bu sefer çok dikkatli seçiyorum. Şşş, sürpriz!"],
+ "y_f_yardim_ayakkabi": ["fistik", "Eyvah! Ayakkabım kaybolmuş! Meryem, bana yardım eder misin?"],
+ "y_f_yardim_tac": ["fistik", "Eyvah! Tacım kaybolmuş! Meryem, bana yardım eder misin?"],
+ "y_f_yardim_eldiven": ["fistik", "Eyvah! Eldivenim kaybolmuş! Meryem, bana yardım eder misin?"],
+ "y_f_sagol": ["fistik", "Yaşasın! Sen çok iyi bir arkadaşsın, teşekkür ederim!"],
+ "y_f_yuru1": ["fistik", "Bakın bakın, dönüyorum! Hoppala, başım da dönüyor!"],
+ "y_f_yuru2": ["fistik", "Sakın gülmeyin! Tamam, birazcık gülebilirsiniz."],
+ "y_f_tebrik": ["fistik", "Tebrik ederim Meryem! Seni çok çok alkışladım!"],
+ "y_f_kazan": ["fistik", "Ben mi? Gerçekten ben mi? Yaşasın!"],
+ "y_f_toka": ["fistik", "Al, bu tokam senin olsun. Arkadaşlar paylaşır!"],
+ "y_f_foto": ["fistik", "Hatıra fotoğrafı! Gülümse Meryem! Bir, iki, üç!"],
+ "y_yer_5": ["nine", "Maşallah kızıma! Tam da bugüne göre giyinmiş."],
+ "y_yer_4": ["nine", "Pek güzel olmuş yavrum. Bugüne yakışmış."],
+ "y_yer_f": ["nine", "Ah Fıstık, beni ne güldürdün! Ellerine sağlık."],
+ "y_uyum_5": ["ogretmen", "Renkler birbirine çok yakışmış. Harika bir uyum!"],
+ "y_uyum_4": ["ogretmen", "Renkleri güzel seçmişsin, aferin!"],
+ "y_uyum_f": ["ogretmen", "Fıstık, sen de cıvıl cıvıl olmuşsun!"],
+ "y_tamam_5": ["gelin", "Tepeden tırnağa özenmişsin. Hiçbir şey eksik değil!"],
+ "y_tamam_4": ["gelin", "Çok zarif olmuşsun canım."],
+ "y_tamam_f": ["gelin", "Fıstıkcığım, senin neşen her şeye bedel!"]
 }

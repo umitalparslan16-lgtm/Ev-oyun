@@ -37,6 +37,7 @@ export const ELBISE: Esya[] = [
   { id: 'elbise-lavanta', ad: 'Lavanta', z: 4, hediye: 'bahce' },
   { id: 'elbise-gokkusagi', ad: 'Gökkuşağı', z: 4, hediye: 'kermes' },
   { id: 'elbise-yolcu', ad: 'Yolculuk', z: 4, hediye: 'gar' },
+  { id: 'elbise-yildiz', ad: 'Yıldız tozu', z: 4, hediye: 'yarisma' },
 ];
 
 /** Bluz, gömlek, kazak: kalçaya kadar, eteğin belini örter (hepsi hediye; 20 Aralık 2026) */
@@ -91,6 +92,7 @@ export const ELDIVEN: Esya[] = [
   { id: 'eldiven-kirmizi', ad: 'Kırmızı saten', z: 5, hediye: 'kina' },
   { id: 'eldiven-yun', ad: 'Yün eldiven', z: 5, hediye: 'kis' },
   { id: 'eldiven-gokkusagi', ad: 'Gökkuşağı', z: 5, hediye: 'kermes' },
+  { id: 'eldiven-kar', ad: 'Kar tanesi', z: 5, hediye: 'yarisma' },
 ];
 
 /** Başörtüsü yüzü de içerir (çizim kalıbın başı yeniden çizilmiş hâli); takılınca saç ve toka görünmez */
@@ -121,6 +123,7 @@ export const TAC: Esya[] = [
   { id: 'tac-pembe', ad: 'Pembe taç', z: 8, hediye: 'bayram' },
   { id: 'tac-gumus', ad: 'Gümüş taç', z: 8, hediye: 'dugun' },
   { id: 'tac-lale', ad: 'Laleli taç', z: 8, hediye: 'bahce' },
+  { id: 'tac-gece', ad: 'Gece tacı', z: 8, hediye: 'yarisma' },
 ];
 
 /** Çanta sağ elde (buket sol elde). 20 Aralık 2026: çekmeceden sol/sağ seçime taşındı (kullanıcı istedi). */
@@ -173,7 +176,18 @@ export const SUSLER: Sus[] = [
   { id: 'toka-kiraz', ad: 'Kiraz toka', tur: 'toka', z: 6, hediye: 'firin' },
   { id: 'kolye-kalp', ad: 'Kalp kolye', tur: 'kolye', z: 7.5, hediye: 'kermes' },
   { id: 'buket-lale', ad: 'Lale buketi', tur: 'buket', z: 9, hediye: 'bahce' },
+  // yarışma ödülleri (26 Aralık 2026; var olan çizimlerin başka renkleri: scripts/fistik-katman.py)
+  { id: 'gul-mor', ad: 'Mor gül', tur: 'cicek-sac', z: 8, hediye: 'yarisma' },
+  { id: 'buket-lila', ad: 'Lila buket', tur: 'buket', z: 9, hediye: 'yarisma' },
+  { id: 'toka-gokkusagi', ad: 'Gökkuşağı toka', tur: 'toka', z: 6, hediye: 'yarisma' },
+  // Fıstık'ın verdiği tokalar
+  { id: 'toka-fistik', ad: 'Fıstık yeşili', tur: 'toka', z: 6, hediye: 'fistik' },
+  { id: 'toka-turuncu', ad: 'Turuncu yıldız', tur: 'toka', z: 6, hediye: 'fistik' },
+  { id: 'toka-deniz', ad: 'Deniz kalbi', tur: 'toka', z: 6, hediye: 'fistik' },
 ];
+
+/** Fıstık'ın teki tekine uymayan ayakkabıları: dolapta yok, yalnız yarışmada onun ayağında */
+const FISTIK_OZEL: Esya[] = [1, 2, 3].map((n) => ({ id: `ayakkabi-karisik-${n}`, ad: 'Karışık', z: 3 }));
 
 /** Çekmecedeki gruplar (başlık simgesi ve içindekiler) */
 export const CEKMECE: { ad: string; simge: string; turler: SusTur[] }[] = [
@@ -188,7 +202,7 @@ export const BOS: Kiyafet = { elbise: null, ust: null, etek: null, ayakkabi: nul
 export const giyinik = (k: Kiyafet) => !!(k.elbise || k.ust || k.etek);
 
 export const susBul = (id: string) => SUSLER.find((s) => s.id === id);
-export const esyaBul = (id: string): Esya | undefined => [...ELBISE, ...UST, ...ETEK, ...AYAKKABI, ...ELDIVEN, ...BAS, ...TAC, ...CANTA, ...SUSLER].find((e) => e.id === id);
+export const esyaBul = (id: string): Esya | undefined => [...ELBISE, ...UST, ...ETEK, ...AYAKKABI, ...ELDIVEN, ...BAS, ...TAC, ...CANTA, ...SUSLER, ...FISTIK_OZEL].find((e) => e.id === id);
 export const bolumu = (id: string): Bolum | undefined => (Object.keys(ANA) as Bolum[]).find((b) => ANA[b].esyalar.some((e) => e.id === id));
 export const resim = (id: string) => `./giysi/${id}.webp`;
 /** Dolapta görünür mü: hediye eşyası yalnız kutusu açıldıktan sonra */
@@ -218,10 +232,21 @@ export function giy(k: Kiyafet, b: Bolum, id: string | null): Kiyafet {
   return yeni;
 }
 
-/** Meryem'in üstünde çizilecek katmanlar, alttan üste */
-export function katmanlar(k: Kiyafet): { id: string; z: number }[] {
-  const l: { id: string; z: number }[] = [{ id: 'govde', z: 1 }];
-  if (!k.bas) l.push({ id: 'sac', z: 2 });
+export type Kim = 'meryem' | 'fistik';
+
+/**
+ * Üst üste çizilecek katmanlar, alttan üste. Fıstık Meryem'in kalıbında durur, bütün giysiler ona da oturur; başörtüsü
+ * çizimleri Meryem'in yüzünü içerdiği için Fıstık'ta üstüne kendi yüzü (f-yuz) konur.
+ */
+export function katmanlar(k: Kiyafet, kim: Kim = 'meryem'): { id: string; z: number }[] {
+  const l: { id: string; z: number }[] = [];
+  if (kim === 'fistik') {
+    l.push({ id: k.bas ? 'f-govde-bas' : 'f-govde', z: 1 });
+    if (k.bas) l.push({ id: 'f-yuz', z: 7.2 });
+  } else {
+    l.push({ id: 'govde', z: 1 });
+    if (!k.bas) l.push({ id: 'sac', z: 2 });
+  }
   for (const id of [...PARCALAR.map((b) => k[b]), ...k.susler]) {
     const e = id && esyaBul(id);
     if (e) l.push({ id: e.id, z: e.z });

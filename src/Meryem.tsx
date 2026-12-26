@@ -1,7 +1,7 @@
-// Meryem: kalıbın üstüne üst üste konmuş resim katmanları. Canlılık CSS ile (nefes, hafif salınma, göz kırpma,
+// Meryem (ve yarışmada Fıstık, `kim`): kalıbın üstüne üst üste konmuş resim katmanları. Canlılık CSS ile (nefes, hafif salınma, göz kırpma,
 // yeni giyilen parçada "pof" parıltısı). WebGL yok; telefonu yormaz.
 import { useEffect, useState } from 'preact/hooks';
-import { katmanlar, resim, YER, type Kiyafet } from './katalog';
+import { katmanlar, resim, YER, type Kim, type Kiyafet } from './katalog';
 
 export type Pof = { anahtar: number; id: string };
 
@@ -47,7 +47,18 @@ function Patlama({ id }: { id: string }) {
   );
 }
 
-export function Meryem({ kiyafet, pof, yeniId, sinif = '' }: { kiyafet: Kiyafet; pof?: Pof[]; yeniId?: string; sinif?: string }) {
+/** Fıstık'ın komik süsleri: emoji, kalıbın yüzdesiyle yerleşir (x, y orta nokta; boy genişliğin yüzdesi) */
+export const KOMIK: Record<string, { e: string; x: number; y: number; boy: number; don: number }> = {
+  ordek: { e: '🦆', x: 50, y: 4, boy: 17, don: 0 },
+  corap: { e: '🧦', x: 24, y: 53.5, boy: 13, don: 150 },
+  caydanlik: { e: '🫖', x: 78, y: 57.5, boy: 18, don: 0 },
+  muz: { e: '🍌', x: 61, y: 13, boy: 14, don: -20 },
+  supurge: { e: '🧹', x: 21, y: 50, boy: 32, don: 10 },
+};
+
+type Props = { kiyafet: Kiyafet; pof?: Pof[]; yeniId?: string; sinif?: string; kim?: Kim; yuz?: 'sevinc' | 'mahcup'; ek?: string[] };
+
+export function Meryem({ kiyafet, pof, yeniId, sinif = '', kim = 'meryem', yuz, ek }: Props) {
   const [kirp, setKirp] = useState(false);
   // 2-5 sn'de bir göz kırpar (bazen iki kez)
   useEffect(() => {
@@ -67,18 +78,35 @@ export function Meryem({ kiyafet, pof, yeniId, sinif = '' }: { kiyafet: Kiyafet;
     return () => clearTimeout(t);
   }, []);
 
-  const l = katmanlar(kiyafet);
-  const kirpY = YER['goz-kirp'];
+  const l = katmanlar(kiyafet, kim);
+  const kirpId = kim === 'fistik' ? 'f-kirp' : 'goz-kirp';
+  const kirpY = YER[kirpId];
+  // Fıstık hep güler (mahcup: kapalı gülümseme), Meryem hafif gülümser (sevinç: ağzı açık güler)
+  const agiz = kim === 'fistik' ? (yuz === 'mahcup' ? 'f-mahcup' : null) : yuz === 'sevinc' ? 'm-sevinc' : null;
   return (
-    <div class={'meryem ' + sinif}>
+    <div class={'meryem ' + sinif} data-kim={kim}>
       <div class="nefes">
         {l.map((k) => (
           <Katman key={k.id} id={k.id} z={k.z} yeni={k.id === yeniId} />
         ))}
+        {agiz && <Katman id={agiz} z={7.9} />}
+        {ek?.map((e) => {
+          const k = KOMIK[e];
+          return (
+            k && (
+              <svg key={e} class="komik" data-komik={e} viewBox="0 0 100 100" aria-hidden="true"
+                style={{ left: `${k.x - k.boy / 2}%`, top: `${k.y - (k.boy / 2) * (2 / 3)}%`, width: `${k.boy}%` }}>
+                <text x="50" y="50" font-size="82" text-anchor="middle" dominant-baseline="central" transform={`rotate(${k.don} 50 50)`}>
+                  {k.e}
+                </text>
+              </svg>
+            )
+          );
+        })}
         {kirpY && (
           <img
             class="katman kirp"
-            src={resim('goz-kirp')}
+            src={resim(kirpId)}
             alt=""
             draggable={false}
             style={{

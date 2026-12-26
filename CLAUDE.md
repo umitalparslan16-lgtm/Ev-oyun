@@ -236,7 +236,7 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
   2. ✅ **Altyazıya dokununca yeniden okunur** (🔊 simgesi). Durakta cevabı beklenen bir soru varsa (`*_soru`) yanlış
      cevaptan sonra da soru okunur; doğru cevaptan (`*_aferin`, `*_cevap`) sonra o an yazan cümle (`useKonus` › `tekrar`).
      Haritada ve giydirmede yazan cümle okunur. Test: `harita` › "altyazıya dokununca soru yeniden okunur".
-- Sıradaki: en son yarışma (Fıstık). (Ev ve Kış bahçesi 20 Aralık 2026'da eklendi.)
+- (Ev ve Kış bahçesi 20 Aralık 2026'da, yarışma 26 Aralık 2026'da eklendi.)
 
 ## Kalan 6 durak (17 Aralık 2026, kullanıcı: "Şimdi diğer durakları da aç"; 9 durağın hepsi oynanır)
 
@@ -340,6 +340,38 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
   kredi harcanmadı) puslanarak devam eder; 936 birim kaydırılınca sokaklar birleşir. `zemin.webp`'nin üst/alt kenarı saydamlaşır.
 - Testler: `harita` › "yakınlaşma düğmeleri", "iki parmak" (CDP ile gerçek dokunuş). Telefonda akıcılığı henüz denenmedi.
 
+## Yarışma salonu (26 Aralık 2026, kullanıcı: "daha derin, daha renkli ve güzel düşünerek… direkt uygula")
+
+- **ElevenLabs çok tasarruflu kullanılır** (kullanıcı, aynı gün: "kesinlikle çok tasarruflu kullan, gerekirse yarışmayı ocağa bile
+  erteleyebiliriz"). Yarışmada yalnız 44 cümle üretildi (~1.340 kredi); bütün resimler ve sesler elimizdekilerden betikle
+  yapıldı. Yeni üretimden önce kullanıcıya sor.
+- Ana sayfada 🏆 Yarışma (`src/Yarisma.tsx`, veri ve puan `src/yarismalar.ts`). Mor tiyatro salonunda 6 perde, sırayla açılır
+  (biri oynanınca, kazanılsa da kazanılmasa da, sıradaki açılır): Bahar Şenliği, Bayram Sabahı, Yıldızlı Gece, Gökkuşağı
+  Partisi, Kış Masalı, Düğün Şöleni.
+- **Akış:** tanıtım (perde açılır, ikisi beyaz içinde) › giydirme (aynı ekran `src/Giydir.tsx`, App.tsx'ten ayrıldı; tema kartı,
+  solda **Fıstık'ın aynası**: Meryem her parça giyince o da bir parça giyer ve konuşur; temaya uyan parçada "yakıştı" yazısı) ›
+  **Fıstık'a yardım** (bir eşyası kayıp, iki seçenekten biri verilir; 💜 gönül çiçeği) › podyum (önce Fıstık, sonra Meryem;
+  kalbe dokununca ölçer dolar, dokunulmasa da yavaşça dolar) › jüri (nine, öğretmen, Esma abla çiçek verir) › sonuç (trampet,
+  fanfar, konfeti; çocuk "Teşekkür ederim" ya da "Tebrik ederim Fıstık" balonuna dokunur) › hatıra fotoğrafı (salonda 📸) › sürpriz.
+- **Puan** (`puanla`): yere uygunluk, renk uyumu, tamamlık; her biri 3-5 çiçek, kimseye "olmamış" denmez. Yardım +1. Eşitlikte
+  Meryem kazanır. Gökkuşağında 4+ renk tam uyum sayılır. Eşyaların rengi ve teması `BILGI` tablosunda: **yeni eşya eklenince
+  oraya da yaz.** Fıstık çoğunlukla `komik` (10 çiçek), bazen `guzel` (14); çocuk kaybettiyse sonraki yarışmada hep `komik`.
+- Ödül: kazanınca perdenin hediyesi (mor gül, lila buket, gece tacı, gökkuşağı toka, kar eldiveni, yıldızlı elbise), kaybedince
+  Fıstık'ın tokası (3 tane). Hepsi varsa kutu çıkmaz.
+- Durum: `yarisma: { [id]: { oyna, kazan, foto } }`, `yarismaKayip` (sürüm değişmedi). Yarışma kendi kıyafetiyle başlar, serbest
+  giydirmedeki kıyafet değişmez. Yarıda çıkınca o tur kaydedilmez.
+- **Fıstık:** `<Meryem kim="fistik">` (`katmanlar(k, kim)`); aynı giysi katmanları oturur, başörtülerine kendi yüzü gelir
+  (`f-yuz`). Yüzler `f-kirp`, `f-mahcup`, Meryem'e `m-sevinc`. `kazak-turkuaz` Fıstık'a giydirilmez (katmanında Meryem'in yüzünden
+  parça var). Komik süsler emoji (`KOMIK`). Sesi Gamze `Hr3W7yWIljG9YBJn39oK`.
+- Betikler (kredi harcamaz): `scripts/fistik-katman.py` (Fıstık'ın yüzleri, renk değiştirilmiş ödüller, karışık ayakkabılar),
+  `scripts/yarisma-resim.py` (6 sahne arka planı ve jüri yüzleri, eldeki iç mekân resimlerinden), `scripts/efekt-yap.py`
+  (trampet, fanfar, flaş).
+- Kalp düğmesi gösteri boyunca yerinde kalır; hiçbir düğme onun yerine gelmez. Bütün akış `useAkis` ile yürür (ses kapalıysa
+  cümleler okunacak kadar bekler, altyazıya dokununca akış yeniden dinlemeyi bekler).
+- Test: `tests/yarisma.test.cjs` (13 test). Kancalar `window.__yarisHiz`, `window.__fistik` (`komik` / `guzel`). Hızlandırılmış
+  anlar 100 ms'den kısa sürebilir: testte kısa süren yazıyı beklemek yerine gözlemciyle kaydet.
+- Redmi'de henüz denenmedi.
+
 ## Çizim yolu (çalışan yöntem, 16 Aralık 2026)
 
 - Canva tam boy dosyayı buradan indirtmiyor; **çizimler ElevenLabs'te** (Claude'un ElevenLabs bağlantısı, `elevenlabsusercontent.com`
@@ -364,12 +396,8 @@ Yeni bir karar alınınca ya da iş bitince bu dosyayı güncelle.
   `alkis.mp3`, `tik.mp3`. Uygulama simgesi `scripts/simge.py` (lila başörtülü, taçlı Meryem).
 - Harcama: ilk deneme ~10.400 ElevenLabs kredisi; taçlar (3 görsel) +1.374; Fıstık kalıbı +458; ikinci tur (13 görsel) +5.956.
 
-## Sıradaki (kullanıcının Redmi'de denemesinden sonra)
+## Sıradaki
 
-- **Fıstık'ın kalıbı (16 Aralık 2026):** `model-kaynak/uretim/fistik-kalip.jpg` (düğüm `MwjgPvC8s7lqcvq0YSL4`): Meryem'in kalıbının
-  yalnız başı değişti (kızıl kıvırcık iki kuyruk, çil, yeşil göz, sevinçli). Çenenin altı Meryem'inkiyle piksel piksel aynı
-  (y > 832'de fark yok): **elbise, ayakkabı, taç katmanları Fıstık'a da olduğu gibi oturur.** Başörtüsü katmanları Meryem'in
-  yüzünü içerdiği için Fıstık'a ayrı çizilmeli (3 görsel); göz kırpma da ayrı. Kullanıcının onayı bekleniyor.
-
-- **Kullanıcının sırası (16 Aralık 2026):** önce giydirme tamamlansın (ikinci tur yapıldı, deneme bekleniyor), **sonra harita**,
-  **yarışma (Fıstık) en son**. Anlatıcı ve Fıstık'ın sesleri, eğitim içeriği (adap, kelime, ıstılah) haritayla birlikte konuşulacak.
+- Yarışmanın Redmi'de denenmesi; kullanıcının isteklerine göre düzeltme.
+- Fıstık'ın kalıbı `model-kaynak/uretim/fistik-kalip.jpg` (Meryem'in kalıbının yalnız başı değişti; çenenin altı piksel piksel
+  aynı, bu yüzden giysi katmanları ona da oturur).

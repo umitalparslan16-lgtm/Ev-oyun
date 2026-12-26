@@ -3,7 +3,7 @@
 // Tarayıcı dokunulmadan ses çaldırmayabilir: o zaman müzik ilk dokunuşta başlar. Ana ekrana eklenmiş uygulamada
 // Chrome izin veriyorsa açılır açılmaz başlar.
 const MUZIK_SES = 0.32;
-const EFEKT = { pof: 0.8, tik: 0.7, alkis: 0.75, miyav: 0.7, cik: 0.6 } as const;
+const EFEKT = { pof: 0.8, tik: 0.7, alkis: 0.75, miyav: 0.7, cik: 0.6, trampet: 0.85, fanfar: 0.75, flas: 0.9 } as const;
 export type Efekt = keyof typeof EFEKT;
 
 /** Testler hangi sesin çaldığını görebilsin */
@@ -70,6 +70,7 @@ function muzikBak() {
   const k = ctx.createBufferSource();
   k.buffer = tampon.muzik;
   k.loop = true;
+  k.playbackRate.value = hiz;
   k.connect(muzikKazanc);
   // girişte hafifçe yüksel
   muzikKazanc.gain.setValueAtTime(0.001, ctx.currentTime);
@@ -77,6 +78,13 @@ function muzikBak() {
   k.start();
   muzikKaynak = k;
   kaydet('muzik');
+}
+
+let hiz = 1;
+/** Yarışmada müzik biraz daha hareketli (1 = olağan hız) */
+export function muzikHiz(h: number) {
+  hiz = h;
+  if (muzikKaynak) muzikKaynak.playbackRate.value = h;
 }
 
 export function ayarla(m: boolean, s: boolean) {
